@@ -1,5 +1,7 @@
 # Goedel-Prover-V3 on four RTL benchmarks
 
+See also the [three-model accuracy and runtime comparison](MODELS.md).
+
 On 297 tasks, BF16 produced 11 more passing samples than FP8 but solved four fewer tasks in five attempts. Both paired 95% intervals include zero. This experiment provides no clear evidence that either checkpoint has a higher overall success rate.
 
 ## Functional simulation

@@ -1,4 +1,4 @@
-"""Cross-check the archived Goedel runs offline, without model or simulator access."""
+"""Cross-check the five archived Lean-to-RTL runs without model or simulator access."""
 import argparse
 import csv
 import json
@@ -7,7 +7,18 @@ import re
 from collections import Counter
 from pathlib import Path
 
-RUNS = ("fp8_all", "fp8_replay", "bf16_all")
+# The original FP8 manifest predates checkpoint metadata. Its replay pins the weights.
+CHECKPOINTS = {
+    "fp8_replay": ("fp8", "PrincetonPLI/Goedel-Prover-V3-FP8",
+                   "88630c2b801302bd4f6528abb0963371ddd4dbff"),
+    "bf16_all": ("bf16", "PrincetonPLI/Goedel-Prover-V3",
+                 "a3c768ef80fa584bee63777bc68eecaf6c0858ca"),
+    "pythagoras_bf16": ("bf16", "Pythagoras-LM/Pythagoras-Prover-32B",
+                        "de862fe8358461b5b90e95d25609929d4ff6ef9d"),
+    "seed_coder_bf16": ("bf16", "ByteDance-Seed/Seed-Coder-8B-Instruct",
+                        "1c5af72afa21c22c9272a0b60a3a404195e88fcd"),
+}
+RUNS = ("fp8_all", *CHECKPOINTS)
 SIZES = {"vev2": 156, "rtllm": 33, "chipbench": 30, "cvdp": 78}
 SEEDS = range(5)
 MODES = ("functional", "strict")
@@ -62,6 +73,25 @@ def audit(path):
         return json.loads((path / name).read_text(encoding="utf-8"))
 
     manifest = load("manifest.json")
+    run = path.name
+    if run in CHECKPOINTS:
+        checkpoint = manifest["checkpoint"]
+        for field, expected in zip(("precision", "repository", "revision"), CHECKPOINTS[run]):
+            check(checkpoint[field] == expected, f"Unexpected checkpoint {field}")
+    if run in ("pythagoras_bf16", "seed_coder_bf16"):
+        expected_model = CHECKPOINTS[run][1].split("/")[1]
+        scripts = manifest["scripts"]
+        drivers = set(scripts) & {"model_batch.py", "client.py"}
+        check(len(drivers) == 1, "Missing or ambiguous model driver")
+        check(all(re.fullmatch("[0-9a-f]{64}", digest) for digest in scripts.values()), "Bad script hash")
+        runtime = load("runtime.json")
+        check(runtime["revision"] == checkpoint["revision"] and runtime["model"] == expected_model,
+              "Unexpected runtime identity")
+        check(runtime["dtype"] in ("torch.bfloat16", "bfloat16") and runtime["quantization"] in ("None", None),
+              "Unexpected effective precision")
+    else:
+        expected_model = "Goedel-Prover-V3"
+    check(manifest["model"] == expected_model, f"Expected model {expected_model}")
     prompts = manifest["prompts"]
     check(manifest["seeds"] == list(SEEDS), "Unexpected seed list")
     check({s: len(v) for s, v in prompts.items()} == SIZES, "Unexpected suite sizes")
@@ -123,24 +153,27 @@ def main():
             manifests[run], records[run], stats[run] = audit(args.root / run)
         except (OSError, KeyError, TypeError, ValueError, csv.Error) as exc:
             parser.error(f"{run} failed audit: {exc}")
-    for run, expected in (("fp8_replay", "fp8"), ("bf16_all", "bf16")):
-        if manifests[run].get("checkpoint", {}).get("precision") != expected:
-            parser.error(f"Unexpected checkpoint precision in {run}")
     for run in RUNS[1:]:
-        for field in ("prompts", "model", "params", "temperatures", "chipbench_revision"):
+        for field in ("prompts", "params", "temperatures", "chipbench_revision", "chipbench_subset"):
             if manifests[run][field] != manifests["fp8_all"][field]:
                 parser.error(f"{run} disagrees with fp8_all on {field}")
+    baseline = manifests["bf16_all"]["scripts"]
+    for run in ("pythagoras_bf16", "seed_coder_bf16"):
+        scripts = manifests[run]["scripts"]
+        for script in ("rtlflow.py", *(f"bench_{name}.py" for name in SIZES)):
+            if scripts.get(script) != baseline[script]:
+                parser.error(f"{run} differs from Goedel BF16 on {script}")
     for key, original in records["fp8_all"].items():
         if records["fp8_replay"][key] != original:
             parser.error(f"FP8 replay disagrees on {key}")
 
-    print("Run          Suite       Tasks  Samples   RTL   Functional @1       @5    Strict @1       @5")
+    print("Run             Suite       Tasks  Samples   RTL   Functional @1       @5    Strict @1       @5")
     for run in RUNS:
         for suite, row in stats[run].items():
-            print(f"{run:12} {suite:11} {row['total_tasks']:5} {row['samples']:8} {row['rtl']:5}"
+            print(f"{run:15} {suite:11} {row['total_tasks']:5} {row['samples']:8} {row['rtl']:5}"
                   f" {row['functional']['pass_at_1']:15.2%} {row['functional']['pass_at_5']:8.2%}"
                   f" {row['strict']['pass_at_1']:12.2%} {row['strict']['pass_at_5']:8.2%}")
-    print("Verified 297 tasks x 5 seeds per run. All three manifests agree on prompt hashes.")
+    print("Verified 297 tasks x 5 seeds per run. All five manifests agree on prompt hashes and sampling parameters.")
     print("All 1,485 FP8 replay rows match on tokens, finish reason, RTL flag and both verdicts.")
     print("This audit checks archived records only. It does not compare raw model text or rerun simulation.")
 

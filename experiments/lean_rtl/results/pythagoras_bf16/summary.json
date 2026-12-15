@@ -1,0 +1,142 @@
+{
+  "suites": {
+    "vev2": {
+      "total_tasks": 156,
+      "samples": 780,
+      "completed": 780,
+      "pending": 0,
+      "rtl": 127,
+      "outcomes": {
+        "pass": 81,
+        "invalid_dsl": 603,
+        "mismatch": 44,
+        "lean_compile_fail": 47,
+        "interface_fail": 1,
+        "compile_fail": 2,
+        "generation_limit": 2
+      },
+      "functional": {
+        "passed_samples": 81,
+        "solved": 38,
+        "pass_at_1": 0.10384615384615385,
+        "pass_at_5": 0.24358974358974358
+      },
+      "strict": {
+        "passed_samples": 81,
+        "solved": 38,
+        "pass_at_1": 0.10384615384615385,
+        "pass_at_5": 0.24358974358974358
+      }
+    },
+    "rtllm": {
+      "total_tasks": 33,
+      "samples": 165,
+      "completed": 165,
+      "pending": 0,
+      "rtl": 9,
+      "outcomes": {
+        "invalid_dsl": 148,
+        "lean_compile_fail": 6,
+        "pass": 3,
+        "mismatch": 6,
+        "generation_limit": 1,
+        "interface_fail": 1
+      },
+      "functional": {
+        "passed_samples": 3,
+        "solved": 3,
+        "pass_at_1": 0.01818181818181818,
+        "pass_at_5": 0.09090909090909091
+      },
+      "strict": {
+        "passed_samples": 3,
+        "solved": 3,
+        "pass_at_1": 0.01818181818181818,
+        "pass_at_5": 0.09090909090909091
+      }
+    },
+    "chipbench": {
+      "total_tasks": 30,
+      "samples": 150,
+      "completed": 150,
+      "pending": 0,
+      "rtl": 12,
+      "outcomes": {
+        "pass": 1,
+        "invalid_dsl": 126,
+        "lean_compile_fail": 12,
+        "mismatch": 11
+      },
+      "functional": {
+        "passed_samples": 1,
+        "solved": 1,
+        "pass_at_1": 0.006666666666666667,
+        "pass_at_5": 0.03333333333333333
+      },
+      "strict": {
+        "passed_samples": 0,
+        "solved": 0,
+        "pass_at_1": 0.0,
+        "pass_at_5": 0.0
+      }
+    },
+    "cvdp": {
+      "total_tasks": 78,
+      "samples": 390,
+      "completed": 390,
+      "pending": 0,
+      "rtl": 45,
+      "outcomes": {
+        "invalid_dsl": 310,
+        "lean_compile_fail": 33,
+        "pass": 9,
+        "mismatch": 30,
+        "generation_limit": 2,
+        "timeout": 5,
+        "tb_incompat": 1
+      },
+      "functional": {
+        "passed_samples": 9,
+        "solved": 6,
+        "pass_at_1": 0.023076923076923078,
+        "pass_at_5": 0.07692307692307693
+      },
+      "strict": {
+        "passed_samples": 9,
+        "solved": 6,
+        "pass_at_1": 0.023076923076923078,
+        "pass_at_5": 0.07692307692307693
+      }
+    }
+  },
+  "chipmate_combined": {
+    "total_tasks": 297,
+    "samples": 1485,
+    "completed": 1485,
+    "pending": 0,
+    "rtl": 193,
+    "outcomes": {
+      "pass": 94,
+      "invalid_dsl": 1187,
+      "mismatch": 91,
+      "lean_compile_fail": 98,
+      "interface_fail": 2,
+      "compile_fail": 2,
+      "generation_limit": 5,
+      "timeout": 5,
+      "tb_incompat": 1
+    },
+    "functional": {
+      "passed_samples": 94,
+      "solved": 48,
+      "pass_at_1": 0.0632996632996633,
+      "pass_at_5": 0.16161616161616163
+    },
+    "strict": {
+      "passed_samples": 93,
+      "solved": 47,
+      "pass_at_1": 0.06262626262626263,
+      "pass_at_5": 0.15824915824915825
+    }
+  }
+}

@@ -140,7 +140,9 @@ def compare(base, new, output, labels):
                      if left['scripts'].get(k) != right['scripts'].get(k))
     lines += ['', '配置差异为 ' + ('、'.join(changed) or '无') + '。脚本哈希差异为 ' +
               ('、'.join(scripts) or '无') + '。']
-    if scripts or set(changed)-{'checkpoint','replay'} or same != len(lp):
+    if 'model' in changed and same == len(lp) and set(changed) <= {'checkpoint','model','replay'}:
+        lines += ['此表比较不同模型。题目、用户提示和采样参数相同。每个模型使用自己的分词器和对话模板，五次独立采样的结果也会受到随机波动影响。']
+    elif scripts or set(changed)-{'checkpoint','replay'} or same != len(lp):
         lines += ['两次运行存在配置、提示词或脚本差异，分数变化不能单独归因于数值精度。']
     elif changed:
         lines += ['checkpoint 记录权重及精度，replay 标记复用的历史回答。两边采用相同提示、种子和评分器。每题仅五次采样，单次差值可能受随机波动影响。']

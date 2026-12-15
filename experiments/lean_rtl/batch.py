@@ -1,7 +1,8 @@
-"""Five independent Goedel samples per task. Each result is atomically checkpointed."""
+"""Five independent model samples per task. Each result is atomically checkpointed."""
 import argparse
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor, as_completed
+from dataclasses import asdict, dataclass
 import fcntl
 import hashlib
 import importlib
@@ -26,9 +27,29 @@ COMPILE = BoundedSemaphore(10)
 SETTINGS = dict(max_tokens=4096, top_p=0.95, top_k=20,
                 chat_template_kwargs={'enable_thinking':False})
 MAIN = tuple(SIZES)
+
+
+@dataclass(frozen=True)
+class Checkpoint:
+    precision: str
+    repository: str
+    revision: str
+
+    @property
+    def model(self):
+        # The two Goedel precisions share a served name.
+        return self.repository.split('/')[1].removesuffix('-FP8')
+
+
 CHECKPOINTS = {
-    'fp8': ('Goedel-Prover-V3-FP8', '88630c2b801302bd4f6528abb0963371ddd4dbff'),
-    'bf16': ('Goedel-Prover-V3', 'a3c768ef80fa584bee63777bc68eecaf6c0858ca'),
+    'fp8': Checkpoint('fp8', 'PrincetonPLI/Goedel-Prover-V3-FP8',
+                      '88630c2b801302bd4f6528abb0963371ddd4dbff'),
+    'bf16': Checkpoint('bf16', 'PrincetonPLI/Goedel-Prover-V3',
+                       'a3c768ef80fa584bee63777bc68eecaf6c0858ca'),
+    'pythagoras_bf16': Checkpoint('bf16', 'Pythagoras-LM/Pythagoras-Prover-32B',
+                                  'de862fe8358461b5b90e95d25609929d4ff6ef9d'),
+    'seed_coder_bf16': Checkpoint('bf16', 'ByteDance-Seed/Seed-Coder-8B-Instruct',
+                                  '1c5af72afa21c22c9272a0b60a3a404195e88fcd'),
 }
 
 
@@ -48,7 +69,7 @@ def validate_replay(source, config):
                 data = (folder/'response.json').read_bytes()
                 answer = json.loads(data)
                 if (digest((folder/'prompt.txt').read_bytes())!=sha or answer['seed']!=seed or
-                    answer['model']!=MODEL or answer['temperature']!=TEMP[suite]):
+                    answer['model']!=config['model'] or answer['temperature']!=TEMP[suite]):
                     raise ValueError(f'Invalid replay input {folder}')
                 hashes[str(folder.relative_to(source))] = digest(data)
     return hashes
@@ -86,16 +107,16 @@ def collect():
     return groups
 
 
-def manifest(groups):
+def manifest(groups, checkpoint=CHECKPOINTS['bf16']):
     files = [ROOT/'batch.py', ROOT/'client.py', ROOT/'rtlflow.py', *sorted(ROOT.glob('bench_*.py'))]
-    return dict(model=MODEL, chipbench_subset='dataset_self_contain',
+    return dict(model=checkpoint.model, checkpoint=asdict(checkpoint), chipbench_subset='dataset_self_contain',
                 chipbench_revision=(ROOT/'data/chipbench/REVISION').read_text().split()[0],
                 params=SETTINGS, temperatures=TEMP, seeds=list(range(SAMPLES)), scripts={p.name:digest(p.read_bytes()) for p in files},
                 prompts={k:{t['id']:digest(msg.encode()) for _,t,_,msg,_ in group}
                          for k,group in groups.items()})
 
 
-def predict(msg, folder, key, seed, replay=None):
+def predict(msg, folder, key, seed, replay=None, model=MODEL):
     cached = folder/'response.json'
     if replay is not None:
         source, hashes = replay
@@ -108,29 +129,29 @@ def predict(msg, folder, key, seed, replay=None):
         return json.loads(data)
     if cached.exists():
         answer = json.loads(cached.read_text())
-        if (answer['seed']!=seed or answer['model']!=MODEL or answer['temperature']!=TEMP[key] or
+        if (answer['seed']!=seed or answer['model']!=model or answer['temperature']!=TEMP[key] or
                 (folder/'prompt.txt').read_text()!=msg):
             raise ValueError(f'Invalid cached response {folder}')
         return answer
     (folder/'prompt.txt').write_text(msg)
     for attempt in range(3):
         try:
-            response = generate([dict(role='user',content=msg)], temperature=TEMP[key], seed=seed, **SETTINGS)
+            response = generate([dict(role='user',content=msg)], model=model, temperature=TEMP[key], seed=seed, **SETTINGS)
             break
         except (URLError, TimeoutError, ConnectionError) as exc:
             if attempt == 2 or getattr(exc, 'code', 503) not in (429, 500, 502, 503, 504):
                 raise
             time.sleep(3 * (attempt+1))
-    if response['model'] != MODEL:
+    if response['model'] != model:
         raise RuntimeError(f"Unexpected model: {response['model']}")
     c = response['choices'][0]
-    answer = dict(model=MODEL, seed=seed, temperature=TEMP[key], finish=c['finish_reason'], usage=response['usage'],
+    answer = dict(model=model, seed=seed, temperature=TEMP[key], finish=c['finish_reason'], usage=response['usage'],
                   content=c['message'].get('content') or '')
     write_json(cached, answer)
     return answer
 
 
-def evaluate(job, folder, seed, replay=None):
+def evaluate(job, folder, seed, replay=None, model=MODEL):
     key, task, io, msg, score = job
     row = dict(suite=key, id=task['id'], sample=seed)
     start = time.monotonic()
@@ -141,7 +162,7 @@ def evaluate(job, folder, seed, replay=None):
     folder.mkdir(parents=True,exist_ok=True)
     # A transport failure is infrastructure, not a failed design. Keep it pending for resume.
     try:
-        answer = predict(msg,folder,key,seed,replay)
+        answer = predict(msg,folder,key,seed,replay,model)
     except (URLError, TimeoutError, ConnectionError) as e:
         (folder/'request_error.log').write_text(str(e))
         raise
@@ -202,16 +223,19 @@ def update(output, rows):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--out', type=Path, default=ROOT/'runs/bf16_all')
+    parser.add_argument('--out', type=Path)
     parser.add_argument('--check', action='store_true',help='parse inputs only, no inference or scoring')
     parser.add_argument('--workers', type=int, choices=range(1,65), default=6)
-    parser.add_argument('--precision', choices=CHECKPOINTS, default='bf16')
+    parser.add_argument('--checkpoint', '--precision', choices=CHECKPOINTS, default='bf16')
     parser.add_argument('--replay-from', type=Path, help='Rescore only saved responses, never request generation')
     args=parser.parse_args()
+    selected = CHECKPOINTS[args.checkpoint]
+    if args.out is None:
+        name = args.checkpoint + '_all' if args.checkpoint in ('fp8', 'bf16') else args.checkpoint
+        args.out = ROOT/'runs'/name
+    print(f'{selected.repository} {selected.precision} @ {selected.revision} -> {args.out}')
     groups = collect()
-    config = manifest(groups)
-    name, revision = CHECKPOINTS[args.precision]
-    config['checkpoint'] = dict(precision=args.precision, repository='PrincetonPLI/'+name, revision=revision)
+    config = manifest(groups, selected)
     replay = None
     if args.replay_from:
         source = args.replay_from.resolve()
@@ -262,12 +286,12 @@ def main():
         if not Path(os.environ.get('LEAN_BIN','')).is_file():
             raise SystemExit('Set LEAN_BIN to the Lean executable for NL2Chip')
         if not replay:
-            verify_service(args.precision)
+            verify_service(selected.precision, model=selected.model)
     print(f'{len(rows)} completed, {len(jobs)} pending in {output}')
     start = time.monotonic()
     pool = ThreadPoolExecutor(max_workers=args.workers)
     try:
-        futures = [pool.submit(evaluate,*j,replay) for j in jobs]
+        futures = [pool.submit(evaluate,*j,replay,selected.model) for j in jobs]
         for f in as_completed(futures):
             row = f.result()
             rows.append(row)
@@ -278,7 +302,7 @@ def main():
         pool.shutdown(wait=True,cancel_futures=True)
     report=update(output,rows)
     if jobs and not replay:
-        verify_service(args.precision)
+        verify_service(selected.precision, model=selected.model)
     for key, result in {**report['suites'], 'chipmate_combined':report['chipmate_combined']}.items():
         print(f"{key}: pass@1={result['strict']['pass_at_1']:.2%}, pass@5={result['strict']['pass_at_5']:.2%}")
     if any(r['status'] in ('evaluation_error','testbench_error') for r in rows):

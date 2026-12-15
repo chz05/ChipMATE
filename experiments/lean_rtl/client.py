@@ -20,19 +20,30 @@ def request(path, payload=None):
         return json.load(result)
 
 
-def verify_service(precision):
+def declared_dtype(config):
+    # Goedel V3 declares its language model's dtype inside text_config.
+    for scope in (config, config.get('text_config') or {}):
+        dtype = scope.get('dtype') or scope.get('torch_dtype')
+        if dtype:
+            return dtype
+    return None
+
+
+def verify_service(precision, *, model=MODEL):
     root = Path(os.environ['MODEL_ROOT']).resolve()
-    expected = MODEL + ('-FP8' if precision == 'fp8' else '')
+    expected = model + ('-FP8' if precision == 'fp8' else '')
     if root.name != expected:
         raise RuntimeError('Checkpoint directory and precision disagree')
     config = json.loads((root/'config.json').read_text())
+    if precision == 'bf16' and declared_dtype(config) != 'bfloat16':
+        raise RuntimeError('Expected a BF16 checkpoint')
     quant = (config.get('quantization_config') or {}).get('quant_method')
     if quant != ('fp8' if precision == 'fp8' else None):
         raise RuntimeError('Wrong quantization setting')
     entries = request('/models')['data']
-    if not any(m['id']==MODEL and m['root']==str(root) for m in entries):
+    if not any(m['id']==model and m['root']==str(root) for m in entries):
         raise RuntimeError('Wrong vLLM endpoint or model directory')
 
 
-def generate(messages, **settings):
-    return request('/chat/completions', dict(model=MODEL, messages=messages, **settings))
+def generate(messages, *, model=MODEL, **settings):
+    return request('/chat/completions', dict(model=model, messages=messages, **settings))

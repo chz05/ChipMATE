@@ -1,0 +1,10 @@
+{
+  "samples": 1485,
+  "wall_seconds": 512,
+  "last_response_seconds": 400.9,
+  "input_tokens": 1796225,
+  "output_tokens": 428865,
+  "max_input": 7788,
+  "max_sequence": 8024,
+  "rejected_def": 877
+}

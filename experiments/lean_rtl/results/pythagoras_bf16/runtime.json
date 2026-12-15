@@ -1,0 +1,15 @@
+{
+  "model": "Pythagoras-Prover-32B",
+  "revision": "de862fe8358461b5b90e95d25609929d4ff6ef9d",
+  "dtype": "torch.bfloat16",
+  "quantization": "None",
+  "vllm": "0.19.0",
+  "max_num_seqs": 40,
+  "gpu_memory_utilization": 0.94,
+  "max_model_len": 32768,
+  "loaded_gib": 61.03,
+  "tensor_parallel_size": "1",
+  "kv_cache_dtype": "auto",
+  "enable_prefix_caching": true,
+  "reasoning_parser": "qwen3"
+}

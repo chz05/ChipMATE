@@ -1,0 +1,15 @@
+{
+  "model": "Seed-Coder-8B-Instruct",
+  "revision": "1c5af72afa21c22c9272a0b60a3a404195e88fcd",
+  "dtype": "torch.bfloat16",
+  "quantization": "None",
+  "vllm": "0.19.0",
+  "max_num_seqs": 40,
+  "gpu_memory_utilization": 0.6,
+  "max_model_len": 32768,
+  "loaded_gib": 15.38,
+  "tensor_parallel_size": "1",
+  "kv_cache_dtype": "auto",
+  "enable_prefix_caching": true,
+  "reasoning_parser": null
+}

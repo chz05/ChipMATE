@@ -1,5 +1,6 @@
 """Offline tests with synthetic fixtures. Does not invoke a model or a benchmark question."""
 import json
+import os
 from pathlib import Path
 import subprocess
 import tempfile
@@ -7,11 +8,88 @@ import unittest
 from unittest.mock import patch
 
 import batch
+import client
 import bench_vev2
 from rtlflow import body_from, compile_lean, interface, lean_source, wrap
 
 
 class TestBatch(unittest.TestCase):
+    def test_declared_dtype(self):
+        nested = {'text_config': {'torch_dtype': 'bfloat16'}}
+        self.assertEqual(client.declared_dtype(nested), 'bfloat16')
+        self.assertEqual(client.declared_dtype(dict(nested, dtype='float16')), 'float16')
+        self.assertEqual(client.declared_dtype(dict(nested, torch_dtype='float32')), 'float32')
+        self.assertIsNone(client.declared_dtype({'text_config': None}))
+
+    def test_checkpoint_routing(self):
+        served = {'fp8': 'Goedel-Prover-V3', 'bf16': 'Goedel-Prover-V3',
+                  'pythagoras_bf16': 'Pythagoras-Prover-32B',
+                  'seed_coder_bf16': 'Seed-Coder-8B-Instruct'}
+        for key, model in served.items():
+            with self.subTest(key=key), tempfile.TemporaryDirectory() as tmp:
+                selected = batch.CHECKPOINTS[key]
+                self.assertEqual(selected.model, model)
+                root = Path(tmp)/selected.repository.split('/')[1]
+                root.mkdir()
+                def fixture(dtype):
+                    return {
+                        'fp8': {'quantization_config': {'quant_method': 'fp8'}},
+                        'bf16': {'text_config': {'dtype': dtype}},
+                        'pythagoras_bf16': {'dtype': dtype},
+                        'seed_coder_bf16': {'torch_dtype': dtype},
+                    }[key]
+
+                config = fixture('bfloat16')
+                (root/'config.json').write_text(json.dumps(config))
+                entry = {'id': model, 'root': str(root)}
+                with patch.dict(os.environ, MODEL_ROOT=str(root)), patch.object(
+                        client, 'request', return_value={'data':[entry]}):
+                    client.verify_service(selected.precision, model=model)
+                    if selected.precision == 'bf16':
+                        for bad in ({}, fixture('float16')):
+                            (root/'config.json').write_text(json.dumps(bad))
+                            with self.assertRaisesRegex(RuntimeError, 'Expected a BF16 checkpoint'):
+                                client.verify_service(selected.precision, model=model)
+                        (root/'config.json').write_text(json.dumps(config))
+                    entry['id'] = 'wrong'
+                    with self.assertRaises(RuntimeError):
+                        client.verify_service(selected.precision, model=model)
+
+                ans = dict(model=model, usage={'completion_tokens': 2},
+                           choices=[dict(finish_reason='stop',message={'content':'p_a'})])
+                with patch.object(client, 'request', return_value=ans) as call:
+                    answer = batch.predict('Toy', root, 'vev2', 4, model=model)
+                    payload = dict(model=model, messages=[dict(role='user', content='Toy')],
+                                   seed=4, temperature=1.0, **batch.SETTINGS)
+                    call.assert_called_once_with('/chat/completions', payload)
+                    self.assertEqual(answer['model'], model)
+                    with self.assertRaises(ValueError):
+                        batch.predict('Toy', root, 'vev2', 4, model='other')
+
+    def test_replay_is_model_specific(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            source = Path(tmp)
+            folder = source/'vev2/toy/sample_0'
+            folder.mkdir(parents=True)
+            selected = batch.CHECKPOINTS['seed_coder_bf16']
+            cfg = dict(checkpoint=batch.asdict(selected), model=selected.model, seeds=[0],
+                       prompts={'vev2': {'toy': batch.digest(b'Toy')}}, params=batch.SETTINGS,
+                       temperatures=batch.TEMP, chipbench_revision='test', chipbench_subset='toy')
+            batch.write_json(source/'manifest.json', cfg)
+            (folder/'prompt.txt').write_text('Toy')
+            answer = dict(model=selected.model, seed=0, temperature=1.0, content='p_a')
+            batch.write_json(folder/'response.json', answer)
+            hashes = batch.validate_replay(source, cfg)
+            dest = source/'replay/vev2/toy/sample_0'
+            dest.mkdir(parents=True)
+            with patch.object(client, 'request', side_effect=AssertionError('Unexpected HTTP')):
+                self.assertEqual(batch.predict('Toy', dest, 'vev2', 0, (source, hashes),
+                                               selected.model), answer)
+            with self.assertRaises(ValueError):
+                batch.validate_replay(source, dict(cfg, model='other'))
+            with self.assertRaises(ValueError):
+                batch.validate_replay(source, dict(cfg, checkpoint=dict(cfg['checkpoint'],revision='other')))
+
     def test_metrics(self):
         # Two tasks with 2/5 passes and 0/5, including one rejected by the extra structural gate.
         rows=[dict(suite='chipbench', id=str(i), sample=j, status='pass' if i==0 and j<2 else 'mismatch')
