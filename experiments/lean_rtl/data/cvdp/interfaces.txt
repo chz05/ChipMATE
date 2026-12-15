@@ -1,0 +1,79 @@
+# Top-level | inputs (name[:bits]) | outputs (name[:bits]) | integer parameters at their default/test configuration.
+qam16_mapper_interpolated | bits:16 | I:18 Q:18 | N=4 IN_WIDTH=4 OUT_WIDTH=3
+qam16_demapper_interpolated | I:18 Q:18 | bits:16 error_flag | N=4 IN_WIDTH=3 OUT_WIDTH=4 ERROR_THRESHOLD=1
+encoder_64b66b | clk_in rst_in encoder_data_in:64 encoder_control_in:8 | encoder_data_out:66
+priority_encoder_8x3 | in:8 | out:3
+GP | i_A i_B i_Cin | o_generate o_propagate o_Cout
+glitch_free_mux | clk1 clk2 rst_n sel | clkout
+apb_dsp_unit | pclk presetn paddr:10 pselx penable pwrite pwdata:8 sram_valid | pready prdata:8 pslverr
+cvdp_copilot_apb_gpio | pclk preset_n paddr:6 psel penable pwrite pwdata:32 gpio_in:8 | pready prdata:32 pslverr gpio_out:8 gpio_enable:8 gpio_int:8 comb_int | GPIO_WIDTH=8
+APBGlobalHistoryRegister | pclk presetn paddr:10 pselx penable pwrite pwdata:8 history_shift_valid clk_gate_en | pready prdata:8 pslverr history_full history_empty error_flag interrupt_full interrupt_error
+axi_register | clk_i rst_n_i awaddr_i:32 awvalid_i wdata_i:32 wstrb_i:4 wvalid_i bready_i araddr_i:32 arvalid_i rready_i done_i | awready_o wready_o bresp_o:2 bvalid_o arready_o rdata_o:32 rresp_o:2 rvalid_o beat_o:20 start_o writeback_o | ADDR_WIDTH=32 DATA_WIDTH=32
+axis_upscale | clk resetn dfmt_enable dfmt_se dfmt_type s_axis_data:24 s_axis_valid m_axis_ready | s_axis_ready m_axis_data:32 m_axis_valid
+precision_counter_axi | axi_aclk axi_aresetn axi_awaddr:8 axi_awvalid axi_wdata:32 axi_wstrb:4 axi_wvalid axi_bready axi_araddr:8 axi_arvalid axi_rready | axi_awready axi_wready axi_bresp:2 axi_bvalid axi_arready axi_rdata:32 axi_rresp:2 axi_rvalid irq | C_S_AXI_ADDR_WIDTH=8 C_S_AXI_DATA_WIDTH=32
+axis_joiner | clk rst s_axis_tdata_1:8 s_axis_tvalid_1 s_axis_tlast_1 s_axis_tdata_2:8 s_axis_tvalid_2 s_axis_tlast_2 s_axis_tdata_3:8 s_axis_tvalid_3 s_axis_tlast_3 m_axis_tready | s_axis_tready_1 s_axis_tready_2 s_axis_tready_3 m_axis_tdata:8 m_axis_tvalid m_axis_tlast m_axis_tuser:2 busy
+barrel_shifter_8bit | data_in:8 shift_bits:3 left_right | data_out:8
+bcd_counter | clk rst | ms_hr:4 ls_hr:4 ms_min:4 ls_min:4 ms_sec:4 ls_sec:4
+bcd_to_excess_3 | bcd:4 | excess3:4 error
+binary_to_one_hot_decoder | binary_in:5 | one_hot_out:32 | BINARY_WIDTH=5 OUTPUT_WIDTH=32
+caesar_cipher | input_char:8 key:4 | output_char:8
+car_parking_system | clk reset vehicle_entry_sensor vehicle_exit_sensor | available_spaces:4 count_car:4 led_status seven_seg_display_available_tens:7 seven_seg_display_available_units:7 seven_seg_display_count_tens:7 seven_seg_display_count_units:7 | TOTAL_SPACES=12
+cascaded_adder | clk rst_n i_valid i_data:64 | o_valid o_data:18 | IN_DATA_WIDTH=16 IN_DATA_NS=4
+clock_divider | clk rst_n sel:2 | clk_out
+signed_unsigned_comparator | i_A:5 i_B:5 i_mode i_enable | o_greater o_less o_equal | WIDTH=5
+complex_multiplier | clk arst_n a_real:16 a_imag:16 b_real:16 b_imag:16 | result_real:32 result_imag:32
+enhanced_fsm_signal_processor | i_clk i_rst_n i_enable i_clear i_ack i_fault i_vector_1:5 i_vector_2:5 i_vector_3:5 i_vector_4:5 i_vector_5:5 i_vector_6:5 | o_vector_1:8 o_vector_2:8 o_vector_3:8 o_vector_4:8 o_error o_fsm_status:2 o_ready
+low_pass_filter | clk reset valid_in data_in:128 coeffs:128 | data_out:35 valid_out | NUM_TAPS=8 DATA_WIDTH=16 COEFF_WIDTH=16
+advanced_decimator_with_adaptive_peak_detection | clk reset valid_in data_in:128 | data_out:32 peak_value:16 valid_out | N=8 DATA_WIDTH=16 DEC_FACTOR=4
+fsm_linear_reg | clk reset start x_in:16 w_in:16 b_in:16 | result1:32 result2:17 done | DATA_WIDTH=16
+convolutional_encoder | clk rst data_in | encoded_bit1 encoded_bit2
+data_bus_controller | clk rst_n m0_data:32 m0_valid m1_data:32 m1_valid s_ready | s_data:32 s_valid | AFINITY=0
+data_width_converter | clk reset data_in:32 data_valid | o_data_out:128 o_data_out_valid
+dbi_enc | clk rst_n data_in:40 | data_out:40 dbi_cntrl:2
+cvdp_copilot_decode_firstbit | Clk Rst In_Data:32 In_Valid | Out_FirstBit:5 Out_Found Out_Valid | InWidth_g=32 InReg_g=1 OutReg_g=1 PlRegs_g=1
+digital_dice_roller | clk reset button | dice_value:3 | DICE_MAX=6
+dig_stopwatch | clk reset start_stop | hour minutes:6 seconds:6 | CLK_FREQ=50000000
+sync_pos_neg_edge_detector | i_clk i_rstb i_detection_signal | o_negative_edge_detected o_positive_edge_detected
+field_extract | clk rst data:32 sof eof vld | field:16 field_vld
+apb_controller | clk reset_n select_a_i select_b_i select_c_i addr_a_i:32 addr_b_i:32 addr_c_i:32 data_a_i:32 data_b_i:32 data_c_i:32 apb_pready_i | apb_psel_o apb_penable_o apb_pwrite_o apb_paddr_o:32 apb_pwdata_o:32
+factorial | clk arst_n num_in:5 start | busy fact:64 done
+fibonacci_series | clk rst | fib_out:32 overflow_flag
+fifo_async | w_clk w_rst w_inc w_data:8 r_clk r_rst r_inc | w_full r_empty r_data:8 | DATA_WIDTH=8 DEPTH=16
+FILO_RTL | clk reset push pop data_in:8 | data_out:8 full empty | DATA_WIDTH=8 FILO_DEPTH=16
+fsm_seq_detector | clk_in rst_in seq_in | seq_detected
+gcd_top | clk rst go A:4 B:4 | OUT:4 done | WIDTH=4
+gf_multiplier | A:4 B:4 | result:4
+hamming_code_tx_for_4bit | data_in:4 | data_out:8
+hamming_code_receiver | data_in:8 | data_out:4
+hebb_gates | clk rst start a:4 b:4 gate_select:2 | w1:4 w2:4 bias:4 present_state:4 next_state:4
+hill_cipher | clk reset start plaintext:15 key:45 | ciphertext:15 done
+load_store_unit | clk rst_n dmem_gnt_i dmem_rvalid_i dmem_rsp_rdata_i:32 ex_if_req_i ex_if_we_i ex_if_type_i:2 ex_if_wdata_i:32 ex_if_addr_base_i:32 ex_if_addr_offset_i:32 | dmem_req_o dmem_req_addr_o:32 dmem_req_we_o dmem_req_be_o:4 dmem_req_wdata_o:32 ex_if_ready_o wb_if_rdata_o:32 wb_if_rvalid_o
+matrix_multiplier | matrix_a:128 matrix_b:128 | matrix_c:288 | ROW_A=4 COL_A=4 ROW_B=4 COL_B=4 INPUT_DATA_WIDTH=8 OUTPUT_DATA_WIDTH=18
+microcode_sequencer | clk cc ien oen r_en d_in:4 instr_in:5 c_inc_in c_n_in | d_out:4 c_inc_out c_n_out full empty
+morse_encoder | ascii_in:8 | morse_out:10 morse_length:4
+moving_average | clk reset data_in:12 | data_out:12
+nbit_swizzling | data_in:64 sel:2 | data_out:64 | DATA_WIDTH=64
+packet_controller | clk rst rx_data_8_i:8 rx_valid_i tx_done_tick_i | tx_data_8_o:8 tx_start_o
+palindrome_detect | clk reset bit_stream | palindrome_detected | N=3
+perceptron_gates | clk rst_n x1:4 x2:4 gate_select:2 learning_rate threshold:4 | percep_w1:4 percep_w2:4 percep_bias:4 present_addr:4 stop input_index:3 y_in:4 y:4 prev_percep_wt_1:4 prev_percep_wt_2:4 prev_percep_bias:4
+cvdp_copilot_perf_counters | clk reset cpu_trig_i sw_req_i | p_count_o:32 | CNT_W=32
+perfect_squares_generator | clk reset | sqr_o:32
+piso_8bit | clk rst | serial_out
+cvdp_prbs_gen | clk rst data_in:16 | data_out:16 | CHECK_MODE=0 POLY_LENGTH=31 POLY_TAP=3 WIDTH=16
+restoring_division | clk rst start dividend:6 divisor:6 | quotient:6 remainder:6 valid | WIDTH=6
+reverse_bits | num_in:32 | num_out:32
+secure_read_write_bus_interface | i_capture_pulse i_reset_bar i_addr:8 i_data_in:8 i_key_in:8 i_read_write_enable | o_data_out:8 o_error | p_data_width=8 p_addr_width=8 p_configurable_key=170
+secure_read_write_register_bank | i_capture_pulse i_rst_n i_addr:8 i_data_in:8 i_read_write_enable | o_data_out:8 | p_address_width=8 p_data_width=8 p_unlock_code_0=171 p_unlock_code_1=205
+binary_to_one_hot_decoder_sequential | i_clk i_rstb i_binary_in:5 | o_one_hot_out:32 | BINARY_WIDTH=5 OUTPUT_WIDTH=32
+serial_in_parallel_out_8bit | clock serial_in | parallel_out:8
+SetBitStreamCalculator | i_clk i_rst_n i_bit_in i_ready | o_set_bit_count:8 | p_max_set_bit_count_width=8
+sorting_engine | clk rst start in_data:64 | out_data:64 done | N=8 WIDTH=8
+static_branch_predict | fetch_pc_i:32 fetch_rdata_i:32 fetch_valid_i register_addr_i:32 | predict_branch_taken_o predict_branch_pc_o:32
+sync_lifo | clock reset write_en read_en data_in:8 | data_out:8 full empty | DATA_WIDTH=8 ADDR_WIDTH=3
+sync_serial_communication_tx_rx | clk reset_n sel:3 data_in:64 | data_out:64 done
+thermostat | i_clk i_rst i_clr i_enable i_fan_on i_fault i_temp_feedback:6 | o_state:3 o_heater_full o_heater_medium o_heater_low o_aircon_full o_aircon_medium o_aircon_low o_fan
+ttc_counter_lite | clk reset axi_addr:4 axi_wdata:32 axi_write_en axi_read_en | axi_rdata:32 interrupt
+unpack_one_hot | sign size one_hot_selector:3 source_reg:256 | destination_reg:512
+vending_machine | clk rst coin_input:4 item_selected:3 item_button cancel | dispense_item dispense_item_id:3 return_change return_money change_amount:5 error
+vga_controller | clock reset color_in:8 | hsync vsync red:8 green:8 blue:8 next_x:10 next_y:10 sync clk blank
+wishbone_to_ahb_bridge | clk_i rst_i cyc_i stb_i sel_i:4 we_i addr_i:32 data_i:32 hclk hreset_n hrdata:32 hresp:2 hready | data_o:32 ack_o htrans:2 hsize:3 hburst:3 hwrite haddr:32 hwdata:32

@@ -1,0 +1,25 @@
+{
+  "chipmate": {
+    "examples/verilogeval_v2.jsonl": "3b4ba2d91beadbaef02d031e958ae6ccff7d5c0a59ee22b1a6db032926d0e618",
+    "paper_repro/chipbench/chipbench_score.py": "8599ca4b4de7538e5e365fe20ca5ed5b451169d49a896ec41ab043a64eec9e59",
+    "paper_repro/cvdp/eval_cvdp_verilog.py": "4d9fce62a4690f957513b68bff8b455d99a9d53956bd416ff602365317b357ac",
+    "paper_repro/rtllm/rtllm_framework.py": "f8f21e59564d33d5a906cf116d9be18d234d94a6fa85e97ce4660fde2d286552",
+    "paper_repro/vev2/spec_reword.py": "e011cbf37dc29beef7dd36f670a24834192d3d2b1002322c169a1828f29bde7b",
+    "paper_repro/vev2/vev2_framework.py": "ee1579ce52cd65ce9d9ba735870676dd7f955ef1d04c1e6092ec3ac8e2aa16b1"
+  },
+  "metadata": {
+    "cvdp/interfaces.txt": "fb61bcbfa4a1cc671773fa13dc1f4423534cc835b1815bf60df98701e55c407f",
+    "chipbench/version.json": "d1a26d00fddc216f54ee868d984d872eb7025ff2f2c83ebb181c6662f625ad0f",
+    "rtllm/manifest.json": "1e3dfb761869effb3622b05617fb3f629e993d7abd9500fd91c694b613b65fc9"
+  },
+  "licenses": {
+    "rtllm/source/LICENSE": "a32206bcfbf5d6bb23be8a876de424d8a8d2a0e30a9adc9f8e1b3139fada9176",
+    "chipbench/LICENSE": "57ba983be500462670e5e6de0655ed6fb0a30b4b17be8030ec935bb514b562d1",
+    "cvdp/LICENSE": "cedcd612607018ad841d87d7f1c877630778a50c71692610fe76acdc22700719",
+    "cvdp/NOTICE": "3d8753e57eab52910ccb61a1ee09113c43e9382ccd98d5860b5621aff8d932dd"
+  },
+  "cvdp_revision": "5b807d945f6a99aa645f7e43a64a2115e281b4bf",
+  "cvdp": {
+    "cvdp_v1.1.0_nonagentic_code_generation_no_commercial.jsonl": "cbcd81295561ebb16e4d857e096f4d9908d042c33aff3b58abf236e868411857"
+  }
+}

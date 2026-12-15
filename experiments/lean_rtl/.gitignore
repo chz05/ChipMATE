@@ -1,0 +1,14 @@
+/data/rtllm/source/
+/data/chipbench/Verilog Gen/
+/data/chipbench/REVISION
+/data/cvdp/*.jsonl
+/data/*/LICENSE*
+/data/*/NOTICE*
+/.clones/
+/.cache/
+/.deps/
+/.cvdp-venv/
+/.elan/
+/NL2Chip/
+/analysis/direct_sc*/
+/work/

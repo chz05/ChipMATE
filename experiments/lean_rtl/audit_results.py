@@ -1,0 +1,149 @@
+"""Cross-check the archived Goedel runs offline, without model or simulator access."""
+import argparse
+import csv
+import json
+import math
+import re
+from collections import Counter
+from pathlib import Path
+
+RUNS = ("fp8_all", "fp8_replay", "bf16_all")
+SIZES = {"vev2": 156, "rtllm": 33, "chipbench": 30, "cvdp": 78}
+SEEDS = range(5)
+MODES = ("functional", "strict")
+
+
+def check(ok, message):
+    if not ok:
+        raise ValueError(message)
+
+
+def read_csv(path):
+    with path.open(encoding="utf-8", newline="") as stream:
+        return list(csv.DictReader(stream))
+
+
+def index(rows, key, expected, label):
+    result = {key(row): row for row in rows}
+    check(len(rows) == len(result), f"{label} has duplicate keys")
+    mismatch = set(result) ^ expected
+    check(not mismatch, f"{label} has missing or extra keys {sorted(mismatch)[:4]}")
+    return result
+
+
+def totals(groups):
+    rows = [r for group in groups for r in group]
+    stats = dict(total_tasks=len(groups), samples=len(rows), completed=len(rows),
+                 pending=0, rtl=sum(r["emitted_rtl"] for r in rows),
+                 outcomes=dict(Counter(r["functional"] for r in rows)))
+    # With exactly five independent draws, the pass@1 estimator is the mean
+    # success fraction. At k=5 it is the fraction of tasks with any success.
+    for mode in MODES:
+        counts = [sum(r[mode] == "pass" for r in group) for group in groups]
+        passed, solved = sum(counts), sum(c > 0 for c in counts)
+        stats[mode] = dict(passed_samples=passed, solved=solved,
+                           pass_at_1=passed / len(rows), pass_at_5=solved / len(groups))
+    return stats
+
+
+def compare(expected, actual, label):
+    for key, value in expected.items():
+        other = actual[key]
+        if key in MODES:
+            compare(value, other, f"{label}/{key}")
+            continue
+        ok = (math.isclose(value, other, rel_tol=0, abs_tol=1e-12)
+              if isinstance(value, float) else value == other)
+        check(ok, f"{label}/{key} expected {value}, found {other}")
+
+
+def audit(path):
+    def load(name):
+        return json.loads((path / name).read_text(encoding="utf-8"))
+
+    manifest = load("manifest.json")
+    prompts = manifest["prompts"]
+    check(manifest["seeds"] == list(SEEDS), "Unexpected seed list")
+    check({s: len(v) for s, v in prompts.items()} == SIZES, "Unexpected suite sizes")
+    tasks = {(s, t) for s, hashes in prompts.items() for t in hashes}
+    for suite, task in tasks:
+        check(re.fullmatch("[0-9a-f]{64}", prompts[suite][task]), f"Bad hash for {task}")
+        check(suite != "chipbench" or task.startswith("self_contain_"), f"Not SC: {task}")
+    keys = {(s, t, i) for s, t in tasks for i in SEEDS}
+    raw = index(load("results.json"), lambda r: (r["suite"], r["id"], r["sample"]),
+                keys, "results.json")
+    samples = index(read_csv(path / "samples.csv"),
+                    lambda r: (r["suite"], r["task"], int(r["sample"])), keys, "samples.csv")
+    by_task = index(read_csv(path / "tasks.csv"), lambda r: (r["suite"], r["task"]),
+                    tasks, "tasks.csv")
+    normalized = {}
+    for key, row in raw.items():
+        status = row["status"]
+        strict = row.get("strict", status)
+        check(strict == status or (key[0] == "chipbench" and status == "pass"
+                                   and strict == "spec_violation"), f"Invalid strict result {key}")
+        rtl = row.get("rtl", False)
+        check(isinstance(rtl, bool) and (status != "pass" or rtl), f"Bad RTL flag {key}")
+        record = dict(tokens=row["tokens"], emitted_rtl=int(rtl), functional=status, strict=strict)
+        check(all(samples[key][k] == str(v) for k, v in record.items()), f"samples.csv {key}")
+        check(type(row["tokens"]) is int and 0 <= row["tokens"] <= manifest["params"]["max_tokens"],
+              f"Invalid token count {key}")
+        check(row["finish"] in ("stop", "length"), f"Invalid finish reason {key}")
+        normalized[key] = dict(record, finish=row["finish"])
+
+    groups = {}
+    for key, row in by_task.items():
+        group = [normalized[(*key, i)] for i in SEEDS]
+        groups[key] = group
+        stats = totals([group])
+        expected = dict(samples_passed=stats["strict"]["passed_samples"],
+                        functional_passed=stats["functional"]["passed_samples"],
+                        emitted=stats["rtl"], tokens=sum(r["tokens"] for r in group))
+        expected.update({f"sample_{i}": r["strict"] for i, r in enumerate(group)})
+        check(all(row[k] == str(v) for k, v in expected.items()), f"tasks.csv {key}")
+
+    summary = load("summary.json")
+    check(set(summary["suites"]) == set(SIZES), "Unexpected suites in summary")
+    computed = {}
+    for suite in [*SIZES, "total"]:
+        subset = [g for (s, _), g in groups.items() if suite == "total" or s == suite]
+        computed[suite] = totals(subset)
+        stored = summary["chipmate_combined"] if suite == "total" else summary["suites"][suite]
+        compare(computed[suite], stored, suite)
+    return manifest, normalized, computed
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("root", nargs="?", type=Path, default=Path(__file__).resolve().parent / "results")
+    args = parser.parse_args()
+    manifests, records, stats = {}, {}, {}
+    for run in RUNS:
+        try:
+            manifests[run], records[run], stats[run] = audit(args.root / run)
+        except (OSError, KeyError, TypeError, ValueError, csv.Error) as exc:
+            parser.error(f"{run} failed audit: {exc}")
+    for run, expected in (("fp8_replay", "fp8"), ("bf16_all", "bf16")):
+        if manifests[run].get("checkpoint", {}).get("precision") != expected:
+            parser.error(f"Unexpected checkpoint precision in {run}")
+    for run in RUNS[1:]:
+        for field in ("prompts", "model", "params", "temperatures", "chipbench_revision"):
+            if manifests[run][field] != manifests["fp8_all"][field]:
+                parser.error(f"{run} disagrees with fp8_all on {field}")
+    for key, original in records["fp8_all"].items():
+        if records["fp8_replay"][key] != original:
+            parser.error(f"FP8 replay disagrees on {key}")
+
+    print("Run          Suite       Tasks  Samples   RTL   Functional @1       @5    Strict @1       @5")
+    for run in RUNS:
+        for suite, row in stats[run].items():
+            print(f"{run:12} {suite:11} {row['total_tasks']:5} {row['samples']:8} {row['rtl']:5}"
+                  f" {row['functional']['pass_at_1']:15.2%} {row['functional']['pass_at_5']:8.2%}"
+                  f" {row['strict']['pass_at_1']:12.2%} {row['strict']['pass_at_5']:8.2%}")
+    print("Verified 297 tasks x 5 seeds per run. All three manifests agree on prompt hashes.")
+    print("All 1,485 FP8 replay rows match on tokens, finish reason, RTL flag and both verdicts.")
+    print("This audit checks archived records only. It does not compare raw model text or rerun simulation.")
+
+
+if __name__ == "__main__":
+    main()

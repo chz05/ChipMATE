@@ -1,0 +1,408 @@
+{
+  "source": "https://github.com/hkust-zhiyao/RTLLM",
+  "revision": "41b26896e33b536940116a975626455eed3de65e",
+  "chipmate": [
+    {
+      "id": "accu",
+      "top": "accu",
+      "ref_top": "verified_accu",
+      "directory": "Arithmetic/Accumulator/accu",
+      "reference": "verified_accu.v",
+      "sha256": "945229392d3bc92d829c37e06e5ca8929a3b339d2936be54206a4c1684b55fc2"
+    },
+    {
+      "id": "adder_16bit",
+      "top": "adder_16bit",
+      "ref_top": "verified_adder_16bit",
+      "directory": "Arithmetic/Adder/adder_16bit",
+      "reference": "verified_adder_16bit.v",
+      "sha256": "bd6a51ba226f4977cfa7218fc96ef1962628b1b413185219d905825524882141"
+    },
+    {
+      "id": "adder_8bit",
+      "top": "adder_8bit",
+      "ref_top": "verified_adder_8bit",
+      "directory": "Arithmetic/Adder/adder_8bit",
+      "reference": "verified_adder_8bit.v",
+      "sha256": "dfd19bd6deaa7b8ac91c41ccbf481c2fdf74619d20050eb8c91090ee02dfb360"
+    },
+    {
+      "id": "adder_bcd",
+      "top": "adder_bcd",
+      "ref_top": "adder_bcd",
+      "directory": "Arithmetic/Adder/adder_bcd",
+      "reference": "verified_adder_bcd.v",
+      "sha256": "f39b4fd982d6bca8178581725c72d1f7b8dff4d0b6eae1faaa1ef635fa985cb3"
+    },
+    {
+      "id": "comparator_3bit",
+      "top": "comparator_3bit",
+      "ref_top": "comparator_3bit",
+      "directory": "Arithmetic/Comparator/comparator_3bit",
+      "reference": "verified_comparator_3bit.v",
+      "sha256": "d7e0b4e96d6f58318ab338a0258f62201048d4f4de220929b41e2603bb5baa01"
+    },
+    {
+      "id": "comparator_4bit",
+      "top": "comparator_4bit",
+      "ref_top": "comparator_4bit",
+      "directory": "Arithmetic/Comparator/comparator_4bit",
+      "reference": "verified_comparator_4bit.v",
+      "sha256": "cccd770db80ffa2c7b1969ad757fae35dbd33dc5d345a974dc7bc8329741ea47"
+    },
+    {
+      "id": "div_16bit",
+      "top": "div_16bit",
+      "ref_top": "verified_div_16bit",
+      "directory": "Arithmetic/Divider/div_16bit",
+      "reference": "verified_div_16bit.v",
+      "sha256": "3fb276518c3b0961b9b0378f0e683ba440b32feabfdcad53e09c1ddebba0ab47"
+    },
+    {
+      "id": "radix2_div",
+      "top": "radix2_div",
+      "ref_top": "verified_radix2_div",
+      "directory": "Arithmetic/Divider/radix2_div",
+      "reference": "verified_radix2_div.v",
+      "sha256": "4f8989e3040e03ec05a60e071837920b70251def299468f0b33e09754ce48483"
+    },
+    {
+      "id": "multi_16bit",
+      "top": "multi_16bit",
+      "ref_top": "verified_multi_16bit",
+      "directory": "Arithmetic/Multiplier/multi_16bit",
+      "reference": "verified_multi_16bit.v",
+      "sha256": "ed70e5f15fdb91c4fab65fce8b6021c69462a062c8a7079b610b42141d8784f4"
+    },
+    {
+      "id": "multi_8bit",
+      "top": "multi_8bit",
+      "ref_top": "multi_8bit",
+      "directory": "Arithmetic/Multiplier/multi_8bit",
+      "reference": "verified_multi_8bit.v",
+      "sha256": "0a7d2b89f9722a495c3d2034fd13c96acb7da2ae33122d84316127a2eff27115"
+    },
+    {
+      "id": "sub_64bit",
+      "top": "sub_64bit",
+      "ref_top": "sub_64bit",
+      "directory": "Arithmetic/Substractor/sub_64bit",
+      "reference": "verified_sub_64bit.v",
+      "sha256": "9d7ca5e4020ee4cb6314a602e36c0531ade36194e2af2f0c1f52fcad91905916"
+    },
+    {
+      "id": "JC_counter",
+      "top": "JC_counter",
+      "ref_top": "verified_JC_counter",
+      "directory": "Control/Counter/JC_counter",
+      "reference": "verified_JC_counter.v",
+      "sha256": "1de6b5f039ca9c6d0f9d9965d7b190069a3517f50afead774395b58186d03f33"
+    },
+    {
+      "id": "counter_12",
+      "top": "counter_12",
+      "ref_top": "verified_counter_12",
+      "directory": "Control/Counter/counter_12",
+      "reference": "verified_counter_12.v",
+      "sha256": "785e835376e260fc300a4ae153304fef59066bd36380f41f225fe12903121b1f"
+    },
+    {
+      "id": "ring_counter",
+      "top": "ring_counter",
+      "ref_top": "ring_counter",
+      "directory": "Control/Counter/ring_counter",
+      "reference": "verified_ring_counter.v",
+      "sha256": "1fafc7663282bfbb65b715531c0da9b37838221934a0230dbba58ee63663fb07"
+    },
+    {
+      "id": "up_down_counter",
+      "top": "up_down_counter",
+      "ref_top": "up_down_counter",
+      "directory": "Control/Counter/up_down_counter",
+      "reference": "verified_up_down_counter.v",
+      "sha256": "edd9365956bb4d0cc3a08deafabe0c1c15c2a5fcf8668cf391a75a055dd17a09"
+    },
+    {
+      "id": "sequence_detector",
+      "top": "sequence_detector",
+      "ref_top": "sequence_detector",
+      "directory": "Control/Finite State Machine/sequence_detector",
+      "reference": "verified_sequence_detector.v",
+      "sha256": "5dc211e2473b5501ea75b8d876530c54c46e2209be38149c258d7e8eb4327f30"
+    },
+    {
+      "id": "LIFObuffer",
+      "top": "LIFObuffer",
+      "ref_top": "LIFObuffer",
+      "directory": "Memory/LIFO/LIFObuffer",
+      "reference": "verified_LIFObuffer.v",
+      "sha256": "97d6fab4b2f74fd2e8d05ad7de4217aa71213d3b1e993ce9ad4ff8cf355aed02"
+    },
+    {
+      "id": "freq_divbyfrac",
+      "top": "freq_divbyfrac",
+      "ref_top": "freq_divbyfrac",
+      "directory": "Miscellaneous/Frequency divider/freq_divbyfrac",
+      "reference": "verified_freq_divbyfrac.v",
+      "sha256": "a045876df9b1618c2ed084ac86c98e7bc4aefba16cae265cbc9731fed6ecfd64"
+    },
+    {
+      "id": "edge_detect",
+      "top": "edge_detect",
+      "ref_top": "verified_edge_detect",
+      "directory": "Miscellaneous/Others/edge_detect",
+      "reference": "verified_edge_detect.v",
+      "sha256": "a84b5dd74c307a5bbc933cb1fa664738729217af9d681c0c0ff87a11ba822dfe"
+    },
+    {
+      "id": "parallel2serial",
+      "top": "parallel2serial",
+      "ref_top": "verified_parallel2serial",
+      "directory": "Miscellaneous/Others/parallel2serial",
+      "reference": "verified_parallel2serial.v",
+      "sha256": "42805f43de00f6ed0f50250b9047d1087e0895d3d05ff4df7e19dc90b263620f"
+    },
+    {
+      "id": "pulse_detect",
+      "top": "pulse_detect",
+      "ref_top": "verified_pulse_detect",
+      "directory": "Miscellaneous/Others/pulse_detect",
+      "reference": "verified_pulse_detect.v",
+      "sha256": "8c4b823639ac8fe966b54a727dc2c7bfeb0ab8a2894acd5cdc4ea7edbadb7594"
+    },
+    {
+      "id": "serial2parallel",
+      "top": "serial2parallel",
+      "ref_top": "verified_serial2parallel",
+      "directory": "Miscellaneous/Others/serial2parallel",
+      "reference": "verified_serial2parallel.v",
+      "sha256": "7bb6ad171473fcbae19023814984b21c91a4a683fcd5008b28a88150e04d26c3"
+    },
+    {
+      "id": "synchronizer",
+      "top": "synchronizer",
+      "ref_top": "verified_synchronizer",
+      "directory": "Miscellaneous/Others/synchronizer",
+      "reference": "verified_synchronizer.v",
+      "sha256": "920311be2b255c6325a1f6953f086a5fe4123125bbebbce7dc61aac25820aa36"
+    },
+    {
+      "id": "traffic_light",
+      "top": "traffic_light",
+      "ref_top": "verified_traffic_light",
+      "directory": "Miscellaneous/Others/traffic_light",
+      "reference": "verified_traffic_light.v",
+      "sha256": "fc9e7201aa6c157af9120cd783b9d45166a89d05f7475625b85a02acde66954d"
+    },
+    {
+      "id": "width_8to16",
+      "top": "width_8to16",
+      "ref_top": "verified_width_8to16",
+      "directory": "Miscellaneous/Others/width_8to16",
+      "reference": "verified_width_8to16.v",
+      "sha256": "826c8189f9d027e873885e54957fb360f09a42b9b21c525d08075b81d984e108"
+    },
+    {
+      "id": "RAM",
+      "top": "RAM",
+      "ref_top": "verified_RAM",
+      "directory": "Miscellaneous/RISC-V/RAM",
+      "reference": "verified_RAM.v",
+      "sha256": "76bb0a63586d24b6ce0b9a41dde000be26179644cf9bc8bf512327e81d731522"
+    },
+    {
+      "id": "ROM",
+      "top": "ROM",
+      "ref_top": "ROM",
+      "directory": "Miscellaneous/RISC-V/ROM",
+      "reference": "verified_ROM.v",
+      "sha256": "f9cf464331380673884bb0d118b2e964ff9a50e66cd08e0a851c66b8c4c8a3ed"
+    },
+    {
+      "id": "alu",
+      "top": "alu",
+      "ref_top": "verified_alu",
+      "directory": "Miscellaneous/RISC-V/alu",
+      "reference": "verified_alu.v",
+      "sha256": "6f70600c940ce2fab1ce107c189ffa13854a76dd7e034ca18062e6f4af293306"
+    },
+    {
+      "id": "clkgenerator",
+      "top": "clkgenerator",
+      "ref_top": "clkgenerator",
+      "directory": "Miscellaneous/RISC-V/clkgenerator",
+      "reference": "verified_clkgenerator.v",
+      "sha256": "bf12a21f87373c26e5c435e901e861b459142dcc4412738d41a038c263e1154f"
+    },
+    {
+      "id": "instr_reg",
+      "top": "instr_reg",
+      "ref_top": "instr_reg",
+      "directory": "Miscellaneous/RISC-V/instr_reg",
+      "reference": "verified_instr_reg.v",
+      "sha256": "bba14812a32c49eb9c19991b2e9a202cbe33b03ccf5b824f5fecadbc92dd2b92"
+    },
+    {
+      "id": "pe",
+      "top": "pe",
+      "ref_top": "verified_pe",
+      "directory": "Miscellaneous/RISC-V/pe",
+      "reference": "verified_pe.v",
+      "sha256": "1a184f85506f4046bcdb22a52ef2bb9a434ca868e03e09ea8380c417a687222f"
+    },
+    {
+      "id": "signal_generator",
+      "top": "signal_generator",
+      "ref_top": "verified_signal_generator",
+      "directory": "Miscellaneous/Signal generation/signal_generator",
+      "reference": "verified_signal_generator.v",
+      "sha256": "6afe7fd7502bb8f3e9139816480df973f6b2fa756bcc90312844becc5a5f993f"
+    },
+    {
+      "id": "square_wave",
+      "top": "square_wave",
+      "ref_top": "square_wave",
+      "directory": "Miscellaneous/Signal generation/square_wave",
+      "reference": "verified_square_wave.v",
+      "sha256": "ca7b848c9a0b1918c520c6501eaf5a6a003a5d7d51a82423e3668e46c6e1252f"
+    }
+  ],
+  "extra": [
+    {
+      "id": "adder_32bit",
+      "top": "adder_32bit",
+      "ref_top": "verified_adder_32bit",
+      "directory": "Arithmetic/Adder/adder_32bit",
+      "reference": "verified_adder_32bit.v",
+      "sha256": "9d9e94b874830e9a67cc78eade28dcfb3afe9e4ada17a4001eeab9381a526b17"
+    },
+    {
+      "id": "adder_pipe_64bit",
+      "top": "adder_pipe_64bit",
+      "ref_top": "verified_adder_64bit",
+      "directory": "Arithmetic/Adder/adder_pipe_64bit",
+      "reference": "verified_adder_64bit.v",
+      "sha256": "ae5d23c6f60141fddf549ee00a05545ad89e82bc8218a9b7482b4bfa5d32042a"
+    },
+    {
+      "id": "multi_booth_8bit",
+      "top": "multi_booth_8bit",
+      "ref_top": "verified_multi_booth_8bit",
+      "directory": "Arithmetic/Multiplier/multi_booth_8bit",
+      "reference": "verified_booth4_mul.v",
+      "sha256": "fbcaaab2553dfed563b6aa831c188814ba8c8ffd1bfb4747ad0175b6a183c689"
+    },
+    {
+      "id": "multi_pipe_4bit",
+      "top": "multi_pipe_4bit",
+      "ref_top": "verified_multi_pipe",
+      "directory": "Arithmetic/Multiplier/multi_pipe_4bit",
+      "reference": "verified_multi_pipe_4bit.v",
+      "sha256": "dd9390d9ba8509b4f5f96ac2bb6b530e4a4afa40c923ddce5afb42ed00ff01e4"
+    },
+    {
+      "id": "multi_pipe_8bit",
+      "top": "multi_pipe_8bit",
+      "ref_top": "verified_multi_pipe_8bit",
+      "directory": "Arithmetic/Multiplier/multi_pipe_8bit",
+      "reference": "verified_multi_pipe_8bit.v",
+      "sha256": "590793db2228755eb29baa457277be24a75db02cecd928815a5ae44647f69c2d"
+    },
+    {
+      "id": "fixed_point_adder",
+      "top": "fixed_point_adder",
+      "ref_top": "fixed_point_adder",
+      "directory": "Arithmetic/Other/fixed_point_adder",
+      "reference": "verified_fixed_point_adder.v",
+      "sha256": "9fe4f29997500509b522240c50178f60cc6e29391244ecc8beb7cbcd0557f8a7"
+    },
+    {
+      "id": "fixed_point_substractor",
+      "top": "fixed_point_subtractor",
+      "ref_top": "fixed_point_subtractor",
+      "directory": "Arithmetic/Other/fixed_point_substractor",
+      "reference": "verified_fixed_point_substractor.v",
+      "sha256": "a5abd7ce500b0b6fcba47f3aeff540f707d4820b4d5c41bbe8bc7608a368e917"
+    },
+    {
+      "id": "float_multi",
+      "top": "float_multi",
+      "ref_top": "float_multi",
+      "directory": "Arithmetic/Other/float_multi",
+      "reference": "verified_float_multi.v",
+      "sha256": "c8ff4ee390a175b24bef8680f6b4afa0c0f2f4e4ac08ac13d1a768de5b425e8f"
+    },
+    {
+      "id": "fsm",
+      "top": "fsm",
+      "ref_top": "verified_fsm",
+      "directory": "Control/Finite State Machine/fsm",
+      "reference": "verified_fsm.v",
+      "sha256": "787fe69517207dbe58abcbc81eb81126f84323fab5338741f92593697b1f4428"
+    },
+    {
+      "id": "asyn_fifo",
+      "top": "asyn_fifo",
+      "ref_top": "verified_asyn_fifo",
+      "directory": "Memory/FIFO/asyn_fifo",
+      "reference": "verified_asyn_fifo.v",
+      "sha256": "8c9c9a2d393e71eef6df56b0868d896da93f3728c5e2b35dab4f3ceec9eef820"
+    },
+    {
+      "id": "LFSR",
+      "top": "LFSR",
+      "ref_top": "LFSR",
+      "directory": "Memory/Shifter/LFSR",
+      "reference": "verified_LFSR.v",
+      "sha256": "abfa26438f9a31d061d5a8d2952bacd2f32613530134e9a3e91337dcb7a90413"
+    },
+    {
+      "id": "barrel_shifter",
+      "top": "barrel_shifter",
+      "ref_top": "barrel_shifter",
+      "directory": "Memory/Shifter/barrel_shifter",
+      "reference": "verified_barrel_shifter.v",
+      "sha256": "f6cca6f9482bc45312df879b780ac04823f9e993bc16ff96369ab100eea85f76"
+    },
+    {
+      "id": "right_shifter",
+      "top": "right_shifter",
+      "ref_top": "verified_right_shifter",
+      "directory": "Memory/Shifter/right_shifter",
+      "reference": "verified_right_shifter.v",
+      "sha256": "49e3145a6d9bef3d77df8bf96bb796274b8b9d660a0bd0d3cd42691ee824c0ac"
+    },
+    {
+      "id": "freq_div",
+      "top": "freq_div",
+      "ref_top": "freq_div",
+      "directory": "Miscellaneous/Frequency divider/freq_div",
+      "reference": "verified_freq_div.v",
+      "sha256": "938e183df55fb1dff02b124e031fab5914d33eccdd4cb4b1d271f609d2df250d"
+    },
+    {
+      "id": "freq_divbyeven",
+      "top": "freq_divbyeven",
+      "ref_top": "freq_divbyeven",
+      "directory": "Miscellaneous/Frequency divider/freq_divbyeven",
+      "reference": "verified_freq_divbyeven.v",
+      "sha256": "eb2f0fd7f8cdee3e7a4583fb06dafec6121da573e29facadd98fd06dd46b3275"
+    },
+    {
+      "id": "freq_divbyodd",
+      "top": "freq_divbyodd",
+      "ref_top": "freq_divbyodd",
+      "directory": "Miscellaneous/Frequency divider/freq_divbyodd",
+      "reference": "verified_freq_divbyodd.v",
+      "sha256": "f0776dd277e713e05475f2fceb3d85314e9342f90d013ee25c7bbe4f316bf5cf"
+    },
+    {
+      "id": "calendar",
+      "top": "calendar",
+      "ref_top": "verified_calendar",
+      "directory": "Miscellaneous/Others/calendar",
+      "reference": "verified_calendar.v",
+      "sha256": "3477745bee060b1aeba2f736e086cebe24f71c1ac1e154d1b1fdf7243275454e"
+    }
+  ]
+}

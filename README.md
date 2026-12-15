@@ -4,6 +4,7 @@ Multi-agent inference framework for RTL code generation with LLM cross-verificat
 
 - **Website:** [https://chipmate.picasso-lab.com](https://chipmate.picasso-lab.com)
 - **Models:** [core12345/ChipMATE-V-4B](https://huggingface.co/core12345/ChipMATE-V-4B) · [core12345/ChipMATE-P-4B](https://huggingface.co/core12345/ChipMATE-P-4B) · [core12345/ChipMATE-V-9B](https://huggingface.co/core12345/ChipMATE-V-9B) · [core12345/ChipMATE-P-9B](https://huggingface.co/core12345/ChipMATE-P-9B)
+- **Separate experiment:** [Lean-to-RTL benchmarks, scripts and archived results](experiments/lean_rtl/README.md)
 
 ChipMATE pairs a **Verilog-generating agent** with a **Python reference-model agent** that mutually verify each other's outputs on random stimuli. The two agents iteratively refine their code through cross-verification feedback until they agree. No golden testbench, no human spec annotations, no API dependency at deployment time.
 

@@ -1,0 +1,48 @@
+{
+  "model": "Goedel-Prover-V3",
+  "precision": "bf16",
+  "params": {
+    "max_tokens": 4096,
+    "top_p": 0.95,
+    "top_k": 20,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    }
+  },
+  "seed": 0,
+  "temperature": 1.0,
+  "revision": "d9354fb0d73390eeb5c98c3d40056ea8a43d17f7",
+  "scorer_sha256": "8714b8dd9ad884a8a8f1ea94b28e9cae12039100eccb72497f09d81db7324c73",
+  "n": 30,
+  "outcomes": {
+    "lean": {
+      "pass": 1,
+      "invalid_dsl": 8,
+      "mismatch": 7,
+      "lean_compile_fail": 12,
+      "generation_limit": 2
+    },
+    "direct": {
+      "pass": 10,
+      "mismatch": 9,
+      "generation_limit": 5,
+      "compile_fail": 3,
+      "invalid_module": 3
+    },
+    "lean_strict": {
+      "spec_violation": 1,
+      "invalid_dsl": 8,
+      "mismatch": 7,
+      "lean_compile_fail": 12,
+      "generation_limit": 2
+    },
+    "direct_strict": {
+      "spec_violation": 3,
+      "pass": 7,
+      "mismatch": 9,
+      "generation_limit": 5,
+      "compile_fail": 3,
+      "invalid_module": 3
+    }
+  }
+}

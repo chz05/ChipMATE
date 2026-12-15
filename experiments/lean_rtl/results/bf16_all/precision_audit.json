@@ -1,0 +1,148 @@
+{
+  "samples": {
+    "identical_text": 409,
+    "samples": 1485
+  },
+  "max_observed_tokens": [
+    12138,
+    10051
+  ],
+  "paired_bootstrap": {
+    "functional": {
+      "vev2": {
+        "pass_at_1": {
+          "delta_pp": 1.1538461538461537,
+          "low_pp": -0.8974358974358974,
+          "high_pp": 3.2051282051282066
+        },
+        "pass_at_5": {
+          "delta_pp": -3.2051282051282053,
+          "low_pp": -7.692307692307693,
+          "high_pp": 1.2820512820512822
+        }
+      },
+      "rtllm": {
+        "pass_at_1": {
+          "delta_pp": 0.6060606060606063,
+          "low_pp": -3.0303030303030303,
+          "high_pp": 4.242424242424243
+        },
+        "pass_at_5": {
+          "delta_pp": 0.0,
+          "low_pp": -12.121212121212121,
+          "high_pp": 12.121212121212121
+        }
+      },
+      "chipbench": {
+        "pass_at_1": {
+          "delta_pp": 0.6666666666666666,
+          "low_pp": -1.3333333333333335,
+          "high_pp": 2.666666666666667
+        },
+        "pass_at_5": {
+          "delta_pp": 0.0,
+          "low_pp": 0.0,
+          "high_pp": 0.0
+        }
+      },
+      "cvdp": {
+        "pass_at_1": {
+          "delta_pp": 0.0,
+          "low_pp": -1.5384615384615385,
+          "high_pp": 1.5384615384615385
+        },
+        "pass_at_5": {
+          "delta_pp": 1.2820512820512822,
+          "low_pp": -3.8461538461538467,
+          "high_pp": 6.410256410256411
+        }
+      },
+      "all": {
+        "pass_at_1": {
+          "delta_pp": 0.7407407407407408,
+          "low_pp": -0.47138047138047146,
+          "high_pp": 2.0202020202020203
+        },
+        "pass_at_5": {
+          "delta_pp": -1.3468013468013469,
+          "low_pp": -4.377104377104377,
+          "high_pp": 1.6835016835016836
+        },
+        "paired_solved": {
+          "gained": 9,
+          "lost": 13,
+          "exact_mcnemar_p": 0.5234670639038086
+        }
+      }
+    },
+    "strict": {
+      "vev2": {
+        "pass_at_1": {
+          "delta_pp": 1.1538461538461537,
+          "low_pp": -0.8974358974358975,
+          "high_pp": 3.2051282051282066
+        },
+        "pass_at_5": {
+          "delta_pp": -3.2051282051282053,
+          "low_pp": -7.692307692307693,
+          "high_pp": 1.2820512820512822
+        }
+      },
+      "rtllm": {
+        "pass_at_1": {
+          "delta_pp": 0.6060606060606063,
+          "low_pp": -3.0303030303030303,
+          "high_pp": 4.242424242424243
+        },
+        "pass_at_5": {
+          "delta_pp": 0.0,
+          "low_pp": -12.121212121212121,
+          "high_pp": 12.121212121212121
+        }
+      },
+      "chipbench": {
+        "pass_at_1": {
+          "delta_pp": -0.6666666666666666,
+          "low_pp": -2.0000000000000004,
+          "high_pp": 0.0
+        },
+        "pass_at_5": {
+          "delta_pp": 0.0,
+          "low_pp": 0.0,
+          "high_pp": 0.0
+        }
+      },
+      "cvdp": {
+        "pass_at_1": {
+          "delta_pp": 0.0,
+          "low_pp": -1.5384615384615385,
+          "high_pp": 1.5384615384615385
+        },
+        "pass_at_5": {
+          "delta_pp": 1.2820512820512822,
+          "low_pp": -3.8461538461538467,
+          "high_pp": 6.410256410256411
+        }
+      },
+      "all": {
+        "pass_at_1": {
+          "delta_pp": 0.6060606060606061,
+          "low_pp": -0.6060606060606061,
+          "high_pp": 1.8181818181818188
+        },
+        "pass_at_5": {
+          "delta_pp": -1.3468013468013469,
+          "low_pp": -4.377104377104377,
+          "high_pp": 1.6835016835016836
+        },
+        "paired_solved": {
+          "gained": 9,
+          "lost": 13,
+          "exact_mcnemar_p": 0.5234670639038086
+        }
+      }
+    }
+  },
+  "method": "20,000 paired bootstrap draws stratified by suite. Each sampled task retains all five seeds. Percentile 95% intervals in percentage points measure variation across tasks, conditional on the seeds.",
+  "rng_seed": 20261215
+}
