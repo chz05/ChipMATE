@@ -198,15 +198,20 @@ def evaluate(job, folder, seed, replay=None, model=MODEL):
 def stats(rows, total):
     counts = Counter(row['status'] for row in rows)
     done = len(rows)
-    if len({(r['suite'],r['id'],r['sample']) for r in rows}) != done or done > total*SAMPLES:
+    if any(type(r['sample']) is not int or r['sample'] not in range(SAMPLES) for r in rows):
+        raise ValueError('Invalid sample index')
+    if (len({(r['suite'],r['id'],r['sample']) for r in rows}) != done or
+            len({(r['suite'],r['id']) for r in rows}) > total):
         raise ValueError('Duplicate or excess records')
     state = dict(total_tasks=total, samples=total*SAMPLES, completed=done, pending=total*SAMPLES-done,
                  rtl=sum(bool(r.get('rtl')) for r in rows), outcomes=dict(sorted(counts.items())))
     for field in ('strict','functional'):
         hits = [r for r in rows if r.get(field,r['status']) == 'pass']
+        # Worker completion order is unrelated to the sample number.
+        first_passed = sum(r['sample'] == 0 for r in hits)
         solved = len({(r['suite'],r['id']) for r in hits})
-        state[field] = dict(passed_samples=len(hits), solved=solved,
-                            pass_at_1=len(hits)/(SAMPLES*total) if not state['pending'] else None,
+        state[field] = dict(passed_samples=len(hits), first_passed=first_passed, solved=solved,
+                            pass_at_1=first_passed/total if not state['pending'] else None,
                             pass_at_5=solved/total if not state['pending'] else None)
     return state
 

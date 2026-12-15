@@ -8,7 +8,9 @@ This experiment asks how well Lean theorem provers and a code model implement di
 2. Ask for the body of a Lean circuit, supply the signature, and compile with NL2Chip. Connect the generated SystemVerilog module to the requested top-level interface.
 3. Score using Icarus Verilog and each suite's testbench. The primary circuit metric is functional simulation. ChipBench-SC also has a separate strict score for source-level constraints. The run does not use synthesis or return test results to the model.
 
-The experiment covers 156 VerilogEval V2, 33 RTLLM V2, 30 ChipBench-SC and 78 CVDP cid003 tasks. Five independent samples per task give 1,485 samples per checkpoint. See the [result notes](results/README.md) for denominators and limitations.
+The experiment covers 156 VerilogEval V2, 33 RTLLM V2, 30 ChipBench-SC and 78 CVDP cid003 tasks. We generate five independent answers per task. Both pass rates count distinct tasks. **Pass@1** uses only the answer with seed 0, regardless of completion order. **Pass@5** uses any success among seeds 0–4. Both rates use 30 as the denominator for ChipBench-SC and 297 for the combined results.
+
+In each summary, `first_passed` counts tasks solved on seed 0 and `solved` counts tasks solved within five attempts. The separate `passed_samples` field counts successful generations across all seeds for diagnostics. This first-attempt definition applies to the Lean experiment. ChipMATE paper Table 1 retains its original estimator.
 
 ## Verify the archive without a GPU
 
@@ -16,6 +18,7 @@ Run these commands from this directory using Python 3.11 or newer. The audit use
 
 ```bash
 python3 audit_results.py
+python3 analysis/compare_models.py --readme
 python3 analysis/compare_models.py | diff -u results/MODELS.md -
 python3 analysis/compare_precision.py results/fp8_replay results/bf16_all --out work/precision
 ```

@@ -10,6 +10,7 @@ from unittest.mock import patch
 import batch
 import client
 import bench_vev2
+import report
 from rtlflow import body_from, compile_lean, interface, lean_source, wrap
 
 
@@ -91,17 +92,44 @@ class TestBatch(unittest.TestCase):
                 batch.validate_replay(source, dict(cfg, checkpoint=dict(cfg['checkpoint'],revision='other')))
 
     def test_metrics(self):
-        # Two tasks with 2/5 passes and 0/5, including one rejected by the extra structural gate.
-        rows=[dict(suite='chipbench', id=str(i), sample=j, status='pass' if i==0 and j<2 else 'mismatch')
-              for i in range(2) for j in range(5)]
-        rows[0]['strict']='spec_violation'
-        s=batch.stats(rows,2)
-        self.assertEqual(s['strict']['pass_at_1'],0.1)
-        self.assertEqual(s['functional']['pass_at_1'],0.2)
-        self.assertEqual(s['strict']['pass_at_5'],0.5)
-        self.assertIsNone(batch.stats(rows[:-1],2)['strict']['pass_at_5'])
-        with self.assertRaises(ValueError):
-            batch.stats(rows[:-1]+[rows[0]],2)
+        # The first task passes seeds 0 and 1, but only seed 1 meets the structural gate.
+        rows = [dict(suite='chipbench', id=str(i), sample=j,
+                     status='pass' if i == 0 and j < 2 else 'mismatch')
+                for i in range(2) for j in range(5)]
+        rows[0]['strict'] = 'spec_violation'
+        stats = batch.stats(rows[::-1], 2)
+        self.assertEqual(stats['strict'], dict(passed_samples=1, first_passed=0, solved=1,
+                                               pass_at_1=0.0, pass_at_5=0.5))
+        self.assertEqual(stats['functional'], dict(passed_samples=2, first_passed=1, solved=1,
+                                                   pass_at_1=0.5, pass_at_5=0.5))
+        partial = batch.stats(rows[:-1], 2)
+        for mode in ('strict', 'functional'):
+            self.assertIsNone(partial[mode]['pass_at_1'])
+            self.assertIsNone(partial[mode]['pass_at_5'])
+        for replacement in [rows[0], dict(rows[-1], sample=5), dict(rows[-1], id='extra')]:
+            with self.subTest(replacement=replacement), self.assertRaises(ValueError):
+                batch.stats(rows[:-1]+[replacement], 2)
+
+    def test_later_success_and_report_audit(self):
+        # The second suite has a task of the same name. Its only success is seed 0.
+        tasks = [{j: dict(suite=suite, id='toy', sample=j,
+                          status='pass' if j in hits else 'mismatch')
+                  for j in (4, 1, 2, 3, 0)}
+                 for suite, hits in [('vev2', {1, 4}), ('rtllm', {0})]]
+        later = batch.stats(list(tasks[0].values()), 1)
+        for mode in ('strict', 'functional'):
+            self.assertEqual(later[mode]['pass_at_1'], 0.0)
+            self.assertEqual(later[mode]['pass_at_5'], 1.0)
+        stats = batch.stats([row for task in tasks for row in task.values()], 2)
+        report.audit_metrics('combined', stats, tasks)
+        for mode in ('strict', 'functional'):
+            self.assertEqual(stats[mode], dict(passed_samples=3, first_passed=1, solved=2,
+                                               pass_at_1=0.5, pass_at_5=1.0))
+            for field, bad in [('pass_at_1', 3/10), ('pass_at_5', 0.5), ('first_passed', 3),
+                               ('passed_samples', 1), ('solved', 1)]:
+                modified = {**stats, mode: {**stats[mode], field: bad}}
+                with self.subTest(mode=mode, field=field), self.assertRaisesRegex(ValueError, field):
+                    report.audit_metrics('combined', modified, tasks)
 
     def test_terms_only(self):
         io=interface('module M(input a, output b);')

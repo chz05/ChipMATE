@@ -42,18 +42,25 @@ def index(rows, key, expected, label):
     return result
 
 
+def sample_key(row):
+    check(type(row["sample"]) is int, "Expected integer sample number")
+    return row["suite"], row["id"], row["sample"]
+
+
 def totals(groups):
     rows = [r for group in groups for r in group]
+    first = [index(group, lambda r: r["sample"], set(SEEDS), "task seeds")[0]
+             for group in groups]
     stats = dict(total_tasks=len(groups), samples=len(rows), completed=len(rows),
                  pending=0, rtl=sum(r["emitted_rtl"] for r in rows),
                  outcomes=dict(Counter(r["functional"] for r in rows)))
-    # With exactly five independent draws, the pass@1 estimator is the mean
-    # success fraction. At k=5 it is the fraction of tasks with any success.
+    # Both rates count tasks. Keep the total over all draws for diagnostics.
     for mode in MODES:
         counts = [sum(r[mode] == "pass" for r in group) for group in groups]
+        first_passed = sum(r[mode] == "pass" for r in first)
         passed, solved = sum(counts), sum(c > 0 for c in counts)
-        stats[mode] = dict(passed_samples=passed, solved=solved,
-                           pass_at_1=passed / len(rows), pass_at_5=solved / len(groups))
+        stats[mode] = dict(passed_samples=passed, first_passed=first_passed, solved=solved,
+                           pass_at_1=first_passed / len(groups), pass_at_5=solved / len(groups))
     return stats
 
 
@@ -63,6 +70,8 @@ def compare(expected, actual, label):
         if key in MODES:
             compare(value, other, f"{label}/{key}")
             continue
+        if key == "first_passed":
+            check(type(other) is int, f"{label}/{key} must be an integer")
         ok = (math.isclose(value, other, rel_tol=0, abs_tol=1e-12)
               if isinstance(value, float) else value == other)
         check(ok, f"{label}/{key} expected {value}, found {other}")
@@ -100,8 +109,7 @@ def audit(path):
         check(re.fullmatch("[0-9a-f]{64}", prompts[suite][task]), f"Bad hash for {task}")
         check(suite != "chipbench" or task.startswith("self_contain_"), f"Not SC: {task}")
     keys = {(s, t, i) for s, t in tasks for i in SEEDS}
-    raw = index(load("results.json"), lambda r: (r["suite"], r["id"], r["sample"]),
-                keys, "results.json")
+    raw = index(load("results.json"), sample_key, keys, "results.json")
     samples = index(read_csv(path / "samples.csv"),
                     lambda r: (r["suite"], r["task"], int(r["sample"])), keys, "samples.csv")
     by_task = index(read_csv(path / "tasks.csv"), lambda r: (r["suite"], r["task"]),
@@ -119,7 +127,7 @@ def audit(path):
         check(type(row["tokens"]) is int and 0 <= row["tokens"] <= manifest["params"]["max_tokens"],
               f"Invalid token count {key}")
         check(row["finish"] in ("stop", "length"), f"Invalid finish reason {key}")
-        normalized[key] = dict(record, finish=row["finish"])
+        normalized[key] = dict(record, sample=row["sample"], finish=row["finish"])
 
     groups = {}
     for key, row in by_task.items():
@@ -129,7 +137,7 @@ def audit(path):
         expected = dict(samples_passed=stats["strict"]["passed_samples"],
                         functional_passed=stats["functional"]["passed_samples"],
                         emitted=stats["rtl"], tokens=sum(r["tokens"] for r in group))
-        expected.update({f"sample_{i}": r["strict"] for i, r in enumerate(group)})
+        expected.update({f"sample_{r['sample']}": r["strict"] for r in group})
         check(all(row[k] == str(v) for k, v in expected.items()), f"tasks.csv {key}")
 
     summary = load("summary.json")
@@ -167,12 +175,13 @@ def main():
         if records["fp8_replay"][key] != original:
             parser.error(f"FP8 replay disagrees on {key}")
 
-    print("Run             Suite       Tasks  Samples   RTL   Functional @1       @5    Strict @1       @5")
+    print("Run                 Suite          Functional @1       @5    Strict @1       @5")
     for run in RUNS:
         for suite, row in stats[run].items():
-            print(f"{run:15} {suite:11} {row['total_tasks']:5} {row['samples']:8} {row['rtl']:5}"
+            print(f"{run:19} {suite:11}"
                   f" {row['functional']['pass_at_1']:15.2%} {row['functional']['pass_at_5']:8.2%}"
                   f" {row['strict']['pass_at_1']:12.2%} {row['strict']['pass_at_5']:8.2%}")
+    print("Both rates use task counts. Pass@1 uses seed 0. Pass@5 accepts a pass from any seed 0-4.")
     print("Verified 297 tasks x 5 seeds per run. All five manifests agree on prompt hashes and sampling parameters.")
     print("All 1,485 FP8 replay rows match on tokens, finish reason, RTL flag and both verdicts.")
     print("This audit checks archived records only. It does not compare raw model text or rerun simulation.")

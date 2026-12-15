@@ -17,14 +17,16 @@
       },
       "functional": {
         "passed_samples": 46,
+        "first_passed": 7,
         "solved": 22,
-        "pass_at_1": 0.05897435897435897,
+        "pass_at_1": 0.04487179487179487,
         "pass_at_5": 0.14102564102564102
       },
       "strict": {
         "passed_samples": 46,
+        "first_passed": 7,
         "solved": 22,
-        "pass_at_1": 0.05897435897435897,
+        "pass_at_1": 0.04487179487179487,
         "pass_at_5": 0.14102564102564102
       }
     },
@@ -43,14 +45,16 @@
       },
       "functional": {
         "passed_samples": 1,
+        "first_passed": 0,
         "solved": 1,
-        "pass_at_1": 0.006060606060606061,
+        "pass_at_1": 0.0,
         "pass_at_5": 0.030303030303030304
       },
       "strict": {
         "passed_samples": 1,
+        "first_passed": 0,
         "solved": 1,
-        "pass_at_1": 0.006060606060606061,
+        "pass_at_1": 0.0,
         "pass_at_5": 0.030303030303030304
       }
     },
@@ -69,12 +73,14 @@
       },
       "functional": {
         "passed_samples": 1,
+        "first_passed": 1,
         "solved": 1,
-        "pass_at_1": 0.006666666666666667,
+        "pass_at_1": 0.03333333333333333,
         "pass_at_5": 0.03333333333333333
       },
       "strict": {
         "passed_samples": 0,
+        "first_passed": 0,
         "solved": 0,
         "pass_at_1": 0.0,
         "pass_at_5": 0.0
@@ -95,12 +101,14 @@
       },
       "functional": {
         "passed_samples": 0,
+        "first_passed": 0,
         "solved": 0,
         "pass_at_1": 0.0,
         "pass_at_5": 0.0
       },
       "strict": {
         "passed_samples": 0,
+        "first_passed": 0,
         "solved": 0,
         "pass_at_1": 0.0,
         "pass_at_5": 0.0
@@ -125,14 +133,16 @@
     },
     "functional": {
       "passed_samples": 48,
+      "first_passed": 8,
       "solved": 24,
-      "pass_at_1": 0.03232323232323232,
+      "pass_at_1": 0.026936026936026935,
       "pass_at_5": 0.08080808080808081
     },
     "strict": {
       "passed_samples": 47,
+      "first_passed": 7,
       "solved": 23,
-      "pass_at_1": 0.03164983164983165,
+      "pass_at_1": 0.02356902356902357,
       "pass_at_5": 0.07744107744107744
     }
   }

@@ -4,24 +4,24 @@ All checkpoints received the same 297 specification prompts with five independen
 
 ## Functional results
 
-Pass@1 is the fraction of all 1,485 samples that passed. Pass@5 counts tasks with at least one pass. All failures and timeouts stay in the denominator. Combined rates weight tasks equally.
+Pass@1 counts tasks solved on the first attempt (seed 0 only). Pass@5 counts tasks solved at least once across seeds 0–4. Each rate uses the task count for its suite, or 297 for the combined results. All failures and timeouts stay in the denominator. Combined rates weight tasks equally.
 
-| Model | RTL emitted | Passed samples | Pass@1 | Tasks solved | Pass@5 | Strict @1 | Strict @5 |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| [Goedel-Prover-V3 BF16](bf16_all/summary.json) | 623 | 279 | 18.79% | 96 | 32.32% | 18.45% | 31.65% |
-| [Pythagoras-Prover-32B](pythagoras_bf16/summary.json) | 193 | 94 | 6.33% | 48 | 16.16% | 6.26% | 15.82% |
-| [Seed-Coder-8B-Instruct](seed_coder_bf16/summary.json) | 122 | 48 | 3.23% | 24 | 8.08% | 3.16% | 7.74% |
-| [Goedel-Prover-V3 FP8](fp8_all/summary.json) | 603 | 268 | 18.05% | 100 | 33.67% | 17.85% | 33.00% |
+| Model | Pass@1 | Pass@5 | Strict pass@1 | Strict pass@5 |
+|---|---:|---:|---:|---:|
+| [Goedel-Prover-V3 BF16](bf16_all/summary.json) | 20.20% | 32.32% | 19.87% | 31.65% |
+| [Pythagoras-Prover-32B](pythagoras_bf16/summary.json) | 2.36% | 16.16% | 2.02% | 15.82% |
+| [Seed-Coder-8B-Instruct](seed_coder_bf16/summary.json) | 2.69% | 8.08% | 2.36% | 7.74% |
+| [Goedel-Prover-V3 FP8](fp8_all/summary.json) | 18.18% | 33.67% | 18.18% | 33.00% |
 
 Each cell below shows pass@1 / pass@5. Strict scoring adds eight source-level requirements on ChipBench-SC. The other three suites have identical functional and strict rates.
 
-| Suite | Tasks | Goedel-Prover-V3 BF16 | Pythagoras-Prover-32B | Seed-Coder-8B-Instruct | Goedel-Prover-V3 FP8 |
-|---|---:|---:|---:|---:|---:|
-| VerilogEval V2 | 156 | 30.64% / 48.08% | 10.38% / 24.36% | 5.90% / 14.10% | 29.49% / 51.28% |
-| RTLLM V2 | 33 | 10.30% / 21.21% | 1.82% / 9.09% | 0.61% / 3.03% | 9.70% / 21.21% |
-| ChipBench-SC | 30 | 4.00% / 10.00% | 0.67% / 3.33% | 0.67% / 3.33% | 3.33% / 10.00% |
-| ChipBench-SC strict | 30 | 0.67% / 3.33% | 0.00% / 0.00% | 0.00% / 0.00% | 1.33% / 3.33% |
-| CVDP cid003 | 78 | 4.36% / 14.10% | 2.31% / 7.69% | 0.00% / 0.00% | 4.36% / 12.82% |
+| Suite | Goedel-Prover-V3 BF16 | Pythagoras-Prover-32B | Seed-Coder-8B-Instruct | Goedel-Prover-V3 FP8 |
+|---|---:|---:|---:|---:|
+| VerilogEval V2 | 31.41% / 48.08% | 3.85% / 24.36% | 4.49% / 14.10% | 29.49% / 51.28% |
+| RTLLM V2 | 15.15% / 21.21% | 0.00% / 9.09% | 0.00% / 3.03% | 12.12% / 21.21% |
+| ChipBench-SC | 3.33% / 10.00% | 3.33% / 3.33% | 3.33% / 3.33% | 0.00% / 10.00% |
+| ChipBench-SC strict | 0.00% / 3.33% | 0.00% / 0.00% | 0.00% / 0.00% | 0.00% / 3.33% |
+| CVDP cid003 | 6.41% / 14.10% | 0.00% / 7.69% | 0.00% / 0.00% | 5.13% / 12.82% |
 
 ## Where samples stopped
 

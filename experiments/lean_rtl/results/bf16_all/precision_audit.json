@@ -11,9 +11,9 @@
     "functional": {
       "vev2": {
         "pass_at_1": {
-          "delta_pp": 1.1538461538461537,
-          "low_pp": -0.8974358974358974,
-          "high_pp": 3.2051282051282066
+          "delta_pp": 1.9230769230769231,
+          "low_pp": -2.5641025641025643,
+          "high_pp": 6.410256410256411
         },
         "pass_at_5": {
           "delta_pp": -3.2051282051282053,
@@ -23,9 +23,9 @@
       },
       "rtllm": {
         "pass_at_1": {
-          "delta_pp": 0.6060606060606063,
-          "low_pp": -3.0303030303030303,
-          "high_pp": 4.242424242424243
+          "delta_pp": 3.0303030303030303,
+          "low_pp": 0.0,
+          "high_pp": 9.09090909090909
         },
         "pass_at_5": {
           "delta_pp": 0.0,
@@ -35,9 +35,9 @@
       },
       "chipbench": {
         "pass_at_1": {
-          "delta_pp": 0.6666666666666666,
-          "low_pp": -1.3333333333333335,
-          "high_pp": 2.666666666666667
+          "delta_pp": 3.3333333333333335,
+          "low_pp": 0.0,
+          "high_pp": 10.0
         },
         "pass_at_5": {
           "delta_pp": 0.0,
@@ -47,9 +47,9 @@
       },
       "cvdp": {
         "pass_at_1": {
-          "delta_pp": 0.0,
-          "low_pp": -1.5384615384615385,
-          "high_pp": 1.5384615384615385
+          "delta_pp": 1.2820512820512822,
+          "low_pp": -2.5641025641025643,
+          "high_pp": 6.410256410256411
         },
         "pass_at_5": {
           "delta_pp": 1.2820512820512822,
@@ -59,9 +59,9 @@
       },
       "all": {
         "pass_at_1": {
-          "delta_pp": 0.7407407407407408,
-          "low_pp": -0.47138047138047146,
-          "high_pp": 2.0202020202020203
+          "delta_pp": 2.0202020202020203,
+          "low_pp": -0.6734006734006734,
+          "high_pp": 4.7138047138047146
         },
         "pass_at_5": {
           "delta_pp": -1.3468013468013469,
@@ -78,9 +78,9 @@
     "strict": {
       "vev2": {
         "pass_at_1": {
-          "delta_pp": 1.1538461538461537,
-          "low_pp": -0.8974358974358975,
-          "high_pp": 3.2051282051282066
+          "delta_pp": 1.9230769230769231,
+          "low_pp": -2.5641025641025643,
+          "high_pp": 6.410256410256411
         },
         "pass_at_5": {
           "delta_pp": -3.2051282051282053,
@@ -90,9 +90,9 @@
       },
       "rtllm": {
         "pass_at_1": {
-          "delta_pp": 0.6060606060606063,
-          "low_pp": -3.0303030303030303,
-          "high_pp": 4.242424242424243
+          "delta_pp": 3.0303030303030303,
+          "low_pp": 0.0,
+          "high_pp": 9.09090909090909
         },
         "pass_at_5": {
           "delta_pp": 0.0,
@@ -102,8 +102,8 @@
       },
       "chipbench": {
         "pass_at_1": {
-          "delta_pp": -0.6666666666666666,
-          "low_pp": -2.0000000000000004,
+          "delta_pp": 0.0,
+          "low_pp": 0.0,
           "high_pp": 0.0
         },
         "pass_at_5": {
@@ -114,9 +114,9 @@
       },
       "cvdp": {
         "pass_at_1": {
-          "delta_pp": 0.0,
-          "low_pp": -1.5384615384615385,
-          "high_pp": 1.5384615384615385
+          "delta_pp": 1.2820512820512822,
+          "low_pp": -2.5641025641025643,
+          "high_pp": 6.410256410256411
         },
         "pass_at_5": {
           "delta_pp": 1.2820512820512822,
@@ -126,9 +126,9 @@
       },
       "all": {
         "pass_at_1": {
-          "delta_pp": 0.6060606060606061,
-          "low_pp": -0.6060606060606061,
-          "high_pp": 1.8181818181818188
+          "delta_pp": 1.6835016835016836,
+          "low_pp": -1.0101010101010102,
+          "high_pp": 4.377104377104377
         },
         "pass_at_5": {
           "delta_pp": -1.3468013468013469,
@@ -143,6 +143,6 @@
       }
     }
   },
-  "method": "20,000 paired bootstrap draws stratified by suite. Each sampled task retains all five seeds. Percentile 95% intervals in percentage points measure variation across tasks, conditional on the seeds.",
+  "method": "Pass@1 uses seed 0 only. Pass@5 uses any of seeds 0–4. Each of 20,000 paired bootstrap draws resamples tasks within each suite, retaining all five seeds per task. Percentile 95% intervals in percentage points measure variation across tasks, conditional on the seeds.",
   "rng_seed": 20261215
 }

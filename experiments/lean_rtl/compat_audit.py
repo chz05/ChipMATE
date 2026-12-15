@@ -4,6 +4,7 @@ import json
 import re
 import sys
 from bench_vev2 import tasks, synth_tb, simulate
+from batch import stats
 
 
 def check(t, run):
@@ -56,18 +57,14 @@ if __name__=='__main__':
                 if a!=v['original']:
                     raise ValueError('Cached result differs')
                 a=v['compatible']
-            rows.append(dict(suite=r['suite'],id=r['id'],sample=r['sample'],functional=a,
+            rows.append(dict(suite=r['suite'],id=r['id'],sample=r['sample'],status=a,
                              strict=r.get('strict',a)))
         def compute(rows):
-            if len({(r['suite'],r['id'],r['sample']) for r in rows})!=len(rows):
-                raise ValueError('duplicate samples')
-            result={}
-            for col in ('functional','strict'):
-                passed = [r for r in rows if r[col]=='pass']
-                solved = len({(r['suite'],r['id']) for r in passed})
-                result[col]=dict(passed_samples=len(passed),solved=solved,pass_at_1=len(passed)/len(rows),
-                                 pass_at_5=solved/(len(rows)//5))
-            return result
+            tasks = {(r['suite'], r['id']) for r in rows}
+            summary = stats(rows, len(tasks))
+            if summary['pending']:
+                raise ValueError('Incomplete sample coverage')
+            return {mode: summary[mode] for mode in ('functional', 'strict')}
         adjusted = {'vev2':compute([r for r in rows if r['suite']=='vev2']), 'combined':compute(rows)}
         (run/'compatibility/summary.json').write_text(json.dumps(adjusted,indent=2)+'\n')
         print(json.dumps(adjusted,indent=2))

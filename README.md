@@ -49,25 +49,22 @@ The API baseline rows in Table 1 (GPT/Claude/DeepSeek/CodeV-R1) are **single-pas
 
 ## Lean results
 
-Each model generated a CKTLean function body from a hardware specification and port declarations. NL2Chip compiled accepted bodies to SystemVerilog for simulation. This experiment used **five independent samples per task** without a feedback loop. The four suites cover 297 tasks and 1,485 samples per checkpoint.
+Each model generated CKTLean from a hardware specification. NL2Chip compiled accepted designs to SystemVerilog for functional simulation. Each task received five independent attempts without feedback.
 
-Each cell reports **functional pass@1 / pass@5 (%)**. The numbers in parentheses count distinct tasks. Failed generations, compilation errors and timeouts count as failures.
+**Pass@1** uses only the first attempt (seed 0). **Pass@5** counts a task as solved if any of the five attempts passes. Both percentages use the same set of tasks in each benchmark.
 
-| Model | Precision | VerilogEval V2 (156) | RTLLM V2 (33) | ChipBench-SC (30) | CVDP cid003 (78) |
+| Model | Metric | VerilogEval V2 | RTLLM V2 | ChipBench-SC | CVDP cid003 |
 |---|---|---:|---:|---:|---:|
-| [Goedel-Prover-V3](experiments/lean_rtl/results/bf16_all/summary.json) | BF16 | 30.64 / 48.08 | 10.30 / 21.21 | 4.00 / 10.00 | 4.36 / 14.10 |
-| [Goedel-Prover-V3](experiments/lean_rtl/results/fp8_all/summary.json) | FP8 | 29.49 / 51.28 | 9.70 / 21.21 | 3.33 / 10.00 | 4.36 / 12.82 |
-| [Pythagoras-Prover-32B](experiments/lean_rtl/results/pythagoras_bf16/summary.json) | BF16 | 10.38 / 24.36 | 1.82 / 9.09 | 0.67 / 3.33 | 2.31 / 7.69 |
-| [Seed-Coder-8B-Instruct](experiments/lean_rtl/results/seed_coder_bf16/summary.json) | BF16 | 5.90 / 14.10 | 0.61 / 3.03 | 0.67 / 3.33 | 0.00 / 0.00 |
+| [Goedel-Prover-V3 BF16](experiments/lean_rtl/results/bf16_all/summary.json) | pass@1 | 31.41% | 15.15% | 3.33% | 6.41% |
+|  | pass@5 | 48.08% | 21.21% | 10.00% | 14.10% |
+| [Goedel-Prover-V3 FP8](experiments/lean_rtl/results/fp8_all/summary.json) | pass@1 | 29.49% | 12.12% | 0.00% | 5.13% |
+|  | pass@5 | 51.28% | 21.21% | 10.00% | 12.82% |
+| [Pythagoras-Prover-32B BF16](experiments/lean_rtl/results/pythagoras_bf16/summary.json) | pass@1 | 3.85% | 0.00% | 3.33% | 0.00% |
+|  | pass@5 | 24.36% | 9.09% | 3.33% | 7.69% |
+| [Seed-Coder-8B-Instruct BF16](experiments/lean_rtl/results/seed_coder_bf16/summary.json) | pass@1 | 4.49% | 0.00% | 3.33% | 0.00% |
+|  | pass@5 | 14.10% | 3.03% | 3.33% | 0.00% |
 
-### Why does ChipBench-SC show 150 samples?
-
-We used only the 30 self-contained tasks. Each checkpoint generated 5 answers per task, giving **30 × 5 = 150 samples**. For [Goedel-Prover-V3 BF16](experiments/lean_rtl/results/bf16_all/tasks.csv), three tasks had 3, 2 and 1 passing answers respectively. The other 27 had none.
-
-- **Pass@1** estimates the chance that one random answer passes. With five samples for every task, we average the per-task success fractions. Here that gives **6 passing answers / 150 samples = 4.00%**.
-- **Pass@5** measures the fraction of tasks with at least one passing answer in five attempts. Here that gives **3 solved tasks / 30 tasks = 10.00%**.
-
-ChipBench-SC also has a **strict** score that checks source-level requirements on eight tasks. Under those checks, Goedel-Prover-V3 BF16 passed 1 of 150 samples and solved 1 of 30 tasks (0.67% / 3.33%). See the [full comparison, including strict scores and runtime](experiments/lean_rtl/results/MODELS.md) and [dataset selection, including the reconstructed RTLLM subset](experiments/lean_rtl/DATA.md).
+[Full results and ChipBench-SC strict scores](experiments/lean_rtl/results/MODELS.md) · [Dataset selection](experiments/lean_rtl/DATA.md) · [Reproduction instructions](experiments/lean_rtl/README.md)
 
 ## Install
 

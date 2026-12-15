@@ -1,4 +1,5 @@
 """Recompute the cross-model report using the public, compact artifacts."""
+import argparse
 import json
 from pathlib import Path
 import sys
@@ -22,7 +23,19 @@ def read(path):
     return json.loads(path.read_text(encoding='utf-8'))
 
 
-def report():
+def readme_table(stats):
+    headings = ' | '.join(SUITES[suite] for suite in SIZES)
+    lines = [f'| Model | Metric | {headings} |', '|---|---|' + '---:|' * len(SIZES)]
+    for run in ('bf16_all', 'fp8_all', 'pythagoras_bf16', 'seed_coder_bf16'):
+        name = RUNS[run] if run.endswith('_all') else RUNS[run] + ' BF16'
+        model = f'[{name}](experiments/lean_rtl/results/{run}/summary.json)'
+        for k in (1, 5):
+            cells = [f"{stats[run][suite]['functional'][f'pass_at_{k}']:.2%}" for suite in SIZES]
+            lines.append(f"| {model if k == 1 else ''} | pass@{k} | " + ' | '.join(cells) + ' |')
+    return '\n'.join(lines) + '\n'
+
+
+def report(*, readme=False):
     stats, solved, timings = {}, {}, {}
     baseline = read(RESULTS / 'bf16_all' / 'manifest.json')
     settings = read(RESULTS / 'bf16_all' / 'runtime.json')
@@ -42,30 +55,34 @@ def report():
               f'{run} invalid def rejection count')
         timings[run] = (info, runtime['loaded_gib'])
 
+    if readme:
+        return readme_table(stats)
+
     lines = [
         '# Four RTL benchmarks across three model families', '',
         'All checkpoints received the same 297 specification prompts with five independent samples per task. '
         'The evaluator parsed CKTLean bodies, compiled accepted expressions with NL2Chip and simulated designs that emitted usable RTL. There was no repair loop. '
         'Pythagoras and Seed-Coder used BF16. Goedel FP8 is included once, excluding its replay.', '',
         '## Functional results', '',
-        'Pass@1 is the fraction of all 1,485 samples that passed. Pass@5 counts tasks with at least one pass. '
+        'Pass@1 counts tasks solved on the first attempt (seed 0 only). Pass@5 counts tasks solved at least once across seeds 0–4. '
+        'Each rate uses the task count for its suite, or 297 for the combined results. '
         'All failures and timeouts stay in the denominator. Combined rates weight tasks equally.', '',
-        '| Model | RTL emitted | Passed samples | Pass@1 | Tasks solved | Pass@5 | Strict @1 | Strict @5 |',
-        '|---|---:|---:|---:|---:|---:|---:|---:|']
+        '| Model | Pass@1 | Pass@5 | Strict pass@1 | Strict pass@5 |',
+        '|---|---:|---:|---:|---:|']
     for run, title in RUNS.items():
         row = stats[run]['total']
         f, s = row['functional'], row['strict']
-        lines.append(f"| [{title}]({run}/summary.json) | {row['rtl']} | {f['passed_samples']} | "
-                     f"{f['pass_at_1']:.2%} | {f['solved']} | {f['pass_at_5']:.2%} | "
+        lines.append(f"| [{title}]({run}/summary.json) | "
+                     f"{f['pass_at_1']:.2%} | {f['pass_at_5']:.2%} | "
                      f"{s['pass_at_1']:.2%} | {s['pass_at_5']:.2%} |")
     lines.extend(['', 'Each cell below shows pass@1 / pass@5. Strict scoring adds eight source-level '
                   'requirements on ChipBench-SC. The other three suites have identical functional and strict rates.', '',
-                  '| Suite | Tasks | ' + ' | '.join(RUNS.values()) + ' |', '|---|---:|' + '---:|' * len(RUNS)])
-    for key, n in SIZES.items():
+                  '| Suite | ' + ' | '.join(RUNS.values()) + ' |', '|---|' + '---:|' * len(RUNS)])
+    for key in SIZES:
         for mode in (['functional', 'strict'] if key == 'chipbench' else ['functional']):
             cells = [summary[key][mode] for summary in stats.values()]
             name = SUITES[key] + (' strict' if mode == 'strict' else '')
-            lines.append(f'| {name} | {n} | ' + ' | '.join(
+            lines.append(f'| {name} | ' + ' | '.join(
                 f"{r['pass_at_1']:.2%} / {r['pass_at_5']:.2%}" for r in cells) + ' |')
     lines.extend(['', '## Where samples stopped', '',
                   'The prompt asks for a function body. The parser rejects tokens outside its restricted '
@@ -118,4 +135,6 @@ def report():
 
 
 if __name__ == '__main__':
-    print(report(), end='')
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--readme', action='store_true', help='Print the root README results table')
+    print(report(readme=parser.parse_args().readme), end='')

@@ -7,6 +7,7 @@ Read manifest.json, runtime.json, results.json and summary.json. Regenerate both
 CSVs from the native scores, validate the staged archive, then publish it.
 """
 import argparse
+from copy import deepcopy
 import csv
 import json
 import math
@@ -17,7 +18,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
-from audit_results import CHECKPOINTS, SEEDS, SIZES, audit, check, index, totals
+from audit_results import CHECKPOINTS, MODES, SEEDS, SIZES, audit, check, index, sample_key, totals
 
 PARSERS = {"pythagoras_bf16": "qwen3", "seed_coder_bf16": None}
 OUTCOMES = {
@@ -89,11 +90,23 @@ def runtime_fields(raw, run, manifest):
     return rt
 
 
+def validate_summary(source, computed):
+    """Accept either a complete seed-zero summary or the original five-draw mean."""
+    if source == computed:
+        return
+    legacy = deepcopy(computed)
+    for section in [*legacy["suites"].values(), legacy["chipmate_combined"]]:
+        for mode in MODES:
+            scores = section[mode]
+            del scores["first_passed"]
+            scores["pass_at_1"] = scores["passed_samples"] / section["samples"]
+    check(source == legacy, "Incomplete or inconsistent source summary")
+
+
 def tables(source, dest, manifest):
     tasks = [(s, t) for s, entries in manifest["prompts"].items() for t in entries]
     expected = {(s, t, i) for s, t in tasks for i in SEEDS}
-    raw = index(load(source / "results.json"), lambda r: (r["suite"], r["id"], r["sample"]),
-                expected, "results.json")
+    raw = index(load(source / "results.json"), sample_key, expected, "results.json")
     records, samples, by_task, groups = [], [], [], {}
     for suite, task in tasks:
         group = []
@@ -123,7 +136,7 @@ def tables(source, dest, manifest):
                             **{f"sample_{r['sample']}": r["strict"] for r in group}))
     suites = {s: totals([g for (key, _), g in groups.items() if key == s]) for s in SIZES}
     summary = dict(suites=suites, chipmate_combined=totals(list(groups.values())))
-    check(load(source / "summary.json") == summary, "Incomplete or inconsistent source summary")
+    validate_summary(load(source / "summary.json"), summary)
     save(dest / "summary.json", summary)
     records.sort(key=lambda r: (r["suite"], r["id"], r["sample"]))
     lines = [json.dumps(r, separators=(",", ":"), allow_nan=False) for r in records]
