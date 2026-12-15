@@ -136,5 +136,5 @@ def report(*, readme=False):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--readme', action='store_true', help='Print the root README results table')
+    parser.add_argument('--readme', action='store_true', help='Print the historical CKTLean results table')
     print(report(readme=parser.parse_args().readme), end='')

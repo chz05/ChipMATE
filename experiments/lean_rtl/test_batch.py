@@ -11,7 +11,7 @@ import batch
 import client
 import bench_vev2
 import report
-from rtlflow import body_from, compile_lean, interface, lean_source, wrap
+from rtlflow import body_from, compile_lean, interface, lean_source, prompt, wrap
 
 
 class TestBatch(unittest.TestCase):
@@ -25,6 +25,7 @@ class TestBatch(unittest.TestCase):
     def test_checkpoint_routing(self):
         served = {'fp8': 'Goedel-Prover-V3', 'bf16': 'Goedel-Prover-V3',
                   'pythagoras_bf16': 'Pythagoras-Prover-32B',
+                  'oprover_bf16': 'OProver-32B',
                   'seed_coder_bf16': 'Seed-Coder-8B-Instruct'}
         for key, model in served.items():
             with self.subTest(key=key), tempfile.TemporaryDirectory() as tmp:
@@ -37,6 +38,7 @@ class TestBatch(unittest.TestCase):
                         'fp8': {'quantization_config': {'quant_method': 'fp8'}},
                         'bf16': {'text_config': {'dtype': dtype}},
                         'pythagoras_bf16': {'dtype': dtype},
+                        'oprover_bf16': {'torch_dtype': dtype},
                         'seed_coder_bf16': {'torch_dtype': dtype},
                     }[key]
 
@@ -90,6 +92,50 @@ class TestBatch(unittest.TestCase):
                 batch.validate_replay(source, dict(cfg, model='other'))
             with self.assertRaises(ValueError):
                 batch.validate_replay(source, dict(cfg, checkpoint=dict(cfg['checkpoint'],revision='other')))
+            # A manifest without compiler metadata belongs to historical CKTLean runs.
+            with self.assertRaisesRegex(ValueError, 'different compiler'):
+                batch.validate_replay(source, dict(cfg, **batch.TOOLCHAINS['sparkle']))
+            self.assertEqual(batch.validate_replay(source, dict(cfg, **batch.TOOLCHAINS['cktlean'])), hashes)
+            sparkle = dict(cfg, **batch.TOOLCHAINS['sparkle'])
+            batch.write_json(source/'manifest.json', sparkle)
+            self.assertEqual(batch.validate_replay(source, sparkle), hashes)
+            for field in ('compiler_version', 'revision', 'lean', 'exact_signature'):
+                with self.subTest(field=field), self.assertRaisesRegex(ValueError, 'different '+field):
+                    batch.validate_replay(source, dict(sparkle, **{field:None}))
+
+    def test_default_compiler(self):
+        io = interface('module M(input a, output b);')
+        spec = 'Test CKTLean and preserve the original specification.'
+        msg = prompt(spec, io)
+        self.assertIn(spec, msg)
+        self.assertIn('Translate the above Verilog specification into Sparkle.', msg)
+        self.assertIn("Signal.map (fun x => BitVec.extractLsb' 2 3 x)", msg)
+        self.assertIn('Signal.map (fun x => BitVec.zeroExtend 12 x)', msg)
+        self.assertIn('Signal.map (fun x => BitVec.signExtend 12 x)', msg)
+        self.assertNotIn('Signal.registerNoReset', msg)
+        self.assertIn('Signal.registerNoReset', prompt(spec, io, 'cktlean'))
+        self.assertTrue(lean_source('p_a', io).startswith('import Sparkle.Compiler.Elab\n'))
+        self.assertTrue(lean_source('p_a', io, 'cktlean').startswith('import cktlean\n'))
+        with self.assertRaisesRegex(ValueError, 'BF16'):
+            batch.manifest({}, batch.CHECKPOINTS['fp8'])
+
+    def test_signature_echo(self):
+        io = interface('module M(input a, output b);')
+        sig = io['signature']
+        block = f"```lean\n{sig}\n  let x := p_a\n  x\n```"
+        self.assertEqual(body_from(block, io), 'let v_x := p_a\nv_x')
+        with self.assertRaisesRegex(ValueError, 'Unknown name: def'):
+            body_from(block, io, 'cktlean')
+        for bad in [block.replace('BitVec 1', 'BitVec 8'), block.replace('leanCircuit', 'other'),
+                    block.replace('let x', 'let match'), block+block, sig+' p_a',
+                    block.replace(sig, sig+'\n'+sig), block.replace('let x := p_a', 'by sorry'),
+                    block.replace('let x := p_a', 'let x := IO.bad p_a')]:
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                body_from(bad, io)
+        with self.assertRaisesRegex(ValueError, 'Unknown name: Signal.registerNoReset'):
+            body_from('Signal.registerNoReset 0#1 p_a', io)
+        with self.assertRaisesRegex(ValueError, 'Unknown name: BitVec.zeroExtend'):
+            body_from('Signal.map (fun x => BitVec.zeroExtend 1 x) p_a', io, 'cktlean')
 
     def test_metrics(self):
         # The first task passes seeds 0 and 1, but only seed 1 meets the structural gate.
@@ -151,9 +197,12 @@ class TestBatch(unittest.TestCase):
     def test_fake_model(self):
         header='module Toy(input [6:0] x, output [2:0] hi, output [1:0] lo);'
         io=interface(header)
-        expr="""let y := Signal.map (BitVec.extractLsb' 4 3) p_x
-let z := (Signal.map (BitVec.extractLsb' 0 2) p_x) ^^^ (Signal.pure 2#2)
-y ++ z"""
+        expr=f"""```lean
+{io['signature']}
+  let y := Signal.map (fun x => BitVec.extractLsb' 4 3 x) p_x
+  let z := (Signal.map (fun x => BitVec.extractLsb' 0 2 x) p_x) ^^^ (Signal.pure 2#2)
+  y ++ z
+```"""
         ref=header.replace('Toy','RefModule')+"\nassign hi=x[6:4]; assign lo=x[1:0]^2; endmodule"
         task=dict(id='fake',ref=ref)
         job=('vev2',task,io,'Toy problem',bench_vev2.score)
@@ -174,7 +223,9 @@ y ++ z"""
     def test_various_ports(self):
         examples=[
             ('module M(output wire [5:0] y);','Signal.pure 43#6'),
-            ('module M(input CLK, input [7:0] x,output reg [7:0] z);','Signal.registerNoReset 0#8 p_x'),
+            ('module M(input CLK, input [7:0] x,output reg [7:0] z);','Signal.register 0#8 p_x'),
+            ('module M(input [3:0] a, output [15:0] z);',
+             'Signal.map (fun x => BitVec.zeroExtend 8 x) p_a ++ Signal.map (fun x => BitVec.signExtend 8 x) p_a'),
             ('module M #(parameter W=3)(input [W-1:0] a, output [2*W-1:0] b);','p_a ++ p_a'),
             ('module M(input oe, inout [2:0] bus,output [2:0] r);','p_bus ++ p_oe ++ p_bus')]
         for h, expr in examples:

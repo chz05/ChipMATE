@@ -10,5 +10,6 @@
 /.cvdp-venv/
 /.elan/
 /NL2Chip/
+/sparkle/
 /analysis/direct_sc*/
 /work/

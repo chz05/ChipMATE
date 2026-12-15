@@ -1,5 +1,6 @@
-"""Interface extraction, restricted CKTLean generation and fixed RTL port adapter."""
+"""Restricted Sparkle and historical CKTLean front ends with a common RTL adapter."""
 from dataclasses import dataclass
+from functools import lru_cache
 from pathlib import Path
 import os
 import re
@@ -8,9 +9,20 @@ import sys
 import textwrap
 
 ROOT = Path(__file__).resolve().parent
-NL2CHIP = Path(os.environ.get('NL2CHIP', ROOT/'NL2Chip')).resolve()
 import pyslang as sv
 
+TOOLCHAINS = {
+    'sparkle': dict(compiler='Verilean/sparkle', compiler_version='0.2.2',
+                    revision='b50e1bbdd64a9a04795e3b9975c0ee7985616fa5',
+                    lean='4.36.0', exact_signature=True),
+    'cktlean': dict(compiler='menik1126/NL2Chip',
+                    revision='5f068aa54182642d5b2d7d89226ae2b37a795708',
+                    lean='4.28.0-rc1', exact_signature=False),
+}
+SPARKLE_PRELUDE = """import Sparkle.Compiler.Elab
+open Sparkle.Core.Domain
+open Sparkle.Core.Signal
+"""
 PRELUDE = """import cktlean
 open cktlean.Core.Domain
 open cktlean.Core.Signal
@@ -102,12 +114,21 @@ Use only the following Lean operations. Write let bindings on separate lines, th
 - Signal.loop must return a registered signal. No recursion, lists or iteration. Use concrete widths, fully unroll small repetitions. Use an expression even for complex questions. Do not output the function signature."""
 
 
-def prompt(spec, io):
+SPARKLE_GUIDE = (GUIDE.replace('CKTLean', 'Sparkle')
+    .replace('Signal.registerNoReset', 'Signal.register')
+    .replace('+ - * % &&&', '+ - * &&&')
+    .replace("Signal.map (BitVec.extractLsb' 2 3)", "Signal.map (fun x => BitVec.extractLsb' 2 3 x)")
+    .replace('Signal.cast (outW := 12)', 'Signal.map (fun x => BitVec.zeroExtend 12 x)')
+    .replace('Signal.signExtend (outW := 12)', 'Signal.map (fun x => BitVec.signExtend 12 x)'))
+
+
+def prompt(spec, io, compiler='sparkle'):
+    guide, language = (SPARKLE_GUIDE, 'Sparkle') if compiler=='sparkle' else (GUIDE, 'CKTLean')
     order = ', '.join(f'{p.name} ({p.width} bits)' for p in io['outputs'])
     clock = io['clock'].name if io['clock'] else 'none'
     extra = (' The inout bus is read as an input. Return its drive enable and drive data last.'
              if any(p.kind=='drive' for p in io['outputs']) else '')
-    return f"""{GUIDE}
+    return f"""{guide}
 
 Hardware specification:
 {spec.strip()}
@@ -115,7 +136,7 @@ Hardware specification:
 Target interface, using default parameter widths:
 {io['header']}
 Implicit clock: {clock}. Packed result, MSB first: {order}.{extra}
-Translate the above Verilog specification into CKTLean. Regardless of requested output language in the original task, return only the Lean body after := for:
+Translate the above Verilog specification into {language}. Regardless of requested output language in the original task, return only the Lean body after := for:
 {io['signature']}
 """
 
@@ -127,6 +148,10 @@ Signal.mux Signal.pure Signal.lit Signal.cast Signal.signExtend Signal.loop
 Signal.map BitVec.extractLsb' Signal.slt Signal.sle Signal.sgt Signal.sge
 Signal.ult Signal.ule Signal.ugt Signal.uge Signal.ashr Signal.udiv Signal.sdiv
 Signal.beq Signal.registerNoReset Signal.register Signal.registerNeg""".split())
+SPARKLE_WORDS = (WORDS - {
+    'Signal.cast', 'Signal.signExtend', 'Signal.registerNoReset', 'Signal.registerNeg',
+    'Signal.ugt', 'Signal.uge', 'Signal.sgt', 'Signal.sge', 'Signal.udiv', 'Signal.sdiv'
+}) | {'BitVec.zeroExtend', 'BitVec.signExtend', 'BitVec.setWidth'}
 RESERVED = set("""by sorry admit axiom syntax elab macro unsafe partial import export where do
 deriving instance noncomputable mutual theorem def opaque abbrev open set_option run_cmd
 initialize builtin_initialize example notation namespace section end command match
@@ -134,20 +159,37 @@ termination_by decreasing_by rec evaluate IO tactic private protected""".split()
 TOKEN = re.compile(r"\s+|[0-9]{1,1024}#[0-9]{1,7}|[0-9]{1,7}|[A-Za-z_][A-Za-z_0-9']*(?:\.[A-Za-z_][A-Za-z_0-9']*)*|:=|=>|===|<<<|>>>|\+\+|&&&|\|\|\||\^\^\^|~~~|[():+*%\-]")
 
 
-def body_from(content, io):
-    blocks = re.findall(r'```(?:lean4?)?[ \t]*\n(.*?)```', content, re.S|re.I)
+FENCE = re.compile(r'```(?:lean4?)?[ \t]*\n(.*?)```', re.S|re.I)
+
+
+def body_from(content, io, compiler='sparkle'):
+    words = SPARKLE_WORDS if compiler=='sparkle' else WORDS
+    blocks = FENCE.findall(content)
     body = blocks[0] if len(blocks) == 1 else content
+    try:
+        return _expression(body, io, words)
+    except ValueError as exc:
+        # Retry only an exact echo of our own declaration inside one code block.
+        if (compiler!='sparkle' or str(exc)!='Unknown name: def' or len(blocks)!=1):
+            raise
+        block, sig = blocks[0].strip(), io['signature']
+        if not block.startswith(sig) or block.count(sig)!=1:
+            raise
+        return _expression(block[len(sig):], io, words)
+
+
+def _expression(body, io, words):
     body = textwrap.dedent(re.sub(r'--[^\n]*', '', body).strip('\n')).strip()
     if not body or len(body)>40000:
         raise ValueError('Empty or oversized expression')
-    allowed = WORDS | {p.lean for p in io['inputs']}
+    allowed = words | {p.lean for p in io['inputs']}
     # Model-supplied names must not become Lean commands during parser error recovery.
     # Keep the fixed syntax untouched. Mangle every identifier declared in the answer.
     rename = {}
     for name in re.findall(r'\b(?:let|fun)\s+\(?\s*('+IDENT+r')\b',body):
         if name in RESERVED or name.startswith('__'):
             raise ValueError('Reserved binder '+name)
-        if name in WORDS or name in {p.lean for p in io['inputs']}:
+        if name in words or name in {p.lean for p in io['inputs']}:
             raise ValueError('Shadowing a fixed identifier: '+name)
         allowed.add(name)
         rename[name] = 'v_' + name
@@ -171,20 +213,55 @@ def body_from(content, io):
     return re.sub(r'\bSignal\.pure\b(?!\s*\(dom\s*:=)', 'Signal.lit dom', body)
 
 
-def lean_source(body, io):
-    return PRELUDE+'\n'+io['signature']+'\n'+textwrap.indent(body,'  ')+'\n\n#writeVerilogDesign leanCircuit "raw.sv"\n'
+def lean_source(body, io, compiler='sparkle'):
+    prelude = SPARKLE_PRELUDE if compiler=='sparkle' else PRELUDE
+    return prelude+'\n'+io['signature']+'\n'+textwrap.indent(body,'  ')+'\n\n#writeVerilogDesign leanCircuit "raw.sv"\n'
 
 
-def compile_lean(source, dest):
+@lru_cache(maxsize=2)
+def toolchain(compiler):
+    spec = TOOLCHAINS[compiler]
+    if compiler=='sparkle':
+        project = Path(os.environ.get('SPARKLE', ROOT/'sparkle')).resolve()
+        module = 'Sparkle/Compiler/Elab.olean'
+    else:
+        project = Path(os.environ.get('NL2CHIP', ROOT/'NL2Chip')).resolve()
+        module = 'cktlean.olean'
+
+    def cmd(*args):
+        return subprocess.check_output(args, cwd=project, text=True).strip()
+
+    if not (project/'.lake/build/lib/lean'/module).is_file():
+        raise RuntimeError(f'Build {module} in {project} first')
+    if (cmd('git','rev-parse','HEAD')!=spec['revision'] or
+            cmd('git','status','--porcelain','--untracked-files=no')):
+        raise RuntimeError(f"Expected clean {spec['compiler']} at {spec['revision']}")
+    if (project/'lean-toolchain').read_text().strip()!='leanprover/lean4:v'+spec['lean']:
+        raise RuntimeError('Unexpected Lean toolchain')
+    if compiler=='sparkle':
+        lean = cmd('elan','which','lean')
+        env = {k:cmd('lake','env','printenv',k) for k in ('LEAN_PATH','LD_LIBRARY_PATH')}
+    else:
+        lean = os.environ.get('LEAN_BIN') or cmd('elan','which','lean')
+        env = {'LEAN_PATH': str(project/'.lake/build/lib/lean')}
+    if not cmd(lean,'--version').startswith(f"Lean (version {spec['lean']},"):
+        raise RuntimeError(f"Expected Lean {spec['lean']}")
+    return lean, env
+
+
+def compile_lean(source, dest, compiler='sparkle'):
+    lean, paths = toolchain(compiler)
     (dest/'Design.lean').write_text(source)
-    lean = Path(os.environ['LEAN_BIN']).absolute()
-    env = {'LEAN_PATH': str(NL2CHIP/'.lake/build/lib/lean'), 'LEAN_NUM_THREADS': '2',
-           'LANG':'C.UTF-8', 'HOME':str(dest), 'PATH':'/usr/bin:/bin'}
+    env = dict(paths, LEAN_NUM_THREADS='2', LANG='C.UTF-8', HOME=str(dest), PATH='/usr/bin:/bin')
+    if compiler=='sparkle':
+        env['TMPDIR'] = str(dest)
     (dest/'raw.sv').unlink(missing_ok=True)
     with (dest/'lean.log').open('w') as out:
         run = subprocess.run(['prlimit','--cpu=50','--as=8589934592','--fsize=16777216','--',
                               str(lean), '-j2','Design.lean'], cwd=dest, env=env, stdout=out,
                              stderr=subprocess.STDOUT, timeout=70)
+    if compiler=='sparkle' and run.returncode<0:
+        raise RuntimeError(f'Lean terminated by signal {-run.returncode}')
     if run.returncode or not (dest/'raw.sv').exists():
         return None
     return (dest/'raw.sv').read_text()

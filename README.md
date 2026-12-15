@@ -49,22 +49,26 @@ The API baseline rows in Table 1 (GPT/Claude/DeepSeek/CodeV-R1) are **single-pas
 
 ## Lean results
 
-Each model generated CKTLean from a hardware specification. NL2Chip compiled accepted designs to SystemVerilog for functional simulation. Each task received five independent attempts without feedback.
+Each BF16 model generated Lean from the hardware specification using [Sparkle 0.2.2](https://github.com/Verilean/sparkle/tree/b50e1bbdd64a9a04795e3b9975c0ee7985616fa5). Sparkle exported SystemVerilog for functional simulation. Each task received five independent attempts with no agent feedback, retrieval or synthesis.
 
-**Pass@1** uses only the first attempt (seed 0). **Pass@5** counts a task as solved if any of the five attempts passes. Both percentages use the same set of tasks in each benchmark.
+**Pass@1** uses the first attempt (seed 0). **Pass@5** counts a task if any of the five attempts passes. Both percentages use all tasks in the benchmark, including those with invalid answers, compilation failures or timeouts.
+
+<!-- sparkle-results -->
 
 | Model | Metric | VerilogEval V2 | RTLLM V2 | ChipBench-SC | CVDP cid003 |
 |---|---|---:|---:|---:|---:|
-| [Goedel-Prover-V3 BF16](experiments/lean_rtl/results/bf16_all/summary.json) | pass@1 | 31.41% | 15.15% | 3.33% | 6.41% |
-|  | pass@5 | 48.08% | 21.21% | 10.00% | 14.10% |
-| [Goedel-Prover-V3 FP8](experiments/lean_rtl/results/fp8_all/summary.json) | pass@1 | 29.49% | 12.12% | 0.00% | 5.13% |
-|  | pass@5 | 51.28% | 21.21% | 10.00% | 12.82% |
-| [Pythagoras-Prover-32B BF16](experiments/lean_rtl/results/pythagoras_bf16/summary.json) | pass@1 | 3.85% | 0.00% | 3.33% | 0.00% |
-|  | pass@5 | 24.36% | 9.09% | 3.33% | 7.69% |
-| [Seed-Coder-8B-Instruct BF16](experiments/lean_rtl/results/seed_coder_bf16/summary.json) | pass@1 | 4.49% | 0.00% | 3.33% | 0.00% |
-|  | pass@5 | 14.10% | 3.03% | 3.33% | 0.00% |
+| [Goedel-Prover-V3 BF16](experiments/lean_rtl/results/sparkle/goedel.csv) | pass@1 | 28.21% | 6.06% | 10.00% | 2.56% |
+|  | pass@5 | 42.95% | 12.12% | 10.00% | 12.82% |
+| [Pythagoras-Prover-32B BF16](experiments/lean_rtl/results/sparkle/pythagoras.csv) | pass@1 | 18.59% | 0.00% | 3.33% | 7.69% |
+|  | pass@5 | 31.41% | 6.06% | 3.33% | 11.54% |
+| [Seed-Coder-8B-Instruct BF16](experiments/lean_rtl/results/sparkle/seed_coder.csv) | pass@1 | 5.13% | 0.00% | 3.33% | 0.00% |
+|  | pass@5 | 19.23% | 3.03% | 3.33% | 1.28% |
+| [OProver-32B BF16](experiments/lean_rtl/results/sparkle/oprover.csv) | pass@1 | 7.05% | 3.03% | 0.00% | 1.28% |
+|  | pass@5 | 12.82% | 3.03% | 0.00% | 2.56% |
 
-[Full results and ChipBench-SC strict scores](experiments/lean_rtl/results/MODELS.md) · [Dataset selection](experiments/lean_rtl/DATA.md) · [Reproduction instructions](experiments/lean_rtl/README.md)
+<!-- sparkle-results -->
+
+The evaluator accepts a repeated function declaration only when it exactly matches the supplied signature. CVDP uses the supplied cocotb tests, which can miss incorrect outputs. See [scores and limitations](experiments/lean_rtl/results/sparkle/README.md), [dataset selection](experiments/lean_rtl/DATA.md), [reproduction instructions](experiments/lean_rtl/README.md) and the [historical CKTLean comparison](experiments/lean_rtl/results/MODELS.md).
 
 ## Install
 

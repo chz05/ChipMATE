@@ -6,17 +6,17 @@ from dataclasses import asdict, dataclass
 import fcntl
 import hashlib
 import importlib
-import os
 import json
 from pathlib import Path
 import shutil
 import subprocess
+import sys
 import time
 import traceback
 from threading import BoundedSemaphore
 from urllib.error import URLError
 
-from rtlflow import ROOT, interface, prompt, body_from, lean_source, compile_lean, wrap
+from rtlflow import ROOT, TOOLCHAINS, interface, prompt, body_from, lean_source, compile_lean, toolchain, wrap
 
 from client import generate, verify_service, MODEL
 
@@ -50,11 +50,18 @@ CHECKPOINTS = {
                                   'de862fe8358461b5b90e95d25609929d4ff6ef9d'),
     'seed_coder_bf16': Checkpoint('bf16', 'ByteDance-Seed/Seed-Coder-8B-Instruct',
                                   '1c5af72afa21c22c9272a0b60a3a404195e88fcd'),
+    'oprover_bf16': Checkpoint('bf16', 'm-a-p/OProver-32B',
+                               '81410928f35c5164ba3e5d565149f0d0a06ec5b9'),
 }
 
 
 def validate_replay(source, config):
     old = json.loads((source/'manifest.json').read_text())
+    # Only historical CKTLean manifests predate explicit compiler metadata.
+    for key in TOOLCHAINS['sparkle']:
+        legacy = TOOLCHAINS['cktlean'].get(key)
+        if old.get(key, legacy)!=config.get(key, legacy):
+            raise ValueError(f'Replay has different {key}')
     for key in ('model','params','temperatures','seeds','prompts','chipbench_revision','chipbench_subset'):
         if old[key]!=config[key]:
             raise ValueError(f'Replay has different {key}')
@@ -85,7 +92,7 @@ def digest(data):
     return hashlib.sha256(data).hexdigest()
 
 
-def collect():
+def collect(compiler='sparkle'):
     groups = {}
     for key, n in SIZES.items():
         mod = importlib.import_module('bench_'+key)
@@ -101,15 +108,17 @@ def collect():
             except Exception as e:
                 raise ValueError(f"{key} {t['id']}: {e}") from e
             # Keep references and evaluation files out of the model request.
-            msg = prompt(t['question'], io)
+            msg = prompt(t['question'], io, compiler)
             groups[key].append((key,t,io,msg,mod.score))
         print(f"{key}: {n} interfaces validated")
     return groups
 
 
-def manifest(groups, checkpoint=CHECKPOINTS['bf16']):
+def manifest(groups, checkpoint=CHECKPOINTS['bf16'], compiler='sparkle'):
+    if compiler=='sparkle' and checkpoint.precision!='bf16':
+        raise ValueError('Sparkle runs require a BF16 checkpoint')
     files = [ROOT/'batch.py', ROOT/'client.py', ROOT/'rtlflow.py', *sorted(ROOT.glob('bench_*.py'))]
-    return dict(model=checkpoint.model, checkpoint=asdict(checkpoint), chipbench_subset='dataset_self_contain',
+    return dict(**TOOLCHAINS[compiler], model=checkpoint.model, checkpoint=asdict(checkpoint), chipbench_subset='dataset_self_contain',
                 chipbench_revision=(ROOT/'data/chipbench/REVISION').read_text().split()[0],
                 params=SETTINGS, temperatures=TEMP, seeds=list(range(SAMPLES)), scripts={p.name:digest(p.read_bytes()) for p in files},
                 prompts={k:{t['id']:digest(msg.encode()) for _,t,_,msg,_ in group}
@@ -151,7 +160,7 @@ def predict(msg, folder, key, seed, replay=None, model=MODEL):
     return answer
 
 
-def evaluate(job, folder, seed, replay=None, model=MODEL):
+def evaluate(job, folder, seed, replay=None, model=MODEL, compiler='sparkle'):
     key, task, io, msg, score = job
     row = dict(suite=key, id=task['id'], sample=seed)
     start = time.monotonic()
@@ -171,11 +180,11 @@ def evaluate(job, folder, seed, replay=None, model=MODEL):
         return finish('generation_limit' if answer['finish']=='length' else 'no_code')
     try:
         try:
-            body = body_from(answer['content'],io)
+            body = body_from(answer['content'],io,compiler)
         except ValueError as e:
             return finish('invalid_dsl', reason=str(e))
         with COMPILE:
-            raw = compile_lean(lean_source(body,io), folder)
+            raw = compile_lean(lean_source(body,io,compiler), folder, compiler)
         if not raw:
             return finish('lean_compile_fail')
         try:
@@ -232,15 +241,19 @@ def main():
     parser.add_argument('--check', action='store_true',help='parse inputs only, no inference or scoring')
     parser.add_argument('--workers', type=int, choices=range(1,65), default=6)
     parser.add_argument('--checkpoint', '--precision', choices=CHECKPOINTS, default='bf16')
+    parser.add_argument('--compiler', choices=TOOLCHAINS, default='sparkle')
+    parser.add_argument('--audit', action='store_true', help='Check all artifacts after scoring')
     parser.add_argument('--replay-from', type=Path, help='Rescore only saved responses, never request generation')
     args=parser.parse_args()
     selected = CHECKPOINTS[args.checkpoint]
+    if args.compiler=='sparkle' and selected.precision!='bf16':
+        parser.error('Sparkle runs require BF16. Use --compiler cktlean for historical FP8.')
     if args.out is None:
         name = args.checkpoint + '_all' if args.checkpoint in ('fp8', 'bf16') else args.checkpoint
-        args.out = ROOT/'runs'/name
-    print(f'{selected.repository} {selected.precision} @ {selected.revision} -> {args.out}')
-    groups = collect()
-    config = manifest(groups, selected)
+        args.out = ROOT/'runs'/'sparkle'/name if args.compiler=='sparkle' else ROOT/'runs'/name
+    print(f'{args.compiler} {selected.repository} {selected.precision} @ {selected.revision} -> {args.out}')
+    groups = collect(args.compiler)
+    config = manifest(groups, selected, args.compiler)
     replay = None
     if args.replay_from:
         source = args.replay_from.resolve()
@@ -288,15 +301,14 @@ def main():
         for binary in ['iverilog','vvp','prlimit']:
             if not shutil.which(binary):
                 raise SystemExit(f'{binary} unavailable')
-        if not Path(os.environ.get('LEAN_BIN','')).is_file():
-            raise SystemExit('Set LEAN_BIN to the Lean executable for NL2Chip')
+        toolchain(args.compiler)
         if not replay:
             verify_service(selected.precision, model=selected.model)
     print(f'{len(rows)} completed, {len(jobs)} pending in {output}')
     start = time.monotonic()
     pool = ThreadPoolExecutor(max_workers=args.workers)
     try:
-        futures = [pool.submit(evaluate,*j,replay,selected.model) for j in jobs]
+        futures = [pool.submit(evaluate,*j,replay,selected.model,args.compiler) for j in jobs]
         for f in as_completed(futures):
             row = f.result()
             rows.append(row)
@@ -309,7 +321,13 @@ def main():
     if jobs and not replay:
         verify_service(selected.precision, model=selected.model)
     for key, result in {**report['suites'], 'chipmate_combined':report['chipmate_combined']}.items():
-        print(f"{key}: pass@1={result['strict']['pass_at_1']:.2%}, pass@5={result['strict']['pass_at_5']:.2%}")
+        print(f"{key}: pass@1={result['functional']['pass_at_1']:.2%}, pass@5={result['functional']['pass_at_5']:.2%}")
+    if args.audit:
+        # Run only after a complete batch, while still holding the directory lock.
+        for script, flags in [('report.py',['--audit']), ('diagnostics.py',[]), ('source_audit.py',[])]:
+            subprocess.run([sys.executable, '-B', ROOT/script, output, *flags], check=True)
+        with (output/'compatibility.log').open('w') as log:
+            subprocess.run([sys.executable, '-B', ROOT/'compat_audit.py', output], stdout=log, check=True)
     if any(r['status'] in ('evaluation_error','testbench_error') for r in rows):
         raise SystemExit('Inspect evaluation errors in the per-task logs.')
 

@@ -1,33 +1,30 @@
 # Lean to RTL evaluation
 
-[Accuracy and runtime across three models](results/MODELS.md) · [Goedel precision study](results/README.md) · [Dataset sources and revisions](DATA.md)
+[Sparkle results](results/sparkle/README.md) · [Dataset sources and revisions](DATA.md) · [Historical CKTLean results](results/MODELS.md)
 
-This experiment asks how well Lean theorem provers and a code model implement digital circuits from natural-language specifications. It reuses ChipMATE's benchmark interfaces and scoring code. The scores here belong to the Lean experiment and are separate from the ChipMATE agent results.
+Each model implements digital circuits from natural-language specifications. The evaluator gives the model the public task, port declaration, and a fixed guide to supported Sparkle operations. It withholds reference implementations and tests. [Sparkle 0.2.2](https://github.com/Verilean/sparkle/tree/b50e1bbdd64a9a04795e3b9975c0ee7985616fa5) on Lean 4.36.0 exports the accepted circuits as SystemVerilog. A fixed adapter connects each exported module to the requested ports for simulation with Icarus Verilog.
 
-1. Give the model the public specification, port declaration, and a fixed description of the supported CKTLean operations. Withhold implementation bodies and tests.
-2. Ask for the body of a Lean circuit, supply the signature, and compile with NL2Chip. Connect the generated SystemVerilog module to the requested top-level interface.
-3. Score using Icarus Verilog and each suite's testbench. The primary circuit metric is functional simulation. ChipBench-SC also has a separate strict score for source-level constraints. The run does not use synthesis or return test results to the model.
+There are 156 VerilogEval V2, 33 RTLLM V2, 30 ChipBench-SC and 78 CVDP cid003 tasks. The model generates five independent answers per task without feedback or synthesis. **Pass@1** uses seed 0 alone, regardless of completion order. **Pass@5** counts tasks solved by any of seeds 0–4. Both use the number of tasks in that suite as the denominator, including failures. The combined score weights all 297 tasks equally. ChipMATE paper Table 1 retains its original estimator.
 
-The experiment covers 156 VerilogEval V2, 33 RTLLM V2, 30 ChipBench-SC and 78 CVDP cid003 tasks. We generate five independent answers per task. Both pass rates count distinct tasks. **Pass@1** uses only the answer with seed 0, regardless of completion order. **Pass@5** uses any success among seeds 0–4. Both rates use 30 as the denominator for ChipBench-SC and 297 for the combined results.
+Functional simulation is the primary metric. ChipBench-SC also has a separate strict score for source-level constraints. The restricted language uses a single implicit clock and supports a subset of Lean. Passing these tests does not establish formal equivalence.
 
-In each summary, `first_passed` counts tasks solved on seed 0 and `solved` counts tasks solved within five attempts. The separate `passed_samples` field counts successful generations across all seeds for diagnostics. This first-attempt definition applies to the Lean experiment. ChipMATE paper Table 1 retains its original estimator.
+### Handling echoed signatures
 
-## Verify the archive without a GPU
+The prompt asks for the expression after `:=`. If the Sparkle expression checker stops at `Unknown name: def`, it accepts one fenced block that begins with the exact supplied declaration, including the port names, types and `:=`. The declaration must occur exactly once. The evaluator removes that prefix and runs the same restricted expression checker again. This step never calls the model, changes the logic or consults test outcomes. The original completion remains in the private run directory.
 
-Run these commands from this directory using Python 3.11 or newer. The audit uses only the Python standard library.
+## Verify the Sparkle archive without a GPU
+
+From this directory, use Python 3.11 or newer.
 
 ```bash
-python3 audit_results.py
-python3 analysis/compare_models.py --readme
-python3 analysis/compare_models.py | diff -u results/MODELS.md -
-python3 analysis/compare_precision.py results/fp8_replay results/bf16_all --out work/precision
+python3 results/sparkle/scores.py --check
 ```
 
-The archive contains verdicts, generation lengths, input hashes and configuration metadata. Model weights, prompts, generated code, third-party test data, credentials and machine logs are excluded. The script hashes in each historical manifest identify the original evaluation code. This portable copy replaces machine-specific paths and the original local client. Its prompts were checked against all 297 archived hashes.
+Published files exclude weights, raw prompts, generated code, third-party test data, credentials and machine logs. Full local runs keep those experiment artifacts separate from the archive. In local summaries, `first_passed` counts tasks solved with seed 0 and `solved` counts tasks solved within five attempts. The diagnostic field `passed_samples` counts successful generations across all seeds.
 
 ## Prepare a fresh run
 
-Use Linux with Git, a C toolchain, Icarus Verilog 11 (`iverilog` and `vvp`), `prlimit` and the Elan toolchain manager. Read the [data terms and setup](DATA.md) first. The following setup keeps private data and dependencies outside the archive.
+Use Linux with Git, a C toolchain, Icarus Verilog 11 (`iverilog` and `vvp`), `prlimit` and Elan. Review the [data terms and setup](DATA.md) first. Run downloaded test code and generated circuits in an isolated, disposable environment. The expression filter and process limits do not provide a sandbox. Keep credentials outside the checkout and inaccessible to test processes.
 
 ```bash
 python3 -m venv .venv
@@ -36,50 +33,42 @@ python3 -m pip install -e ../.. pyslang==10.0.0 cocotb==2.0.1 pytest
 python3 prepare_data.py
 python3 prepare_data.py --check
 ./run.sh bf16 --check
-git clone https://github.com/menik1126/NL2Chip.git NL2Chip
-git -C NL2Chip checkout 5f068aa54182642d5b2d7d89226ae2b37a795708
-(cd NL2Chip && lake build Cktlean)
-export NL2CHIP="$PWD/NL2Chip"
-export LEAN_BIN="$(cd "$NL2CHIP" && elan which lean)"
+git clone https://github.com/Verilean/sparkle.git sparkle
+git -C sparkle checkout b50e1bbdd64a9a04795e3b9975c0ee7985616fa5
+(cd sparkle && lake build Sparkle.Compiler.Elab)
 python3 -B test_batch.py
 ```
 
-The tests use synthetic circuits. For existing environments, point `NL2CHIP` at the upstream project, `LEAN_BIN` at its Lean 4.28.0-rc1 executable, and optionally `CVDP_PYTHON` at a separate Python interpreter with cocotb and pytest installed.
+The `--check` command parses all task interfaces and builds the prompts without generating or scoring any answers. The tests compile synthetic circuits. Set `SPARKLE` to an existing clean checkout to reuse it, and optionally set `CVDP_PYTHON` to a separate Python interpreter with cocotb and pytest. The evaluator resolves the Sparkle project's Lean binary and library paths through Elan and Lake.
 
-## Generate and evaluate
+## Serve one BF16 checkpoint
 
-Use an isolated, disposable evaluation environment. The restrictive expression parser, identifier rewriting and process limits are defense in depth. They do not provide a sandbox for arbitrary Lean, Verilog, or downloaded Python test code. Keep credentials outside the checkout and outside the reach of test processes.
+| Run key | Pinned checkpoint | Served name and model directory basename |
+|---|---|---|
+| `bf16` | [PrincetonPLI](https://huggingface.co/PrincetonPLI/Goedel-Prover-V3/tree/a3c768ef80fa584bee63777bc68eecaf6c0858ca) | `Goedel-Prover-V3` |
+| `pythagoras_bf16` | [Pythagoras-LM](https://huggingface.co/Pythagoras-LM/Pythagoras-Prover-32B/tree/de862fe8358461b5b90e95d25609929d4ff6ef9d) | `Pythagoras-Prover-32B` |
+| `seed_coder_bf16` | [ByteDance-Seed](https://huggingface.co/ByteDance-Seed/Seed-Coder-8B-Instruct/tree/1c5af72afa21c22c9272a0b60a3a404195e88fcd) | `Seed-Coder-8B-Instruct` |
+| `oprover_bf16` | [m-a-p](https://huggingface.co/m-a-p/OProver-32B/tree/81410928f35c5164ba3e5d565149f0d0a06ec5b9) | `OProver-32B` |
 
-The recorded runs used vLLM 0.19.0 on one H100 80 GB, with 40 concurrent sequences and 48 client workers. For the Goedel runs, use a trusted local endpoint bound to loopback with model name `Goedel-Prover-V3`. Set `MODEL_ROOT` to the exact absolute model directory used by the server, with basename `Goedel-Prover-V3` or `Goedel-Prover-V3-FP8`. The server must report this path under `/v1/models`. Use the pinned [BF16](https://huggingface.co/PrincetonPLI/Goedel-Prover-V3/tree/a3c768ef80fa584bee63777bc68eecaf6c0858ca) or [FP8](https://huggingface.co/PrincetonPLI/Goedel-Prover-V3-FP8/tree/88630c2b801302bd4f6528abb0963371ddd4dbff) files and check the revision before serving. [Runtime settings](results/bf16_all/runtime.json) give the exact limits.
+Use the model's own tokenizer and chat template. The requests use temperature 1.0, top-p 0.95, top-k 20, a 4,096-token output cap, and `enable_thinking=false`. They include only the user message. Seed-Coder's template prepends its default programming-assistant system message.
+
+In both the server and client shells, set `MODEL_ROOT` to the resolved absolute model directory, `VLLM_KEY_FILE` to a private key file and `VLLM_PORT` to the local port. The client checks the directory's precision settings and the model identifier and path returned by `/v1/models`. Verify the weight revision and runtime settings separately.
 
 ```bash
 export VLLM_PORT=8173
 export VLLM_KEY_FILE=/path/to/private/key-file
 export MODEL_ROOT=/path/to/models/Goedel-Prover-V3
-./run.sh bf16 --workers 48
-python3 report.py runs/bf16_all --audit
 ```
 
-To run the other precision, change the endpoint to the matching FP8 server, update `MODEL_ROOT`, and use `./run.sh fp8 --workers 48`. Rerun the same command after interruption to use saved answers. Each run has its own locked directory under `runs/`. A configuration change requires a new directory. The compatibility audit for three Icarus testbench issues is reported separately and never replaces primary scores.
-
-### Additional BF16 checkpoints
-
-The additional runs keep the same sampling parameters and pre-template prompts. Each model uses its own tokenizer and shipped chat template. The request sets `enable_thinking=false` for every model. Seed-Coder uses its Instruct template and has no separate reasoning parser. Its native template prepends the default programming-assistant system message when the request has only a user message. No custom system message was supplied.
-
-| Run name | Pinned checkpoint | vLLM served name and model directory basename | Runtime |
-|---|---|---|---|
-| `pythagoras_bf16` | [Pythagoras-LM](https://huggingface.co/Pythagoras-LM/Pythagoras-Prover-32B/tree/de862fe8358461b5b90e95d25609929d4ff6ef9d) | `Pythagoras-Prover-32B` | [settings](results/pythagoras_bf16/runtime.json) |
-| `seed_coder_bf16` | [ByteDance-Seed](https://huggingface.co/ByteDance-Seed/Seed-Coder-8B-Instruct/tree/1c5af72afa21c22c9272a0b60a3a404195e88fcd) | `Seed-Coder-8B-Instruct` | [settings](results/seed_coder_bf16/runtime.json) |
-
-Start the corresponding local server before each command. Both checkpoints used an unquantized BF16 server with a 32,768-token context, tensor parallel size 1 and prefix caching. The Pythagoras server used the Qwen3 reasoning parser. Verify the exact revision and runtime settings separately. The client checks the model identifier and directory returned by the server.
-
-For example, in a disposable single-user GPU environment with vLLM 0.19.0, run the following in a separate terminal with `VLLM_PORT`, `VLLM_KEY_FILE` and `MODEL_ROOT` set as above. Keep the endpoint isolated from other clients. The recorded deployment additionally used a local authentication middleware for auxiliary routes and a private single-process distributed store.
+The example server uses vLLM 0.19.0 on one H100 80 GB. Keep its loopback endpoint isolated from other clients. The original deployment additionally used local authentication middleware for auxiliary routes and a private single-process distributed store.
 
 ```bash
 case "${MODEL_ROOT##*/}" in
-  Pythagoras-Prover-32B) opts=(--gpu-memory-utilization 0.94 --reasoning-parser qwen3) ;;
+  Goedel-Prover-V3) opts=(--gpu-memory-utilization 0.90 --reasoning-parser qwen3
+    --gdn-prefill-backend triton --enable-auto-tool-choice --tool-call-parser qwen3_coder) ;;
+  Pythagoras-Prover-32B|OProver-32B) opts=(--gpu-memory-utilization 0.94 --reasoning-parser qwen3) ;;
   Seed-Coder-8B-Instruct) opts=(--gpu-memory-utilization 0.60) ;;
-  *) echo 'Expected a pinned additional BF16 checkpoint' >&2; exit 2 ;;
+  *) echo 'Expected a pinned BF16 checkpoint' >&2; exit 2 ;;
 esac
 VLLM_API_KEY="$(cat "$VLLM_KEY_FILE")" vllm serve "$MODEL_ROOT" \
     --host 127.0.0.1 --port "$VLLM_PORT" --served-model-name "${MODEL_ROOT##*/}" \
@@ -87,31 +76,57 @@ VLLM_API_KEY="$(cat "$VLLM_KEY_FILE")" vllm serve "$MODEL_ROOT" \
     --max-num-seqs 40 --enable-prefix-caching "${opts[@]}"
 ```
 
-Use the corresponding client command in the evaluation environment.
+## Generate and score
+
+In the client shell, use the run key for the active server. For Goedel BF16, run the following.
 
 ```bash
-MODEL_ROOT=/path/to/models/Pythagoras-Prover-32B ./run.sh pythagoras_bf16 --workers 48
-# Switch the server to Seed-Coder before starting the second run.
-MODEL_ROOT=/path/to/models/Seed-Coder-8B-Instruct ./run.sh seed_coder_bf16 --workers 48
+./run.sh bf16 --workers 48
+python3 report.py runs/sparkle/bf16_all --audit
 ```
 
-The historical runs used a thin local driver around the Goedel evaluator. The portable runner selects the checkpoint directly. All four scorers and the adapter used the same source hashes across the three BF16 runs. The offline audit checks every task, sample, verdict and aggregate. The archived timing summaries are measurements from the original machine. To verify them against the private files, `analysis/timing.py` takes the original run directory, its stripped archive directory and the uninterrupted batch log. It checks the recorded requests, verdicts, prompt hashes and evaluator hashes before printing aggregate counts and durations. Public files alone cannot remeasure time.
+For the other models, switch servers and update `MODEL_ROOT` before each corresponding command.
 
-The bundled `results/export_run.py` strips original run artifacts for publication. The historical archive audit requires the original scorer hashes. For a new run with the portable scripts, keep a separate output directory and use `report.py --audit` on that run. The published scores remain under `results/`.
+```bash
+./run.sh pythagoras_bf16 --workers 48
+./run.sh seed_coder_bf16 --workers 48
+./run.sh oprover_bf16 --workers 48
+```
 
-The `def` diagnostic in the comparison counts one exact parser error. Seed-Coder also produced 185 rejections for the name `leanCircuit`. Those samples are already in the DSL rejection total and are outside the `def` count.
+The default output directory is `runs/sparkle/<run-key>`, with `bf16_all` for Goedel. Rerun the same command to resume under a directory lock. If the evaluator, settings or prompts change, select a fresh directory with `--out`. To rescore your own saved answers without generation, use `--replay-from` with the same compiler, model, prompts and parameters, plus a distinct `--out` directory. This requires a complete private response cache. The post-run audits verify all seeds and report Icarus compatibility checks separately.
 
-### Cross-check of the published evaluator
+## Historical CKTLean experiments
 
-Using the saved Pythagoras and Seed-Coder responses, we checked all 2,970 prompt texts and reproduced all 2,276 parser rejections and 682 Lean source files. Twelve generations hit the output cap. Rewrapping the original compiler output reproduced all 315 RTL files and five interface rejections. We replayed all 315 emitted designs with the portable scorers. Every functional and strict verdict matched, including 142 functional passes and six CVDP timeouts at the 300-second limit. This check reused the original raw compiler output. It added no new generation samples or scoring attempts to the published denominators.
+[Model comparison](results/MODELS.md) · [Goedel precision study](results/README.md)
 
-### Goedel direct control
+Use the following commands for the historical archive. The `--readme` option here prints the old CKTLean table. The historical archive audit and `results/export_run.py` check evaluator hashes from the original runs. For new local runs use `report.py --audit` on the corresponding output directory.
 
-To repeat the optional single-sample SC control after generating both sets of local answers, run these two scripts first for FP8 and then for BF16 with the corresponding server active. Both expect the local prompts in `runs/`. They do not use the stripped public archive as a response cache.
+```bash
+python3 audit_results.py
+python3 analysis/compare_models.py --readme
+python3 analysis/compare_models.py | diff -u results/MODELS.md -
+python3 analysis/compare_precision.py results/fp8_replay results/bf16_all --out work/precision
+```
+
+Select `--compiler cktlean` explicitly to use NL2Chip on Lean 4.28.0-rc1. Its original prompt, body-only parser and output paths under `runs/` are separate from Sparkle. Use the same pinned BF16 checkpoints as above for the three historical runs. Goedel [FP8](https://huggingface.co/PrincetonPLI/Goedel-Prover-V3-FP8/tree/88630c2b801302bd4f6528abb0963371ddd4dbff) is available only for this legacy workflow. It uses model directory `Goedel-Prover-V3-FP8`, served name `Goedel-Prover-V3` and its [historical runtime settings](results/bf16_all/runtime.json).
+
+```bash
+git clone https://github.com/menik1126/NL2Chip.git NL2Chip
+git -C NL2Chip checkout 5f068aa54182642d5b2d7d89226ae2b37a795708
+(cd NL2Chip && lake build Cktlean)
+export NL2CHIP="$PWD/NL2Chip"
+export LEAN_BIN="$(cd "$NL2CHIP" && elan which lean)"
+./run.sh bf16 --compiler cktlean --check
+./run.sh bf16 --compiler cktlean --workers 48
+```
+
+To reproduce the optional Goedel direct Verilog control, first generate the historical answers under `runs/fp8_all` and `runs/bf16_all` with the matching endpoints. Run the following with the FP8 endpoint active and repeat with `--precision bf16` on the BF16 endpoint.
 
 ```bash
 python3 analysis/direct_control.py --precision fp8
 python3 analysis/score_direct.py --precision fp8
 ```
 
-The restricted DSL has one implicit clock and does not cover all timing and reset conventions. Passing simulation exercises selected inputs only. It does not establish formal equivalence.
+The historical timing audit in `analysis/timing.py` takes the private run directory, stripped archive and uninterrupted batch log. It checks requests, verdicts, prompt hashes and evaluator hashes. The public archive alone cannot remeasure elapsed time. In the historical comparison, the `def` diagnostic counts a single exact parser error. Seed-Coder also produced 185 rejections for the name `leanCircuit`, already included in the total DSL rejections.
+
+A previous cross-check matched all 2,970 saved CKTLean prompts from Pythagoras and Seed-Coder, 2,276 parser rejections, 682 Lean source files and 12 completions at the output cap. Rewrapping produced the same 315 RTL files and five interface rejections. Replaying those 315 designs reproduced all functional and strict verdicts, including 142 functional passes and six CVDP timeouts at 300 seconds.
