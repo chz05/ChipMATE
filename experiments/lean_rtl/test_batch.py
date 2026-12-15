@@ -11,6 +11,7 @@ import batch
 import client
 import bench_vev2
 import report
+from sparkle_tutorial import EXAMPLES, TUTORIAL
 from rtlflow import body_from, compile_lean, interface, lean_source, prompt, wrap
 
 
@@ -102,11 +103,19 @@ class TestBatch(unittest.TestCase):
             for field in ('compiler_version', 'revision', 'lean', 'exact_signature'):
                 with self.subTest(field=field), self.assertRaisesRegex(ValueError, 'different '+field):
                     batch.validate_replay(source, dict(sparkle, **{field:None}))
+            with self.assertRaisesRegex(ValueError, 'tutorial'):
+                batch.validate_replay(source, dict(sparkle, tutorial=True))
+            with self.assertRaisesRegex(ValueError, 'params'):
+                batch.validate_replay(source, dict(sparkle, params=batch.BASELINE_SETTINGS))
 
     def test_default_compiler(self):
         io = interface('module M(input a, output b);')
         spec = 'Test CKTLean and preserve the original specification.'
         msg = prompt(spec, io)
+        baseline = prompt(spec, io, tutorial=False)
+        self.assertEqual(msg.count(TUTORIAL), 1)
+        self.assertEqual(msg.replace('\n\n' + TUTORIAL, ''), baseline)
+        self.assertNotIn(TUTORIAL, prompt(spec, io, 'cktlean'))
         self.assertIn(spec, msg)
         self.assertIn('Translate the above Verilog specification into Sparkle.', msg)
         self.assertIn("Signal.map (fun x => BitVec.extractLsb' 2 3 x)", msg)
@@ -118,6 +127,25 @@ class TestBatch(unittest.TestCase):
         self.assertTrue(lean_source('p_a', io, 'cktlean').startswith('import cktlean\n'))
         with self.assertRaisesRegex(ValueError, 'BF16'):
             batch.manifest({}, batch.CHECKPOINTS['fp8'])
+
+    def test_token_limit_independent_of_examples(self):
+        self.assertEqual(batch.generation_settings('sparkle')['max_tokens'], 8192)
+        self.assertEqual(batch.generation_settings('cktlean')['max_tokens'], 4096)
+        with self.assertRaises(ValueError):
+            batch.generation_settings('sparkle', 0)
+        for tutorial in (True, False):
+            msg = prompt('Toy', interface('module M(input a, output b);'), tutorial=tutorial)
+            for limit in (4096, 8192):
+                with self.subTest(tutorial=tutorial, limit=limit), tempfile.TemporaryDirectory() as tmp:
+                    ans = dict(model=batch.MODEL, usage={'completion_tokens': limit},
+                               choices=[dict(finish_reason='length', message={'content': ''})])
+                    with patch.object(batch, 'generate', return_value=ans) as generate:
+                        job = ('vev2', {'id': 'toy'}, None, msg, None)
+                        result = batch.evaluate(job, Path(tmp), 0,
+                            params=batch.generation_settings('sparkle', limit))
+                    self.assertEqual(result['status'], 'generation_limit')
+                    self.assertEqual(generate.call_args.kwargs['max_tokens'], limit)
+                    self.assertEqual(TUTORIAL in generate.call_args.args[0][0]['content'], tutorial)
 
     def test_signature_echo(self):
         io = interface('module M(input a, output b);')
@@ -136,6 +164,37 @@ class TestBatch(unittest.TestCase):
             body_from('Signal.registerNoReset 0#1 p_a', io)
         with self.assertRaisesRegex(ValueError, 'Unknown name: BitVec.zeroExtend'):
             body_from('Signal.map (fun x => BitVec.zeroExtend 1 x) p_a', io, 'cktlean')
+
+    def test_tutorial_examples(self):
+        # Independent RTL oracles for the exact four bodies shown in the prompt.
+        references = [
+            """module RefModule(input [15:0] bus, output [8:0] y);
+            assign y = {bus[10:3], bus[1]};
+            endmodule""",
+            """module RefModule(input [1:0] op, input [3:0] a, input [3:0] b,
+                                  output [3:0] y, output z);
+            assign y = op == 0 ? a+b : op == 1 ? a-b : op == 2 ? a&b : a|b;
+            assign z = (y == 0);
+            endmodule""",
+            """module RefModule(input clk, input [3:0] a, input [3:0] b,
+                                  input [3:0] c, output reg [3:0] y);
+            reg [3:0] stage;
+            always @(posedge clk) begin stage <= a*b+c; y <= stage; end
+            endmodule""",
+            """module RefModule(input clk, input reset, input en, output reg [7:0] count, output odd);
+            always @(posedge clk) if (reset) count <= 0; else if (en) count <= count+1;
+            assign odd = count[0];
+            endmodule""",
+        ]
+        for (spec, body), ref in zip(EXAMPLES, references, strict=True):
+            with self.subTest(spec=spec), tempfile.TemporaryDirectory() as tmp:
+                dest = Path(tmp)
+                io = interface(ref.partition(';')[0].replace('RefModule', 'TopModule') + ';')
+                answer = f"```lean\n{body}\n```"
+                self.assertIn(spec + '\n' + answer, TUTORIAL)
+                raw = compile_lean(lean_source(body_from(answer, io), io), dest)
+                self.assertTrue(raw, (dest/'lean.log').read_text())
+                self.assertEqual(bench_vev2.score({'ref': ref}, wrap(raw, io), dest), 'pass')
 
     def test_metrics(self):
         # The first task passes seeds 0 and 1, but only seed 1 meets the structural gate.

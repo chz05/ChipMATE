@@ -8,7 +8,7 @@ from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
-from batch import predict, verify_service
+from batch import BASELINE_SETTINGS, predict, verify_service
 import bench_chipbench as sc
 
 OUT=ROOT/'analysis/direct_sc'
@@ -45,7 +45,7 @@ Target interface:
         raise ValueError('FP8 direct prompt mismatch for '+task['id'])
     if (out/'response.json').exists() and (out/'prompt.txt').read_text() != request:
         raise ValueError('Cached prompt mismatch for '+task['id'])
-    ans=predict(request,out,'chipbench',0)
+    ans=predict(request,out,'chipbench',0,params=BASELINE_SETTINGS)
     # Some replies include diagrams in unlabelled fences as well as one RTL block.
     blocks=re.findall(r'```(?:verilog|systemverilog|sv)[ \t]*\n(.*?)```',ans['content'],re.S|re.I)
     if not blocks:

@@ -122,8 +122,11 @@ SPARKLE_GUIDE = (GUIDE.replace('CKTLean', 'Sparkle')
     .replace('Signal.signExtend (outW := 12)', 'Signal.map (fun x => BitVec.signExtend 12 x)'))
 
 
-def prompt(spec, io, compiler='sparkle'):
+def prompt(spec, io, compiler='sparkle', *, tutorial=True):
     guide, language = (SPARKLE_GUIDE, 'Sparkle') if compiler=='sparkle' else (GUIDE, 'CKTLean')
+    if compiler == 'sparkle' and tutorial:
+        from sparkle_tutorial import TUTORIAL
+        guide += '\n\n' + TUTORIAL
     order = ', '.join(f'{p.name} ({p.width} bits)' for p in io['outputs'])
     clock = io['clock'].name if io['clock'] else 'none'
     extra = (' The inout bus is read as an input. Return its drive enable and drive data last.'

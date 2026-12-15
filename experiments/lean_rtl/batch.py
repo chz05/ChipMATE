@@ -24,8 +24,9 @@ SIZES = {'vev2':156, 'rtllm':33, 'chipbench':30, 'cvdp':78}
 SAMPLES = 5
 TEMP = {'vev2':1.0, 'rtllm':1.0, 'chipbench':1.0, 'cvdp':1.0}
 COMPILE = BoundedSemaphore(10)
-SETTINGS = dict(max_tokens=4096, top_p=0.95, top_k=20,
+SETTINGS = dict(max_tokens=8192, top_p=0.95, top_k=20,
                 chat_template_kwargs={'enable_thinking':False})
+BASELINE_SETTINGS = dict(SETTINGS, max_tokens=4096)
 MAIN = tuple(SIZES)
 
 
@@ -57,6 +58,8 @@ CHECKPOINTS = {
 
 def validate_replay(source, config):
     old = json.loads((source/'manifest.json').read_text())
+    if old.get('tutorial', False) != config.get('tutorial', False):
+        raise ValueError('Replay has different tutorial settings')
     # Only historical CKTLean manifests predate explicit compiler metadata.
     for key in TOOLCHAINS['sparkle']:
         legacy = TOOLCHAINS['cktlean'].get(key)
@@ -92,7 +95,7 @@ def digest(data):
     return hashlib.sha256(data).hexdigest()
 
 
-def collect(compiler='sparkle'):
+def collect(compiler='sparkle', *, tutorial=True):
     groups = {}
     for key, n in SIZES.items():
         mod = importlib.import_module('bench_'+key)
@@ -108,24 +111,37 @@ def collect(compiler='sparkle'):
             except Exception as e:
                 raise ValueError(f"{key} {t['id']}: {e}") from e
             # Keep references and evaluation files out of the model request.
-            msg = prompt(t['question'], io, compiler)
+            msg = prompt(t['question'], io, compiler, tutorial=tutorial)
             groups[key].append((key,t,io,msg,mod.score))
         print(f"{key}: {n} interfaces validated")
     return groups
 
 
-def manifest(groups, checkpoint=CHECKPOINTS['bf16'], compiler='sparkle'):
+def generation_settings(compiler, max_tokens=None):
+    settings = SETTINGS if compiler == 'sparkle' else BASELINE_SETTINGS
+    if max_tokens is None:
+        return settings.copy()
+    if max_tokens < 1:
+        raise ValueError('max_tokens must be positive')
+    return dict(settings, max_tokens=max_tokens)
+
+
+def manifest(groups, checkpoint=CHECKPOINTS['bf16'], compiler='sparkle', *, tutorial=True, max_tokens=None):
     if compiler=='sparkle' and checkpoint.precision!='bf16':
         raise ValueError('Sparkle runs require a BF16 checkpoint')
     files = [ROOT/'batch.py', ROOT/'client.py', ROOT/'rtlflow.py', *sorted(ROOT.glob('bench_*.py'))]
+    tutorial = compiler == 'sparkle' and tutorial
+    if tutorial:
+        files.append(ROOT/'sparkle_tutorial.py')
     return dict(**TOOLCHAINS[compiler], model=checkpoint.model, checkpoint=asdict(checkpoint), chipbench_subset='dataset_self_contain',
                 chipbench_revision=(ROOT/'data/chipbench/REVISION').read_text().split()[0],
-                params=SETTINGS, temperatures=TEMP, seeds=list(range(SAMPLES)), scripts={p.name:digest(p.read_bytes()) for p in files},
+                params=generation_settings(compiler, max_tokens), tutorial=tutorial,
+                temperatures=TEMP, seeds=list(range(SAMPLES)), scripts={p.name:digest(p.read_bytes()) for p in files},
                 prompts={k:{t['id']:digest(msg.encode()) for _,t,_,msg,_ in group}
                          for k,group in groups.items()})
 
 
-def predict(msg, folder, key, seed, replay=None, model=MODEL):
+def predict(msg, folder, key, seed, replay=None, model=MODEL, *, params=SETTINGS):
     cached = folder/'response.json'
     if replay is not None:
         source, hashes = replay
@@ -145,7 +161,7 @@ def predict(msg, folder, key, seed, replay=None, model=MODEL):
     (folder/'prompt.txt').write_text(msg)
     for attempt in range(3):
         try:
-            response = generate([dict(role='user',content=msg)], model=model, temperature=TEMP[key], seed=seed, **SETTINGS)
+            response = generate([dict(role='user',content=msg)], model=model, temperature=TEMP[key], seed=seed, **params)
             break
         except (URLError, TimeoutError, ConnectionError) as exc:
             if attempt == 2 or getattr(exc, 'code', 503) not in (429, 500, 502, 503, 504):
@@ -160,7 +176,7 @@ def predict(msg, folder, key, seed, replay=None, model=MODEL):
     return answer
 
 
-def evaluate(job, folder, seed, replay=None, model=MODEL, compiler='sparkle'):
+def evaluate(job, folder, seed, replay=None, model=MODEL, compiler='sparkle', *, params=None):
     key, task, io, msg, score = job
     row = dict(suite=key, id=task['id'], sample=seed)
     start = time.monotonic()
@@ -171,7 +187,7 @@ def evaluate(job, folder, seed, replay=None, model=MODEL, compiler='sparkle'):
     folder.mkdir(parents=True,exist_ok=True)
     # A transport failure is infrastructure, not a failed design. Keep it pending for resume.
     try:
-        answer = predict(msg,folder,key,seed,replay,model)
+        answer = predict(msg,folder,key,seed,replay,model,params=params or generation_settings(compiler))
     except (URLError, TimeoutError, ConnectionError) as e:
         (folder/'request_error.log').write_text(str(e))
         raise
@@ -242,18 +258,28 @@ def main():
     parser.add_argument('--workers', type=int, choices=range(1,65), default=6)
     parser.add_argument('--checkpoint', '--precision', choices=CHECKPOINTS, default='bf16')
     parser.add_argument('--compiler', choices=TOOLCHAINS, default='sparkle')
+    parser.add_argument('--max-tokens', type=int, help='Output token limit (Sparkle 8192, CKTLean 4096)')
+    parser.add_argument('--no-tutorial', action='store_true', help='Use the published guide without the Sparkle tutorial examples')
     parser.add_argument('--audit', action='store_true', help='Check all artifacts after scoring')
     parser.add_argument('--replay-from', type=Path, help='Rescore only saved responses, never request generation')
     args=parser.parse_args()
     selected = CHECKPOINTS[args.checkpoint]
     if args.compiler=='sparkle' and selected.precision!='bf16':
         parser.error('Sparkle runs require BF16. Use --compiler cktlean for historical FP8.')
+    if args.max_tokens is not None and args.max_tokens < 1:
+        parser.error('--max-tokens must be positive')
+    tutorial = args.compiler == 'sparkle' and not args.no_tutorial
+    groups = collect(args.compiler, tutorial=tutorial)
+    config = manifest(groups, selected, args.compiler, tutorial=tutorial, max_tokens=args.max_tokens)
+    limit = config['params']['max_tokens']
     if args.out is None:
         name = args.checkpoint + '_all' if args.checkpoint in ('fp8', 'bf16') else args.checkpoint
-        args.out = ROOT/'runs'/'sparkle'/name if args.compiler=='sparkle' else ROOT/'runs'/name
-    print(f'{args.compiler} {selected.repository} {selected.precision} @ {selected.revision} -> {args.out}')
-    groups = collect(args.compiler)
-    config = manifest(groups, selected, args.compiler)
+        directory = ROOT/'runs'
+        if args.compiler == 'sparkle' or limit != BASELINE_SETTINGS['max_tokens']:
+            directory = directory/args.compiler/f"{'tutorial' if tutorial else 'guide'}-{limit}"
+        args.out = directory/name
+    print(f'{args.compiler} {selected.repository} {selected.precision} @ {selected.revision} '
+          f'max_tokens={limit} tutorial={tutorial} -> {args.out}')
     replay = None
     if args.replay_from:
         source = args.replay_from.resolve()
@@ -308,7 +334,7 @@ def main():
     start = time.monotonic()
     pool = ThreadPoolExecutor(max_workers=args.workers)
     try:
-        futures = [pool.submit(evaluate,*j,replay,selected.model,args.compiler) for j in jobs]
+        futures = [pool.submit(evaluate,*j,replay,selected.model,args.compiler,params=config['params']) for j in jobs]
         for f in as_completed(futures):
             row = f.result()
             rows.append(row)

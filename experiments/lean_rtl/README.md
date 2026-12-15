@@ -8,6 +8,12 @@ There are 156 VerilogEval V2, 33 RTLLM V2, 30 ChipBench-SC and 78 CVDP cid003 ta
 
 Functional simulation is the primary metric. ChipBench-SC also has a separate strict score for source-level constraints. The restricted language uses a single implicit clock and supports a subset of Lean. Passing these tests does not establish formal equivalence.
 
+### Tutorial examples and output budget
+
+New Sparkle runs allow 8,192 output tokens and include [four worked examples](sparkle_tutorial.py). The [published results](results/sparkle/README.md) used the original guide alone and a 4,096-token limit. To reproduce those inputs, use `--no-tutorial --max-tokens 4096`.
+
+We adapted the [slicing and packing operations](https://github.com/Verilean/sparkle/blob/b50e1bbdd64a9a04795e3b9975c0ee7985616fa5/docs/Tutorial.md#L926-L940), [four-operation ALU](https://github.com/Verilean/sparkle/blob/b50e1bbdd64a9a04795e3b9975c0ee7985616fa5/docs/tutorial/md/Ch04_Modules.md#L150-L165), [pipelined multiply-add](https://github.com/Verilean/sparkle/blob/b50e1bbdd64a9a04795e3b9975c0ee7985616fa5/docs/Tutorial.md#L499-L511) and [enabled counter with an odd flag](https://github.com/Verilean/sparkle/blob/b50e1bbdd64a9a04795e3b9975c0ee7985616fa5/docs/Tutorial.md#L84-L94) from Sparkle's [Apache-2.0](LICENSE.sparkle) tutorials. All four examples use the same restricted function-body format as the tasks. We packed record fields into a single bit vector and added an explicit synchronous reset to the counter. Each prompt includes the same examples, independently of the task. The tests compile and simulate each body against a separate RTL reference.
+
 ### Handling echoed signatures
 
 The prompt asks for the expression after `:=`. If the Sparkle expression checker stops at `Unknown name: def`, it accepts one fenced block that begins with the exact supplied declaration, including the port names, types and `:=`. The declaration must occur exactly once. The evaluator removes that prefix and runs the same restricted expression checker again. This step never calls the model, changes the logic or consults test outcomes. The original completion remains in the private run directory.
@@ -50,7 +56,7 @@ The `--check` command parses all task interfaces and builds the prompts without 
 | `seed_coder_bf16` | [ByteDance-Seed](https://huggingface.co/ByteDance-Seed/Seed-Coder-8B-Instruct/tree/1c5af72afa21c22c9272a0b60a3a404195e88fcd) | `Seed-Coder-8B-Instruct` |
 | `oprover_bf16` | [m-a-p](https://huggingface.co/m-a-p/OProver-32B/tree/81410928f35c5164ba3e5d565149f0d0a06ec5b9) | `OProver-32B` |
 
-Use the model's own tokenizer and chat template. The requests use temperature 1.0, top-p 0.95, top-k 20, a 4,096-token output cap, and `enable_thinking=false`. They include only the user message. Seed-Coder's template prepends its default programming-assistant system message.
+Use the model's own tokenizer and chat template. The requests use temperature 1.0, top-p 0.95, top-k 20 and `enable_thinking=false`. They include only the user message. Seed-Coder's template prepends its default programming-assistant system message.
 
 In both the server and client shells, set `MODEL_ROOT` to the resolved absolute model directory, `VLLM_KEY_FILE` to a private key file and `VLLM_PORT` to the local port. The client checks the directory's precision settings and the model identifier and path returned by `/v1/models`. Verify the weight revision and runtime settings separately.
 
@@ -82,7 +88,7 @@ In the client shell, use the run key for the active server. For Goedel BF16, run
 
 ```bash
 ./run.sh bf16 --workers 48
-python3 report.py runs/sparkle/bf16_all --audit
+python3 report.py runs/sparkle/tutorial-8192/bf16_all --audit
 ```
 
 For the other models, switch servers and update `MODEL_ROOT` before each corresponding command.
@@ -93,7 +99,16 @@ For the other models, switch servers and update `MODEL_ROOT` before each corresp
 ./run.sh oprover_bf16 --workers 48
 ```
 
-The default output directory is `runs/sparkle/<run-key>`, with `bf16_all` for Goedel. Rerun the same command to resume under a directory lock. If the evaluator, settings or prompts change, select a fresh directory with `--out`. To rescore your own saved answers without generation, use `--replay-from` with the same compiler, model, prompts and parameters, plus a distinct `--out` directory. This requires a complete private response cache. The post-run audits verify all seeds and report Icarus compatibility checks separately.
+These switches let you vary the two settings independently. Use `--check` to inspect the selected configuration and output path without calling the model.
+
+| Sparkle configuration | Extra arguments | Directory under `runs/sparkle/` |
+|---|---|---|
+| Published inputs | `--no-tutorial --max-tokens 4096` | `guide-4096/` |
+| Longer output only | `--no-tutorial` | `guide-8192/` |
+| Tutorial only | `--max-tokens 4096` | `tutorial-4096/` |
+| Both (default) | None | `tutorial-8192/` |
+
+Each configuration has a subdirectory per run key, with `bf16_all` for Goedel. Rerun the same command to resume under a directory lock. If the evaluator, settings or prompts change, select a fresh directory with `--out`. To rescore your own saved answers without generation, use `--replay-from` with the same compiler, model, prompts and parameters, plus a distinct `--out` directory. This requires a complete private response cache. The post-run audits verify all seeds and report Icarus compatibility checks separately.
 
 ## Historical CKTLean experiments
 

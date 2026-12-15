@@ -7,7 +7,7 @@ from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 
 from direct_control import OUT, ROOT, RUN, sc, run_paths
-from batch import SETTINGS, TEMP, write_json
+from batch import BASELINE_SETTINGS as SETTINGS, TEMP, write_json
 
 
 def check_module(src):
