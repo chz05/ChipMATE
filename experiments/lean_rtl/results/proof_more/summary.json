@@ -1,0 +1,356 @@
+{
+  "digests": {
+    "frozen.json": "42da05dd4d28c77cf61f1bad4f77fdf3f680df15767afe3df43b8dd5e92cf1e7",
+    "manifest.json": "24ec218f66fe8c2c2960682200eee2d4c5e19db578680545d4b8c1f2bc845188",
+    "scores.json": "93fd162a444a9210d44af961d1ffaeb664f1f8507e0caf46d866382455855a1c",
+    "scoring.json": "e9ee113f707172a78e2e5bd657899820b7396740dc30e15bfbc3a75f13a26474",
+    "tasks.csv": "ee147bcd60201bf5e5f46a1ea46ad82621c387d85251fb2b67384a6d884dd50a",
+    "traces.json": "e8677f212d51ae851d1252ba2c12fe8839a0e9db41ccee98e7b5c1e832e41bf9"
+  },
+  "summary": {
+    "chipbench": {
+      "accepted_but_failed": [],
+      "formalizations": {
+        "expression_filter": 1,
+        "lean_syntax": 1,
+        "lean_type": 5,
+        "output_limit": 3,
+        "usable": 20
+      },
+      "gained": [],
+      "logical_calls": {
+        "control": 492,
+        "proof": 558
+      },
+      "lost": [],
+      "modes": {
+        "combinational": 3,
+        "two_cycles": 27
+      },
+      "outcomes": {
+        "control": {
+          "compile_fail": 3,
+          "mismatch": 11,
+          "no_submission": 8,
+          "pass": 8
+        },
+        "historical": {
+          "compile_fail": 2,
+          "mismatch": 11,
+          "no_submission": 8,
+          "pass": 9
+        },
+        "proof": {
+          "compile_fail": 3,
+          "mismatch": 11,
+          "no_submission": 8,
+          "pass": 8
+        }
+      },
+      "pass_rate": {
+        "control": 0.26666666666666666,
+        "historical": 0.3,
+        "proof": 0.26666666666666666
+      },
+      "passed": {
+        "control": 8,
+        "historical": 9,
+        "proof": 8
+      },
+      "task_counts": {
+        "accepted": 2,
+        "accepted_and_feedback": 1,
+        "changed": 6,
+        "changed_and_feedback": 4,
+        "contract": 20,
+        "counterexample": 9,
+        "counterexample_and_feedback": 8,
+        "feedback_turns": 8,
+        "fixed_trace": 6,
+        "proved": 9,
+        "reset_override": 5,
+        "unknown": 5,
+        "witness_replay_errors": 0
+      },
+      "tasks": 30,
+      "totals": {
+        "L": 348,
+        "L_length": 86,
+        "Q": 210,
+        "Q_length": 175,
+        "contract_calls": 48,
+        "counterexample": 32,
+        "proved": 23,
+        "unchecked": 183,
+        "unknown": 17,
+        "witnesses": 11
+      }
+    },
+    "combined": {
+      "accepted_but_failed": [
+        "cvdp/cvdp_copilot_digital_dice_roller_0001",
+        "rtllm/pe"
+      ],
+      "formalizations": {
+        "expression_filter": 17,
+        "lean_syntax": 18,
+        "lean_type": 17,
+        "output_limit": 12,
+        "simulation_only": 1,
+        "usable": 76
+      },
+      "gained": [
+        "cvdp/cvdp_copilot_fsm_seq_detector_0001",
+        "cvdp/cvdp_copilot_serial_in_parallel_out_0004",
+        "rtllm/multi_8bit"
+      ],
+      "logical_calls": {
+        "control": 2298,
+        "proof": 2563
+      },
+      "lost": [
+        "cvdp/cvdp_copilot_data_bus_controller_0001"
+      ],
+      "modes": {
+        "combinational": 31,
+        "time_dependent": 1,
+        "two_cycles": 109
+      },
+      "outcomes": {
+        "control": {
+          "compile_fail": 45,
+          "mismatch": 38,
+          "no_submission": 18,
+          "pass": 39,
+          "timeout": 1
+        },
+        "historical": {
+          "compile_fail": 41,
+          "mismatch": 30,
+          "no_submission": 16,
+          "pass": 47,
+          "tb_incompat": 3,
+          "timeout": 4
+        },
+        "proof": {
+          "compile_fail": 45,
+          "mismatch": 34,
+          "no_submission": 19,
+          "pass": 41,
+          "timeout": 2
+        }
+      },
+      "pass_rate": {
+        "control": 0.2765957446808511,
+        "historical": 0.3333333333333333,
+        "proof": 0.2907801418439716
+      },
+      "passed": {
+        "control": 39,
+        "historical": 47,
+        "proof": 41
+      },
+      "task_counts": {
+        "accepted": 18,
+        "accepted_and_feedback": 2,
+        "changed": 25,
+        "changed_and_feedback": 20,
+        "contract": 76,
+        "counterexample": 36,
+        "counterexample_and_feedback": 31,
+        "feedback_turns": 31,
+        "fixed_trace": 14,
+        "proved": 40,
+        "reset_override": 20,
+        "unknown": 13,
+        "witness_replay_errors": 0
+      },
+      "tasks": 141,
+      "totals": {
+        "L": 1585,
+        "L_length": 382,
+        "Q": 927,
+        "Q_length": 700,
+        "contract_calls": 235,
+        "counterexample": 124,
+        "proved": 112,
+        "unchecked": 882,
+        "unknown": 46,
+        "witnesses": 50
+      }
+    },
+    "cvdp": {
+      "accepted_but_failed": [
+        "cvdp/cvdp_copilot_digital_dice_roller_0001"
+      ],
+      "formalizations": {
+        "expression_filter": 10,
+        "lean_syntax": 16,
+        "lean_type": 9,
+        "output_limit": 7,
+        "usable": 36
+      },
+      "gained": [
+        "cvdp/cvdp_copilot_fsm_seq_detector_0001",
+        "cvdp/cvdp_copilot_serial_in_parallel_out_0004"
+      ],
+      "logical_calls": {
+        "control": 1308,
+        "proof": 1448
+      },
+      "lost": [
+        "cvdp/cvdp_copilot_data_bus_controller_0001"
+      ],
+      "modes": {
+        "combinational": 18,
+        "two_cycles": 60
+      },
+      "outcomes": {
+        "control": {
+          "compile_fail": 38,
+          "mismatch": 14,
+          "no_submission": 8,
+          "pass": 17,
+          "timeout": 1
+        },
+        "historical": {
+          "compile_fail": 34,
+          "mismatch": 7,
+          "no_submission": 6,
+          "pass": 24,
+          "tb_incompat": 3,
+          "timeout": 4
+        },
+        "proof": {
+          "compile_fail": 38,
+          "mismatch": 11,
+          "no_submission": 9,
+          "pass": 18,
+          "timeout": 2
+        }
+      },
+      "pass_rate": {
+        "control": 0.21794871794871795,
+        "historical": 0.3076923076923077,
+        "proof": 0.23076923076923078
+      },
+      "passed": {
+        "control": 17,
+        "historical": 24,
+        "proof": 18
+      },
+      "task_counts": {
+        "accepted": 8,
+        "accepted_and_feedback": 0,
+        "changed": 14,
+        "changed_and_feedback": 11,
+        "contract": 36,
+        "counterexample": 18,
+        "counterexample_and_feedback": 15,
+        "feedback_turns": 15,
+        "fixed_trace": 4,
+        "proved": 17,
+        "reset_override": 13,
+        "unknown": 4,
+        "witness_replay_errors": 0
+      },
+      "tasks": 78,
+      "totals": {
+        "L": 875,
+        "L_length": 226,
+        "Q": 507,
+        "Q_length": 376,
+        "contract_calls": 134,
+        "counterexample": 57,
+        "proved": 52,
+        "unchecked": 531,
+        "unknown": 17,
+        "witnesses": 26
+      }
+    },
+    "rtllm": {
+      "accepted_but_failed": [
+        "rtllm/pe"
+      ],
+      "formalizations": {
+        "expression_filter": 6,
+        "lean_syntax": 1,
+        "lean_type": 3,
+        "output_limit": 2,
+        "simulation_only": 1,
+        "usable": 20
+      },
+      "gained": [
+        "rtllm/multi_8bit"
+      ],
+      "logical_calls": {
+        "control": 498,
+        "proof": 557
+      },
+      "lost": [],
+      "modes": {
+        "combinational": 10,
+        "time_dependent": 1,
+        "two_cycles": 22
+      },
+      "outcomes": {
+        "control": {
+          "compile_fail": 4,
+          "mismatch": 13,
+          "no_submission": 2,
+          "pass": 14
+        },
+        "historical": {
+          "compile_fail": 5,
+          "mismatch": 12,
+          "no_submission": 2,
+          "pass": 14
+        },
+        "proof": {
+          "compile_fail": 4,
+          "mismatch": 12,
+          "no_submission": 2,
+          "pass": 15
+        }
+      },
+      "pass_rate": {
+        "control": 0.42424242424242425,
+        "historical": 0.42424242424242425,
+        "proof": 0.45454545454545453
+      },
+      "passed": {
+        "control": 14,
+        "historical": 14,
+        "proof": 15
+      },
+      "task_counts": {
+        "accepted": 8,
+        "accepted_and_feedback": 1,
+        "changed": 5,
+        "changed_and_feedback": 5,
+        "contract": 20,
+        "counterexample": 9,
+        "counterexample_and_feedback": 8,
+        "feedback_turns": 8,
+        "fixed_trace": 4,
+        "proved": 14,
+        "reset_override": 2,
+        "unknown": 4,
+        "witness_replay_errors": 0
+      },
+      "tasks": 33,
+      "totals": {
+        "L": 362,
+        "L_length": 70,
+        "Q": 210,
+        "Q_length": 149,
+        "contract_calls": 53,
+        "counterexample": 35,
+        "proved": 37,
+        "unchecked": 168,
+        "unknown": 12,
+        "witnesses": 13
+      }
+    }
+  }
+}

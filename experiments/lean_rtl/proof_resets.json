@@ -1,0 +1,63 @@
+{
+  "chipbench/self_contain_Prob012_state_machine_overlapping_sequence_detection": [
+    "rst"
+  ],
+  "chipbench/self_contain_Prob015_vending_machine2": [
+    "rst"
+  ],
+  "chipbench/self_contain_Prob016_odd-number_division_with_a_duty_cycle_of_half": [
+    "rst"
+  ],
+  "chipbench/self_contain_Prob017_arbitrary_fractional_frequency_division": [
+    "rst"
+  ],
+  "chipbench/self_contain_Prob020_write_state_machine_two_stage": [
+    "rst"
+  ],
+  "cvdp/cvdp_copilot_apb_dsp_unit_0001": [
+    "presetn"
+  ],
+  "cvdp/cvdp_copilot_apb_history_shift_register_0001": [
+    "presetn"
+  ],
+  "cvdp/cvdp_copilot_axi_register_0001": [
+    "rst_n_i"
+  ],
+  "cvdp/cvdp_copilot_axi_stream_upscale_0001": [
+    "resetn"
+  ],
+  "cvdp/cvdp_copilot_axil_precision_counter_0001": [
+    "axi_aresetn"
+  ],
+  "cvdp/cvdp_copilot_edge_detector_0001": [
+    "i_rstb"
+  ],
+  "cvdp/cvdp_copilot_hebbian_rule_0017": [
+    "rst"
+  ],
+  "cvdp/cvdp_copilot_piso_0001": [
+    "rst"
+  ],
+  "cvdp/cvdp_copilot_restoring_division_0001": [
+    "rst"
+  ],
+  "cvdp/cvdp_copilot_secure_read_write_bus_0001": [
+    "i_reset_bar"
+  ],
+  "cvdp/cvdp_copilot_sequencial_binary_to_one_hot_decoder_0001": [
+    "i_rstb"
+  ],
+  "cvdp/cvdp_copilot_thermostat_0001": [
+    "i_rst"
+  ],
+  "cvdp/cvdp_copilot_wb2ahb_0001": [
+    "rst_i"
+  ],
+  "rtllm/instr_reg": [
+    "rst"
+  ],
+  "rtllm/synchronizer": [
+    "arstn",
+    "brstn"
+  ]
+}
