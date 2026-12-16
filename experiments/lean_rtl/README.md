@@ -137,6 +137,34 @@ python3 -B agent_review.py score --model goedel --workers 12
 
 Only `run` needs a model endpoint. The saved first answer counts toward the ten-turn limit. After the first successful build, the same model spends one remaining turn on review. If the tenth turn is the first successful build, that candidate is frozen immediately. The `score` action reads the frozen selection and reports functional rates across all tasks. See `round_*/prompt.txt` in a private run for the actual prompt sent on each turn.
 
+## Goedel architecture planning and joint Lean/RTL review
+
+In the first run, 156 tasks used 943 model calls. Replaying the saved trajectories up to the first usable circuit takes 650 calls, including all failed build attempts. The reviewer replaced 18 circuits. It gained one pass and lost two on each testbench. A total of 76 tasks ended with a review outside the accepted format and retained the first build. These are single-run observations.
+
+| Goedel-Prover-V3 BF16 | VerilogEval V2 upstream | ChipMATE differential |
+|---|---:|---:|
+| Before joint review | 51.92% | 53.21% |
+| Final submission | 51.28% | 52.56% |
+
+This experiment uses Goedel-Prover-V3 BF16 on the 156 reworded VerilogEval V2 tasks. The first two requests produce a mathematical description and a hardware plan. The designer receives the public specification along with each usable planning artifact. Up to eight calls can be used to obtain a first Sparkle design that compiles, exports RTL, matches the interface and passes standalone Icarus elaboration.
+
+The reviewer gets the original requirements, compiled Lean source and actual SystemVerilog including the port adapter. It can propose a replacement Lean body with a concrete discrepancy. Each replacement must build and receive a fresh `KEEP` to replace the first design. Each failing proposal gets at most one compiler repair. A repeated design, uncertain review, invalid response, insufficient context or exhausted budget preserves the first design. Review and repair share up to ten more calls. No model-generated test vectors, benchmark feedback or synthesis are used. The restricted Sparkle clock and reset adapter is unchanged.
+
+Use the Goedel service and environment above. Install `tokenizers` for long review prompts. The one-time input preparation strips the reference bodies. Generation uses only the resulting public inputs and pins their digests to the tutorial run. After freezing, replay uses cached responses to rebuild the circuits and verify the choices. Keep `MODEL_ROOT` available for the tokenizer.
+
+```bash
+python3 -B -m unittest test_plan_review test_plan_review_score
+python3 -B plan_review.py prepare
+python3 -B plan_review.py check
+python3 -Bu plan_review.py generate --workers 56
+python3 -Bu plan_review.py replay --workers 16
+git clone https://github.com/NVlabs/verilog-eval.git work/verilog-eval
+git -C work/verilog-eval checkout c498220d0a52248f8e3fdffe279075215bde2da6
+python3 -Bu plan_review_score.py --dataset work/verilog-eval/dataset_spec-to-rtl
+```
+
+The offline scorer writes `scores.csv` and `scores.json` to `runs/plan_review_ve/goedel`. It evaluates the first and selected designs with both ChipMATE's differential harness and the upstream testbenches. The upstream run uses the NL2Chip waveform-only edit to remove a forward reference in the dump list. All tasks count, including missing submissions and simulator failures. Only the selected design counts towards the final rate.
+
 ## Historical CKTLean experiments
 
 [Model comparison](results/MODELS.md) · [Goedel precision study](results/README.md)
