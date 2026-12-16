@@ -31,6 +31,8 @@ Across 1,188 model–task pairs, the previous policy passed **18.60%**, the new 
 
 The difference between the last two rows measures what changed during review on these runs. Comparing the first and last rows also includes the larger turn budget, different handling of repeated failures, standalone lint and generation variability. Each model ran a single trajectory per task.
 
+All 13 gains started as output mismatches. Of the 12 losses, 11 ended in mismatches and one in a CVDP testbench error. For that last case, Goedel's `reverse_bits`, the testbench raised a formatting error while reporting a failed assertion. An independent Icarus check confirmed the regression. For input `0x00000001`, the original circuit returned the expected `0x80000000` and its replacement returned `0x00000001`. We kept the archived `tb_incompat` label. No timeout contributed to a gain or loss during review.
+
 ## Protocol
 
 [Runner](../../agent_review.py) · [Setup](../../README.md#agent-with-specification-review) · [Design and references](../agent_a/CKTFORMALIZER.md) · [Dataset versions](../../DATA.md)
@@ -56,6 +58,10 @@ Seed-Coder and Pythagoras started with a parser that rejected a blank line betwe
 OProver used three replicas of the same verified BF16 checkpoint. Each of the other models used one. The number of live replicas changed as GPUs became available, so these runs do not provide a controlled latency comparison. Server completion counts matched the new responses on disk. Every first response matched its archived source. Prompt reconstruction and rechecking were performed offline.
 
 Across 6,791 model turns, 1,188 first answers came from the tutorial run and 5,603 were new. We replayed 5,095 build checks on new answers, including attempted replacements. All reproduced the recorded stages and RTL hashes. All 795 repeated simulations of selected candidates agreed. We retained 21 CVDP timeouts on tests where the zero-output control also timed out. For the pre-review comparison we scored 218 replaced candidates separately and used six matching archived first-turn timeouts.
+
+A follow-up replay checked both versions of all 224 accepted changes, including 90 cases where the first build succeeded on turn two or later. It also checked the 15 timeouts outside those pairs. All 463 simulations reproduced the archived verdicts. Eight pairs timed out on both sides. Across the replay, all 30 CVDP timeouts reached 300 seconds and the one ChipBench timeout reached 60 seconds.
+
+We isolated two simulation timeouts in Seed-Coder designs. In separate Icarus probes, the CVDP dice roller and ChipBench vending machine both advanced normally with the input inactive. Asserting the button or coin input at 30 ns caused repeated internal changes at that same simulation time. Both circuits fed the updated value back into combinational logic without a register. Both model responses ended normally. This diagnosis applies to those two designs only.
 
 ## Recompute the results
 
