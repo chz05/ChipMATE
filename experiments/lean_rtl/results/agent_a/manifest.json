@@ -1,0 +1,267 @@
+{
+  "models": {
+    "goedel": {
+      "precision": "bf16",
+      "repository": "PrincetonPLI/Goedel-Prover-V3",
+      "revision": "a3c768ef80fa584bee63777bc68eecaf6c0858ca"
+    },
+    "pythagoras": {
+      "precision": "bf16",
+      "repository": "Pythagoras-LM/Pythagoras-Prover-32B",
+      "revision": "de862fe8358461b5b90e95d25609929d4ff6ef9d"
+    },
+    "seed_coder": {
+      "precision": "bf16",
+      "repository": "ByteDance-Seed/Seed-Coder-8B-Instruct",
+      "revision": "1c5af72afa21c22c9272a0b60a3a404195e88fcd"
+    },
+    "oprover": {
+      "precision": "bf16",
+      "repository": "m-a-p/OProver-32B",
+      "revision": "81410928f35c5164ba3e5d565149f0d0a06ec5b9"
+    }
+  },
+  "params": {
+    "max_tokens": 8192,
+    "top_p": 0.95,
+    "top_k": 20,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    }
+  },
+  "temperature": 1.0,
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "tutorial": true,
+  "tutorial_sha256": "261681a10a425c516159beb4a75395d848cb87ee3eab37fb1aa55a2e9ad1e7f9",
+  "compiler": "Verilean/sparkle",
+  "compiler_version": "0.2.2",
+  "revision": "b50e1bbdd64a9a04795e3b9975c0ee7985616fa5",
+  "lean": "4.36.0",
+  "chipbench_revision": "d9354fb0d73390eeb5c98c3d40056ea8a43d17f7",
+  "chipbench_subset": "dataset_self_contain",
+  "cvdp_sha": "cbcd81295561ebb16e4d857e096f4d9908d042c33aff3b58abf236e868411857",
+  "exact_signature": true,
+  "protocol": "first RTL export with compiler feedback",
+  "max_rounds": 5,
+  "first_seed": 0,
+  "repair_seeds": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "suites": {
+    "vev2": 156,
+    "rtllm": 33,
+    "chipbench": 30,
+    "cvdp": 78
+  },
+  "control_sha256": {
+    "goedel": "35f63941512257f41602a940e37835d96f17679069a4f438a6bafdb245189ef2",
+    "pythagoras": "bc83251ca672b497c9be401c98d5fc391a5cceba425b7499f7708e37838b685c",
+    "seed_coder": "e7a7e12bb46d996985ce63c2ff2331fdd8b47c19f9250df345742e2abde02065",
+    "oprover": "fd569520ed0d69cb447d0069e800c4011faf828d854469d301ff9da242174a0d"
+  },
+  "control_audit": {
+    "simulated": 663,
+    "matched": 663,
+    "verified_cvdp_timeouts": 17,
+    "checked_responses": 5940
+  },
+  "tools": {
+    "iverilog": "Icarus Verilog version 11.0 (stable) ()",
+    "vvp": "Icarus Verilog runtime version 11.0 (stable) ()"
+  },
+  "runtime": {
+    "goedel": {
+      "model": "Goedel-Prover-V3",
+      "max_model_len": 32768,
+      "max_num_seqs": 40,
+      "gpu_memory_utilization": 0.9,
+      "enable_prefix_caching": true,
+      "reasoning_parser": "qwen3",
+      "gdn_prefill_backend": "triton",
+      "vllm": "0.19.0",
+      "dtype": "torch.bfloat16",
+      "quantization": null,
+      "tensor_parallel_size": "1",
+      "kv_cache_dtype": "auto",
+      "revision": "a3c768ef80fa584bee63777bc68eecaf6c0858ca",
+      "tokenizer_sha256": "0997f410c57a1f4e53b09e4be8f4a172d90edd9564368fb0847030937229b9f3",
+      "replicas": 1
+    },
+    "pythagoras": {
+      "max_num_seqs": 40,
+      "max_model_len": 32768,
+      "gpu_memory_utilization": 0.94,
+      "enable_prefix_caching": true,
+      "reasoning_parser": "qwen3",
+      "vllm": "0.19.0",
+      "dtype": "torch.bfloat16",
+      "quantization": null,
+      "tensor_parallel_size": "1",
+      "kv_cache_dtype": "auto",
+      "model": "Pythagoras-Prover-32B",
+      "revision": "de862fe8358461b5b90e95d25609929d4ff6ef9d",
+      "tokenizer_sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+      "replicas": 1
+    },
+    "seed_coder": {
+      "max_num_seqs": 40,
+      "max_model_len": 32768,
+      "gpu_memory_utilization": 0.6,
+      "enable_prefix_caching": true,
+      "reasoning_parser": null,
+      "vllm": "0.19.0",
+      "dtype": "torch.bfloat16",
+      "quantization": null,
+      "tensor_parallel_size": "1",
+      "kv_cache_dtype": "auto",
+      "model": "Seed-Coder-8B-Instruct",
+      "revision": "1c5af72afa21c22c9272a0b60a3a404195e88fcd",
+      "tokenizer_sha256": "db6520146c388c495a98bbea62ff6d00c0a8935bed33622e33bb33ec71aaafed",
+      "replicas": 1
+    },
+    "oprover": {
+      "max_num_seqs": 40,
+      "max_model_len": 32768,
+      "gpu_memory_utilization": 0.94,
+      "enable_prefix_caching": true,
+      "reasoning_parser": "qwen3",
+      "vllm": "0.19.0",
+      "dtype": "torch.bfloat16",
+      "quantization": null,
+      "tensor_parallel_size": "1",
+      "kv_cache_dtype": "auto",
+      "model": "OProver-32B",
+      "revision": "81410928f35c5164ba3e5d565149f0d0a06ec5b9",
+      "tokenizer_sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+      "replicas": 2
+    }
+  },
+  "csv_sha256": {
+    "goedel": "a39ef0d984d52849b13aebe99e5fde2d516fb494a1513c8cbd85ea672192b0fb",
+    "pythagoras": "25499bc983d6cbb749ad679825aab6cfe91d4ffb30c21364704de7fc72a4b4fb",
+    "seed_coder": "63adb90c433eb6527dd3bb7a5b76fda2f211f366e05bf195357f5fb301c47bf1",
+    "oprover": "605ec39bda7588fbb0bfae60a3506d6f18349c8a349876f9ed1454fa88489a3c"
+  },
+  "validation": {
+    "goedel": {
+      "diagnostics": {
+        "max_passing_tokens": 999,
+        "named_diagnostics": 70,
+        "recovered_invalid_dsl": 10,
+        "long_generation_limit": 6,
+        "cvdp_timeout": 2,
+        "recovered_lean_compile_fail": 8,
+        "long_lean_compile_fail": 1,
+        "long_invalid_dsl": 3
+      },
+      "checked_repairs": 339,
+      "checked_simulations": 250,
+      "control_simulations": 226,
+      "control_cvdp_timeouts": 3,
+      "control_input_tokens": 1435259,
+      "agent_input_tokens": 1599427
+    },
+    "pythagoras": {
+      "diagnostics": {
+        "max_passing_tokens": 296,
+        "named_diagnostics": 65,
+        "cvdp_timeout": 8,
+        "recovered_lean_compile_fail": 5,
+        "recovered_invalid_dsl": 10,
+        "long_invalid_dsl": 1
+      },
+      "checked_repairs": 591,
+      "checked_simulations": 172,
+      "control_simulations": 194,
+      "control_cvdp_timeouts": 10,
+      "control_input_tokens": 1496111,
+      "agent_input_tokens": 1811293
+    },
+    "seed_coder": {
+      "diagnostics": {
+        "max_passing_tokens": 333,
+        "named_diagnostics": 83,
+        "recovered_lean_compile_fail": 2,
+        "recovered_invalid_dsl": 8,
+        "long_invalid_dsl": 1
+      },
+      "checked_repairs": 885,
+      "checked_simulations": 99,
+      "control_simulations": 119,
+      "control_cvdp_timeouts": 0,
+      "control_input_tokens": 2306492,
+      "agent_input_tokens": 2839180
+    },
+    "oprover": {
+      "diagnostics": {
+        "max_passing_tokens": 205,
+        "named_diagnostics": 55,
+        "long_generation_limit": 85,
+        "long_invalid_dsl": 38,
+        "recovered_invalid_dsl": 18,
+        "cvdp_timeout": 5,
+        "recovered_lean_compile_fail": 3
+      },
+      "checked_repairs": 824,
+      "checked_simulations": 125,
+      "control_simulations": 124,
+      "control_cvdp_timeouts": 4,
+      "control_input_tokens": 2055889,
+      "agent_input_tokens": 2783715
+    }
+  },
+  "source_sha256": {
+    "experiments/lean_rtl/bench_vev2.py": "33211a64959da29a430d05b7acd3c73a3be59680f81c6bd6d1f42caa6828a06b",
+    "experiments/lean_rtl/bench_rtllm.py": "54cd96eb85fe7b5ac7cffcb5119aa653394e33415b3870ae1b56f3eb60c9b9f9",
+    "experiments/lean_rtl/bench_chipbench.py": "6e7ef2839947e59c697a68cd29883c693e12279f7750e3ba19ce96b18cdb9aea",
+    "experiments/lean_rtl/bench_cvdp.py": "1aeb45952e5b4f6547aab1444d6d16097e06249c5c1e64e27dc73c6efdb5a610",
+    "experiments/lean_rtl/rtlflow.py": "4fd86b670617b216d9d82a77ba32fae5c1f7103b02a999b0391c589f6e4de921",
+    "experiments/lean_rtl/sparkle_tutorial.py": "261681a10a425c516159beb4a75395d848cb87ee3eab37fb1aa55a2e9ad1e7f9",
+    "experiments/lean_rtl/data/lock.json": "9f7680e449a7c64af6b15ac4e674902affd365cbdb57705e6ab44f7d3e98cc8c",
+    "examples/verilogeval_v2.jsonl": "3b4ba2d91beadbaef02d031e958ae6ccff7d5c0a59ee22b1a6db032926d0e618",
+    "experiments/lean_rtl/results/sparkle_tutorial_8192/manifest.json": "f85daaf56bcaa1931c192c9c041175516ca40ebed8bdcda2a2183661a0a8ad62",
+    "experiments/lean_rtl/results/sparkle/cvdp_zero.json": "7e876ab28b8bc329c7481211924e43c3fe36c49acc661593e5dd469ff4b8e7c3",
+    "paper_repro/vev2/vev2_framework.py": "ee1579ce52cd65ce9d9ba735870676dd7f955ef1d04c1e6092ec3ac8e2aa16b1",
+    "paper_repro/rtllm/rtllm_framework.py": "f8f21e59564d33d5a906cf116d9be18d234d94a6fa85e97ce4660fde2d286552",
+    "paper_repro/chipbench/chipbench_score.py": "8599ca4b4de7538e5e365fe20ca5ed5b451169d49a896ec41ab043a64eec9e59",
+    "paper_repro/cvdp/eval_cvdp_verilog.py": "4d9fce62a4690f957513b68bff8b455d99a9d53956bd416ff602365317b357ac",
+    "experiments/lean_rtl/batch.py": "3a57f3a724d52623f3634a0bbe76f442951ed2706142475d6a8e4368f1a8a668",
+    "experiments/lean_rtl/client.py": "7639d85a05fc4aeda5ce47cc72e12ba2602777d68b259461797ea667b3db29dd",
+    "experiments/lean_rtl/agent_a.py": "be4dc7b247fd9dc69b7a6ab832d96763ad11b62f2e8d2b4ec00e34a8d33479b2"
+  },
+  "private_run_sha256": {
+    "goedel": {
+      "manifest.json": "ea1c5119042779f056eb88bd373e7058b0f0b4c87b37e867e13e2c44254fb318",
+      "frozen.json": "6ed4a434660b5d5c44bf0f6bb01d78fd5670cdadb437260c5db480f531d05430",
+      "verdicts.json": "6f5db47ddfd469cfd1c0b941999c38c18f439a3c0445c97bada795df6acc772b"
+    },
+    "pythagoras": {
+      "manifest.json": "02867566c6d59227a0830a9277512aa35bc325786201876c38060604e4b30db7",
+      "frozen.json": "5828f6d90920f2f1a11c2f6e2d6f9b9147dc1f45552511d5ebc1224742dde1cd",
+      "verdicts.json": "29deb60601d7a079bacce90f9ba57d5f50032bf19003da69788b9ddd91e734ae"
+    },
+    "seed_coder": {
+      "manifest.json": "0497ef6f2ec57f38c284094d109ba4625c57f7397d3d017dcd3532508107ba67",
+      "frozen.json": "5908c0340c3c79602839ddfa455424167056db3ba71643b17bda782593467f21",
+      "verdicts.json": "9014c81e6a2b1fbf59b203a784d73a91d8ef4a03ac53ebf6eb38a7c084091d20"
+    },
+    "oprover": {
+      "manifest.json": "d38e1c0f871008100009146cc164ef3c167f2a691fb68362ed4ff2524e65df48",
+      "frozen.json": "8bf7b9fd5c0c212dd7a050aad4f7c224bd8e40d0127690397e0a379d31211e01",
+      "verdicts.json": "878a1b1ed9bdc23f805c3f4a704e0cd64304a1ffc9b17b03740b2a4088d50ae8"
+    }
+  },
+  "tool_sha256": {
+    "iverilog": "1f2670e63e6cb37c1201b30a874e58a7f6d041d5ab6afa4f2b84f949102882f3",
+    "vvp": "4ab3b8e22128d4611c3330e2f196de09e67b646267b94596293adbb02b0b7908"
+  }
+}

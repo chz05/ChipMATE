@@ -1,4 +1,4 @@
-"""One Sparkle compiler-repair trajectory per VerilogEval task, with offline scoring."""
+"""One Sparkle compiler-repair trajectory per task across the four ChipMATE suites, with offline scoring."""
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import asdict
@@ -8,17 +8,18 @@ import os
 from pathlib import Path
 import re
 import subprocess
+import time
 
 import batch
-import bench_vev2
 from client import verify_service
 import rtlflow as rtl
 from rtlflow import ROOT
 
-MODEL = batch.CHECKPOINTS['bf16']
+MODELS = {'goedel': 'bf16', 'pythagoras': 'pythagoras_bf16',
+          'seed_coder': 'seed_coder_bf16', 'oprover': 'oprover_bf16'}
 ARCHIVE = ROOT / 'results/sparkle_tutorial_8192'
-FIRST = ROOT / 'runs/sparkle/tutorial-8192/bf16_all'
-OUT = ROOT / 'runs/agent_a/goedel_vev2'
+FIRST = ROOT / 'runs/sparkle/tutorial-8192'
+OUT = ROOT / 'runs/agent_a_all'
 ROUNDS = 5
 
 
@@ -60,11 +61,13 @@ def compile_attempt(answer, io, folder):
         return 'lean_timeout', 'Lean compilation exceeded 70 seconds. Simplify the expression.'
     if not raw:
         log = (folder / 'lean.log').read_text(errors='replace')
-        if not re.search(r'\berror:', log) or re.search(
+        # Named Lean diagnostics such as error(lean.synthInstanceFailed) often
+        # precede an uninformative downstream error from the Verilog exporter.
+        error = re.search(r'(?m)^Design\.lean:\d+:\d+: error(?:\([^)\n]+\))?:', log)
+        if not re.search(r'\berror(?:\([^)\n]+\))?:', log) or re.search(
                 'no space left|out of memory|cannot allocate memory|failed to create thread', log, re.I):
             raise RuntimeError(f'Inspect compiler environment in {folder}')
-        error = re.search(r'Design\.lean:\d+:\d+: error:.*', log, re.S)
-        return 'lean_compile_fail', (error.group() if error else log)[:1800]
+        return 'lean_compile_fail', log[error.start() if error else 0:][:1800]
     try:
         design = rtl.wrap(raw, io)
     except ValueError as err:
@@ -73,37 +76,36 @@ def compile_attempt(answer, io, folder):
     return 'rtl', ''
 
 
-def inputs(source, rounds):
+def inputs(source, rounds, model):
+    checkpoint = batch.CHECKPOINTS[MODELS[model]]
     archive = read(ARCHIVE / 'manifest.json')
     meta = read(source / 'manifest.json')
-    params = batch.generation_settings('sparkle')
-    if (meta['checkpoint'] != archive['models']['goedel'] or meta['checkpoint'] != asdict(MODEL)
-            or meta['params'] != archive['params'] or meta['params'] != params
-            or not meta['tutorial'] or meta['temperatures']['vev2'] != archive['temperature']
-            or meta['temperatures']['vev2'] != batch.TEMP['vev2'] or 'replay' in meta
-            or any(meta[k] != val for k, val in rtl.TOOLCHAINS['sparkle'].items())):
-        raise ValueError('Expected the Goedel BF16 tutorial run')
+    groups = batch.collect()
+    current = batch.manifest(groups, checkpoint)
+    if (current != meta or meta['checkpoint'] != archive['models'][model]
+            or meta['params'] != archive['params'] or meta['prompts'] != archive['prompts']
+            or meta['temperatures'] != dict.fromkeys(batch.SIZES, archive['temperature'])):
+        raise ValueError('Expected the matching BF16 tutorial run')
     jobs, hashes, prompts = {}, {}, {}
-    for task in bench_vev2.tasks():
-        key = task['id']
-        io = rtl.interface(task['header'])
-        msg = rtl.prompt(task['question'], io)
-        first = source / 'vev2' / key / 'sample_0'
-        answer = read(first / 'response.json')
-        if (answer['model'] != MODEL.model or answer['seed'] != 0
-                or answer['temperature'] != batch.TEMP['vev2'] or (first / 'prompt.txt').read_text() != msg
-                or not 0 <= answer['usage']['completion_tokens'] <= params['max_tokens']):
-            raise ValueError(f'Unexpected initial answer for {key}')
-        jobs[key] = (io, msg, answer)
-        prompts[key] = batch.digest(msg.encode())
-        hashes[key] = sha(first / 'response.json')
-    if (len(jobs) != 156 or prompts != meta['prompts']['vev2']
-            or prompts != archive['prompts']['vev2']):
-        raise ValueError('Unexpected VerilogEval task set or prompts')
-    scripts = {n: sha(ROOT / n) for n in ('agent_a.py', 'batch.py', 'rtlflow.py', 'client.py',
-                                           'sparkle_tutorial.py', 'bench_vev2.py')}
-    return jobs, dict(rounds=rounds, params=params, checkpoint=asdict(MODEL), temperature=batch.TEMP['vev2'],
-                      prompts=prompts, first_sha256=hashes, scripts=scripts)
+    for i in range(max(batch.SIZES.values())):
+        for suite, tasks in groups.items():
+            if i >= len(tasks):
+                continue
+            _, task, io, msg, _ = tasks[i]
+            key = suite + '/' + task['id']
+            first = source / key / 'sample_0'
+            answer = read(first / 'response.json')
+            if (answer['model'] != checkpoint.model or answer['seed'] != 0
+                    or answer['temperature'] != batch.TEMP[suite] or (first / 'prompt.txt').read_text() != msg
+                    or not 0 <= answer['usage']['completion_tokens'] <= meta['params']['max_tokens']):
+                raise ValueError(f'Unexpected initial answer for {key}')
+            jobs[key] = (io, msg, answer)
+            prompts[key] = batch.digest(msg.encode())
+            hashes[key] = sha(first / 'response.json')
+    scripts = dict(meta['scripts'], **{'agent_a.py': sha(Path(__file__))})
+    return jobs, dict(rounds=rounds, params=meta['params'], checkpoint=asdict(checkpoint),
+                      temperature=archive['temperature'], prompts=prompts, first_sha256=hashes,
+                      source_manifest=sha(source/'manifest.json'), scripts=scripts)
 
 
 def trajectory(key, job, out, rounds, params, prepare=False):
@@ -121,8 +123,9 @@ def trajectory(key, job, out, rounds, params, prepare=False):
             (dest / 'prompt.txt').write_text(msg)
             answer = first
         else:
-            answer = batch.predict(msg, dest, 'vev2', i, model=MODEL.model, params=params)
-        if answer['usage']['completion_tokens'] > params['max_tokens']:
+            answer = batch.predict(msg, dest, key.split('/')[0], i, model=first['model'], params=params)
+        if (answer['usage']['completion_tokens'] > params['max_tokens']
+                or answer['usage']['prompt_tokens'] + params['max_tokens'] > 32768):
             raise ValueError('Output limit exceeded')
         status, feedback = compile_attempt(answer, io, dest)
         record = dict(round=i+1, stage=status, tokens=answer['usage']['completion_tokens'],
@@ -136,7 +139,7 @@ def trajectory(key, job, out, rounds, params, prepare=False):
         steps.append(record)
         if status == 'rtl':
             break
-    print(key, len(steps), steps[-1]['stage'], flush=True)
+    print(f"{key} {len(steps)} {steps[-1]['stage']}", flush=True)
     return steps
 
 
@@ -161,37 +164,49 @@ def score(out, config, workers):
             if steps[-1]['design'] != sha(design):
                 raise ValueError(f'Changed design at {key}')
             selected[key] = design.read_text()
-    tasks = {t['id']: t for t in bench_vev2.tasks()}
+    tasks = {s + '/' + t['id']: (t, fn) for group in batch.collect().values()
+             for s, t, _, _, fn in group}
 
     def evaluate(key):
         folder = out / 'evaluation' / key
         folder.mkdir(parents=True, exist_ok=True)
-        verdict = bench_vev2.score(tasks[key], selected[key], folder)
-        if verdict not in {'pass', 'mismatch', 'timeout', 'compile_fail'}:
+        task, fn = tasks[key]
+        start = time.monotonic()
+        verdict = fn(task, selected[key], folder)
+        elapsed = time.monotonic() - start
+        if verdict not in {'pass', 'mismatch', 'timeout', 'compile_fail', 'tb_incompat',
+                            'simulation_error', 'simulation_fail'}:
             raise RuntimeError(f'{key} had an unexpected evaluation result {verdict}')
-        return key, verdict
+        strict = read(folder/'chipbench.json')['strict'] if key.startswith('chipbench/') else verdict
+        result = dict(verdict=verdict, strict=strict, elapsed=elapsed)
+        batch.write_json(folder/'verdict.json', result)
+        return key, result
 
     with ThreadPoolExecutor(workers) as pool:
         verdicts = dict(pool.map(evaluate, selected))
     batch.write_json(out / 'verdicts.json', verdicts)
-    print(f'{len(verdicts)} designs scored, {sum(v=="pass" for v in verdicts.values())} passed')
+    print(f"{len(verdicts)} designs scored, {sum(v['verdict']=='pass' for v in verdicts.values())} passed")
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('action', choices=['prepare', 'repair', 'score'])
-    parser.add_argument('--source', type=Path, default=FIRST)
-    parser.add_argument('--out', type=Path, default=OUT)
+    parser.add_argument('--model', choices=MODELS, required=True)
+    parser.add_argument('--source', type=Path)
+    parser.add_argument('--out', type=Path)
     parser.add_argument('--workers', type=int, default=12)
     parser.add_argument('--rounds', type=int, default=ROUNDS)
     args = parser.parse_args()
     if not 1 <= args.rounds <= 100 or not 1 <= args.workers <= 48:
         parser.error('Expected 1–100 rounds and 1–48 workers')
     os.umask(0o077)
-    source, out = args.source.resolve(), args.out.resolve()
+    name = MODELS[args.model]
+    checkpoint = batch.CHECKPOINTS[name]
+    source = (args.source or FIRST / ('bf16_all' if name == 'bf16' else name)).resolve()
+    out = (args.out or OUT / args.model).resolve()
     if out.is_relative_to(ROOT / 'results') or source.is_relative_to(out) or out.is_relative_to(source):
         parser.error('Use a private output directory separate from the source and results')
-    jobs, config = inputs(source, args.rounds)
+    jobs, config = inputs(source, args.rounds, args.model)
     out.mkdir(parents=True, exist_ok=True)
     with (out / 'run.lock').open('a') as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
@@ -209,7 +224,7 @@ def main():
             raise ValueError('Already frozen. Score this run offline.')
         rtl.toolchain('sparkle')
         if args.action == 'repair':
-            verify_service('bf16', model=MODEL.model)
+            verify_service('bf16', model=checkpoint.model)
 
         def run(key):
             return trajectory(key, jobs[key], out, args.rounds, config['params'], args.action == 'prepare')
@@ -217,7 +232,7 @@ def main():
         with ThreadPoolExecutor(args.workers) as pool:
             paths = dict(zip(jobs, pool.map(run, jobs), strict=True))
         if args.action == 'repair':
-            verify_service('bf16', model=MODEL.model)
+            verify_service('bf16', model=checkpoint.model)
             batch.write_json(out / 'frozen.json', paths)
 
 

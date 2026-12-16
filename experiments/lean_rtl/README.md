@@ -1,10 +1,10 @@
 # Lean to RTL evaluation
 
-[Tutorial results · 8,192 tokens](results/sparkle_tutorial_8192/README.md) · [Sparkle baseline · 4,096 tokens](results/sparkle/README.md) · [Dataset sources and revisions](DATA.md) · [Historical CKTLean results](results/MODELS.md)
+[Agent A compiler feedback](results/agent_a/README.md) · [Tutorial results · 8,192 tokens](results/sparkle_tutorial_8192/README.md) · [Sparkle baseline · 4,096 tokens](results/sparkle/README.md) · [Dataset sources and revisions](DATA.md) · [Historical CKTLean results](results/MODELS.md)
 
 Each model implements digital circuits from natural-language specifications. The evaluator gives the model the public task, port declaration, and a fixed guide to supported Sparkle operations. It withholds reference implementations and tests. [Sparkle 0.2.2](https://github.com/Verilean/sparkle/tree/b50e1bbdd64a9a04795e3b9975c0ee7985616fa5) on Lean 4.36.0 exports the accepted circuits as SystemVerilog. A fixed adapter connects each exported module to the requested ports for simulation with Icarus Verilog.
 
-There are 156 VerilogEval V2, 33 RTLLM V2, 30 ChipBench-SC and 78 CVDP cid003 tasks. The model generates five independent answers per task without feedback or synthesis. **Pass@1** uses seed 0 alone, regardless of completion order. **Pass@5** counts tasks solved by any of seeds 0–4. Both use the number of tasks in that suite as the denominator, including failures. The combined score weights all 297 tasks equally. ChipMATE paper Table 1 retains its original estimator.
+There are 156 VerilogEval V2, 33 RTLLM V2, 30 ChipBench-SC and 78 CVDP cid003 tasks. The independent sampling runs generate five answers per task without feedback or synthesis. Agent A uses one trajectory, stops at the first RTL export and reports functional rates at fixed round limits. **Pass@1** uses seed 0 alone, regardless of completion order. **Pass@5** counts tasks solved by any of seeds 0–4. Both use the number of tasks in that suite as the denominator, including failures. The combined score weights all 297 tasks equally. ChipMATE paper Table 1 retains its original estimator.
 
 Functional simulation is the primary metric. ChipBench-SC also has a separate strict score for source-level constraints. The restricted language uses a single implicit clock and supports a subset of Lean. Passing these tests does not establish formal equivalence.
 
@@ -110,6 +110,19 @@ These switches let you vary the two settings independently. Use `--check` to ins
 | Both (default) | None | `tutorial-8192/` |
 
 Each configuration has a subdirectory per run key, with `bf16_all` for Goedel. Rerun the same command to resume under a directory lock. If the evaluator, settings or prompts change, select a fresh directory with `--out`. To rescore your own saved answers without generation, use `--replay-from` with the same compiler, model, prompts and parameters, plus a distinct `--out` directory. This requires a complete private response cache. The post-run audits verify all seeds and report Icarus compatibility checks separately.
+
+## Agent A compiler feedback
+
+See [the results and protocol](results/agent_a/README.md). Use the matching private Sparkle tutorial run above as the source of seed-zero answers. Choose one model key from `goedel`, `pythagoras`, `seed_coder` and `oprover`. The active BF16 server must match the key during `repair`. For example, with the Goedel checkpoint, run the following.
+
+```bash
+python3 -B test_agent_a.py
+python3 -B agent_a.py prepare --model goedel
+python3 -B agent_a.py repair --model goedel --workers 40
+python3 -B agent_a.py score --model goedel --workers 16
+```
+
+The optional `prepare` step checks the prompts and recompiles the first answers without model requests. The repair loop reuses cached responses on restart under the same manifest. The first answer counts toward `--rounds` (default 5). Use a separate `--out` for a fresh run or a different cap. Only `repair` needs the model endpoint. Score after the repair process has frozen the selection. Runs stay in `runs/agent_a_all/<model>` by default. The archived [first pilot](results/agent_a_vev2/README.md) used an earlier diagnostic parser and is excluded from these results.
 
 ## Historical CKTLean experiments
 

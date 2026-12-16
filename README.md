@@ -49,7 +49,28 @@ The API baseline rows in Table 1 (GPT/Claude/DeepSeek/CodeV-R1) are **single-pas
 
 ## Lean results
 
-Each BF16 model generated Lean from the hardware specification using [Sparkle 0.2.2](https://github.com/Verilean/sparkle/tree/b50e1bbdd64a9a04795e3b9975c0ee7985616fa5). Sparkle exported SystemVerilog for functional simulation. Each task received five independent attempts with no agent feedback, retrieval or synthesis.
+Each BF16 model generated Lean from the hardware specification using [Sparkle 0.2.2](https://github.com/Verilean/sparkle/tree/b50e1bbdd64a9a04795e3b9975c0ee7985616fa5). Sparkle exported SystemVerilog for functional simulation. The following experiments use the same four suites and the original functional tests.
+
+### Agent A · up to five rounds
+
+Agent A starts with the first answer from the Sparkle tutorial run. It can revise the Lean code up to four times using compiler and interface feedback. The first successful RTL export ends the loop. Each task has one final design at most. Golden simulations run only after the selection is frozen.
+
+<!-- agent-a-results -->
+
+| BF16 model | VerilogEval V2 | RTLLM V2 | ChipBench-SC | CVDP cid003 | Combined |
+|---|---:|---:|---:|---:|---:|
+| [Goedel-Prover-V3](experiments/lean_rtl/results/agent_a/goedel.csv) | 40.38% | 15.15% | 10.00% | 16.67% | 28.28% |
+| [Pythagoras-Prover-32B](experiments/lean_rtl/results/agent_a/pythagoras.csv) | 27.56% | 12.12% | 3.33% | 10.26% | 18.86% |
+| [Seed-Coder-8B-Instruct](experiments/lean_rtl/results/agent_a/seed_coder.csv) | 23.08% | 6.06% | 3.33% | 3.85% | 14.14% |
+| [OProver-32B](experiments/lean_rtl/results/agent_a/oprover.csv) | 21.79% | 0.00% | 3.33% | 5.13% | 13.13% |
+
+<!-- agent-a-results -->
+
+See the [round-by-round results and matched resampling control](experiments/lean_rtl/results/agent_a/README.md). The control also stops at the first RTL export, even if that circuit subsequently fails simulation.
+
+### Independent sampling
+
+In the two experiments below, each task received five independent attempts with no agent feedback, retrieval or synthesis.
 
 **Pass@1** uses the first attempt (seed 0). **Pass@5** counts a task if any of the five attempts passes. Both percentages use all tasks in the benchmark, including those with invalid answers, compilation failures or timeouts.
 

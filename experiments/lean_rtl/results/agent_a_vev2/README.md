@@ -1,4 +1,6 @@
-# Sparkle Agent A on VerilogEval V2
+# Superseded VerilogEval pilot
+
+**Historical run only.** In this pilot the parser missed some named Lean errors such as `error(lean.synthInstanceFailed)` and returned a later diagnostic. This affected nine initial Goedel compilation failures. The [four-model experiment](../agent_a/README.md) reran every repair with the corrected parser. The commands below refer to the original pilot checkout at commit `b23a796`.
 
 Goedel-Prover-V3 BF16 ran one trajectory per task on all 156 VerilogEval V2 tasks. A trajectory stops at the **first successful RTL export** or after five total attempts. We freeze the selection before running any golden simulation. The functional rate counts tasks whose selected design passes the original ChipMATE tests. Both rates use all 156 tasks as the denominator, including unfinished designs. Early stops carry forward.
 
