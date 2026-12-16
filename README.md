@@ -51,6 +51,14 @@ The API baseline rows in Table 1 (GPT/Claude/DeepSeek/CodeV-R1) are **single-pas
 
 Each BF16 model generated Lean from the hardware specification using [Sparkle 0.2.2](https://github.com/Verilean/sparkle/tree/b50e1bbdd64a9a04795e3b9975c0ee7985616fa5). Sparkle exported SystemVerilog for functional simulation. The following experiments use the same four suites and the original functional tests.
 
+### Mathematical specifications and independent Lean checks
+
+The design agent rewrites the public specification and generates a Sparkle circuit. A separate context proposes bounded checks from the original question. A repair replaces the first build only if it compiles and passes all frozen checks. Benchmark scoring starts after design selection.
+
+[![Design and verification workflow with a ten-call budget and fallback to the first build](experiments/lean_rtl/docs/math_spec_agent.png)](experiments/lean_rtl/docs/math_spec_agent.png)
+
+[Full-size diagram](experiments/lean_rtl/docs/math_spec_agent.png) · [SVG](experiments/lean_rtl/docs/math_spec_agent.svg) · [Responsive HTML](experiments/lean_rtl/docs/math_spec_agent.html)
+
 ### VerilogEval pilot · 24 tasks
 
 [Independent Lean checks and specification rewrites](experiments/lean_rtl/results/property_pilot/README.md) compare Goedel-Prover-V3 BF16 on 12 combinational and 12 clocked tasks. The pilot uses a separate subset and scoring protocol. Full-suite results follow below.
