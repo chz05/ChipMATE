@@ -1,0 +1,432 @@
+{
+  "results": {
+    "chipbench": {
+      "actions": {
+        "kept_after_repair": 1,
+        "no_contract": 8,
+        "no_reference": 1,
+        "no_submission": 8,
+        "probe_match": 6,
+        "rtl_agrees_with_contract": 1,
+        "unconfirmed": 5
+      },
+      "baseline_calls": 426,
+      "blind": {
+        "confirmed": 1,
+        "disagrees": 3,
+        "invalid": 2
+      },
+      "changed": [],
+      "decisions": {
+        "counterexample": 7,
+        "not_checked": 17,
+        "proved": 6
+      },
+      "extra": {
+        "L": 34,
+        "L_length": 4,
+        "Q": 11,
+        "Q_length": 3,
+        "repair_calls": 6
+      },
+      "formalizations": {
+        "expression_filter": 1,
+        "lean_syntax": 2,
+        "lean_type": 3,
+        "output_limit": 2,
+        "skipped": 9,
+        "usable": 13
+      },
+      "gained": [],
+      "history_differences": [],
+      "lost": [],
+      "outcomes": {
+        "baseline": {
+          "compile_fail": 2,
+          "mismatch": 11,
+          "no_submission": 8,
+          "pass": 9
+        },
+        "proof": {
+          "compile_fail": 2,
+          "mismatch": 11,
+          "no_submission": 8,
+          "pass": 9
+        }
+      },
+      "pass_rate": {
+        "baseline": 0.3,
+        "proof": 0.3
+      },
+      "passed": {
+        "baseline": 9,
+        "proof": 9
+      },
+      "proofs": {
+        "combinational_full": 2,
+        "two_cycles_full": 4
+      },
+      "tasks": 30,
+      "undefined_outputs": [],
+      "witnesses": {
+        "counterexample": 6
+      }
+    },
+    "combined": {
+      "actions": {
+        "archived": 2,
+        "kept_after_repair": 17,
+        "no_contract": 84,
+        "no_reference": 6,
+        "no_submission": 22,
+        "probe_match": 99,
+        "repaired": 1,
+        "rtl_agrees_with_contract": 5,
+        "rtl_error": 7,
+        "unconfirmed": 50,
+        "unknown": 2,
+        "unsupported_timing": 2
+      },
+      "baseline_calls": 3630,
+      "blind": {
+        "abstained": 2,
+        "confirmed": 20,
+        "disagrees": 44,
+        "invalid": 4
+      },
+      "changed": [
+        "vev2/Prob056_ece241_2013_q7",
+        "vev2/Prob078_dualedge",
+        "vev2/Prob080_timer"
+      ],
+      "decisions": {
+        "counterexample": 74,
+        "not_checked": 114,
+        "proved": 107,
+        "unknown": 2
+      },
+      "extra": {
+        "L": 441,
+        "L_length": 43,
+        "Q": 136,
+        "Q_length": 47,
+        "repair_calls": 102
+      },
+      "formalizations": {
+        "expression_filter": 27,
+        "lean_syntax": 19,
+        "lean_type": 24,
+        "output_limit": 14,
+        "skipped": 30,
+        "usable": 183
+      },
+      "gained": [
+        "vev2/Prob078_dualedge"
+      ],
+      "history_differences": [],
+      "lost": [
+        "vev2/Prob080_timer"
+      ],
+      "outcomes": {
+        "baseline": {
+          "compile_fail": 50,
+          "mismatch": 65,
+          "no_submission": 22,
+          "pass": 153,
+          "tb_incompat": 3,
+          "timeout": 4
+        },
+        "proof": {
+          "compile_fail": 50,
+          "mismatch": 65,
+          "no_submission": 22,
+          "pass": 153,
+          "tb_incompat": 3,
+          "timeout": 4
+        }
+      },
+      "pass_rate": {
+        "baseline": 0.5151515151515151,
+        "proof": 0.5151515151515151
+      },
+      "passed": {
+        "baseline": 153,
+        "proof": 153
+      },
+      "proofs": {
+        "combinational_bounded": 13,
+        "combinational_full": 48,
+        "two_cycles_bounded": 11,
+        "two_cycles_full": 35
+      },
+      "tasks": 297,
+      "undefined_outputs": [
+        "cvdp/cvdp_copilot_serial_in_parallel_out_0004",
+        "vev2/Prob056_ece241_2013_q7",
+        "vev2/Prob061_2014_q4a",
+        "vev2/Prob080_timer"
+      ],
+      "witnesses": {
+        "counterexample": 64,
+        "proved": 6
+      }
+    },
+    "cvdp": {
+      "actions": {
+        "kept_after_repair": 4,
+        "no_contract": 40,
+        "no_reference": 4,
+        "no_submission": 6,
+        "probe_match": 9,
+        "rtl_agrees_with_contract": 1,
+        "rtl_error": 6,
+        "unconfirmed": 7,
+        "unknown": 1
+      },
+      "baseline_calls": 1248,
+      "blind": {
+        "confirmed": 4,
+        "disagrees": 6,
+        "invalid": 1
+      },
+      "changed": [],
+      "decisions": {
+        "counterexample": 14,
+        "not_checked": 50,
+        "proved": 13,
+        "unknown": 1
+      },
+      "extra": {
+        "L": 128,
+        "L_length": 17,
+        "Q": 26,
+        "Q_length": 9,
+        "repair_calls": 24
+      },
+      "formalizations": {
+        "expression_filter": 12,
+        "lean_syntax": 11,
+        "lean_type": 9,
+        "output_limit": 8,
+        "skipped": 10,
+        "usable": 28
+      },
+      "gained": [],
+      "history_differences": [],
+      "lost": [],
+      "outcomes": {
+        "baseline": {
+          "compile_fail": 34,
+          "mismatch": 7,
+          "no_submission": 6,
+          "pass": 24,
+          "tb_incompat": 3,
+          "timeout": 4
+        },
+        "proof": {
+          "compile_fail": 34,
+          "mismatch": 7,
+          "no_submission": 6,
+          "pass": 24,
+          "tb_incompat": 3,
+          "timeout": 4
+        }
+      },
+      "pass_rate": {
+        "baseline": 0.3076923076923077,
+        "proof": 0.3076923076923077
+      },
+      "passed": {
+        "baseline": 24,
+        "proof": 24
+      },
+      "proofs": {
+        "combinational_bounded": 3,
+        "combinational_full": 4,
+        "two_cycles_bounded": 1,
+        "two_cycles_full": 5
+      },
+      "tasks": 78,
+      "undefined_outputs": [
+        "cvdp/cvdp_copilot_serial_in_parallel_out_0004"
+      ],
+      "witnesses": {
+        "counterexample": 9,
+        "proved": 2
+      }
+    },
+    "rtllm": {
+      "actions": {
+        "kept_after_repair": 1,
+        "no_contract": 12,
+        "no_submission": 2,
+        "probe_match": 9,
+        "rtl_agrees_with_contract": 1,
+        "rtl_error": 1,
+        "unconfirmed": 6,
+        "unsupported_timing": 1
+      },
+      "baseline_calls": 402,
+      "blind": {
+        "abstained": 2,
+        "confirmed": 1,
+        "disagrees": 4
+      },
+      "changed": [],
+      "decisions": {
+        "counterexample": 9,
+        "not_checked": 15,
+        "proved": 9
+      },
+      "extra": {
+        "L": 53,
+        "L_length": 3,
+        "Q": 13,
+        "Q_length": 3,
+        "repair_calls": 6
+      },
+      "formalizations": {
+        "expression_filter": 2,
+        "lean_syntax": 2,
+        "lean_type": 7,
+        "output_limit": 1,
+        "skipped": 3,
+        "usable": 18
+      },
+      "gained": [],
+      "history_differences": [],
+      "lost": [],
+      "outcomes": {
+        "baseline": {
+          "compile_fail": 5,
+          "mismatch": 12,
+          "no_submission": 2,
+          "pass": 14
+        },
+        "proof": {
+          "compile_fail": 5,
+          "mismatch": 12,
+          "no_submission": 2,
+          "pass": 14
+        }
+      },
+      "pass_rate": {
+        "baseline": 0.42424242424242425,
+        "proof": 0.42424242424242425
+      },
+      "passed": {
+        "baseline": 14,
+        "proof": 14
+      },
+      "proofs": {
+        "combinational_bounded": 1,
+        "combinational_full": 2,
+        "two_cycles_bounded": 2,
+        "two_cycles_full": 4
+      },
+      "tasks": 33,
+      "undefined_outputs": [],
+      "witnesses": {
+        "counterexample": 7
+      }
+    },
+    "vev2": {
+      "actions": {
+        "archived": 2,
+        "kept_after_repair": 11,
+        "no_contract": 24,
+        "no_reference": 1,
+        "no_submission": 6,
+        "probe_match": 75,
+        "repaired": 1,
+        "rtl_agrees_with_contract": 2,
+        "unconfirmed": 32,
+        "unknown": 1,
+        "unsupported_timing": 1
+      },
+      "baseline_calls": 1554,
+      "blind": {
+        "confirmed": 14,
+        "disagrees": 31,
+        "invalid": 1
+      },
+      "changed": [
+        "vev2/Prob056_ece241_2013_q7",
+        "vev2/Prob078_dualedge",
+        "vev2/Prob080_timer"
+      ],
+      "decisions": {
+        "counterexample": 44,
+        "not_checked": 32,
+        "proved": 79,
+        "unknown": 1
+      },
+      "extra": {
+        "L": 226,
+        "L_length": 19,
+        "Q": 86,
+        "Q_length": 32,
+        "repair_calls": 66
+      },
+      "formalizations": {
+        "expression_filter": 12,
+        "lean_syntax": 4,
+        "lean_type": 5,
+        "output_limit": 3,
+        "skipped": 8,
+        "usable": 124
+      },
+      "gained": [
+        "vev2/Prob078_dualedge"
+      ],
+      "history_differences": [],
+      "lost": [
+        "vev2/Prob080_timer"
+      ],
+      "outcomes": {
+        "baseline": {
+          "compile_fail": 9,
+          "mismatch": 35,
+          "no_submission": 6,
+          "pass": 106
+        },
+        "proof": {
+          "compile_fail": 9,
+          "mismatch": 35,
+          "no_submission": 6,
+          "pass": 106
+        }
+      },
+      "pass_rate": {
+        "baseline": 0.6794871794871795,
+        "proof": 0.6794871794871795
+      },
+      "passed": {
+        "baseline": 106,
+        "proof": 106
+      },
+      "proofs": {
+        "combinational_bounded": 9,
+        "combinational_full": 40,
+        "two_cycles_bounded": 8,
+        "two_cycles_full": 22
+      },
+      "tasks": 156,
+      "undefined_outputs": [
+        "vev2/Prob056_ece241_2013_q7",
+        "vev2/Prob061_2014_q4a",
+        "vev2/Prob080_timer"
+      ],
+      "witnesses": {
+        "counterexample": 42,
+        "proved": 4
+      }
+    }
+  },
+  "sha256": {
+    "frozen.json": "b20b86381fba91130630dfd5564abbab4f2b5f0224d59907d0a8ac31710aa352",
+    "manifest.json": "0cbb8a5e5d22805a52c7cbfaa56d0375efd26355dbbc6cd558888bd1c18234ae",
+    "scores.json": "4093608ae552c57732894c38ddea0b91152821ac11d6de4d325aab288368f661",
+    "scoring.json": "48f68b66fabdf0c3ea1a04e4699127111c65283ea9578576630ec54aeca06f71"
+  }
+}
