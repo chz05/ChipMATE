@@ -1,0 +1,434 @@
+{
+  "baseline_sha256": "564fbe552e8c5f065ad26154bbb738e12ab03995b050697bf534a4ff42d0cd01",
+  "checkpoints": {
+    "L": [
+      "Goedel-Prover-V3",
+      "a3c768ef80fa584bee63777bc68eecaf6c0858ca"
+    ],
+    "Q": [
+      "Qwen3.5-9B",
+      "c202236235762e1c871ad0ccb60c8ee5ba337b9a"
+    ],
+    "V": [
+      "ChipMATE-V-9B",
+      "3f3b66e96077801d8420058b407bccb6bf522eb8"
+    ]
+  },
+  "results": {
+    "chipbench": {
+      "attempts": 174,
+      "exact_agreement": 17,
+      "gained": [
+        "chipbench/self_contain_Prob003_non-overlapping_sequence_detect",
+        "chipbench/self_contain_Prob012_state_machine_overlapping_sequence_detection",
+        "chipbench/self_contain_Prob014_sequence_generator",
+        "chipbench/self_contain_Prob017_arbitrary_fractional_frequency_division",
+        "chipbench/self_contain_Prob020_write_state_machine_two_stage",
+        "chipbench/self_contain_Prob026_simple_stopwatch",
+        "chipbench/self_contain_Prob027_settable_counter"
+      ],
+      "gained_vs_first": [
+        "chipbench/self_contain_Prob010_integer_multiple_data_bit_width_conversion_8to16",
+        "chipbench/self_contain_Prob011_4-bit_carry_look-ahead_adder_circuit",
+        "chipbench/self_contain_Prob017_arbitrary_fractional_frequency_division"
+      ],
+      "lost": [],
+      "lost_vs_first": [
+        "chipbench/self_contain_Prob025_pulse_synchronization_circuit"
+      ],
+      "outcomes": {
+        "chipmate_v_first": {
+          "compile_fail": 2,
+          "mismatch": 14,
+          "pass": 14
+        },
+        "chipmate_v_lean": {
+          "mismatch": 14,
+          "pass": 16
+        },
+        "qwen_lean": {
+          "compile_fail": 2,
+          "mismatch": 11,
+          "no_submission": 8,
+          "pass": 9
+        }
+      },
+      "pass_rate": {
+        "chipmate_v_first": 0.4666666666666667,
+        "chipmate_v_lean": 0.5333333333333333,
+        "qwen_lean": 0.3
+      },
+      "passed": {
+        "chipmate_v_first": 14,
+        "chipmate_v_lean": 16,
+        "qwen_lean": 9
+      },
+      "passed_with_exact_agreement": 14,
+      "tasks": 30
+    },
+    "combined": {
+      "attempts": 1659,
+      "exact_agreement": 189,
+      "gained": [
+        "chipbench/self_contain_Prob003_non-overlapping_sequence_detect",
+        "chipbench/self_contain_Prob012_state_machine_overlapping_sequence_detection",
+        "chipbench/self_contain_Prob014_sequence_generator",
+        "chipbench/self_contain_Prob017_arbitrary_fractional_frequency_division",
+        "chipbench/self_contain_Prob020_write_state_machine_two_stage",
+        "chipbench/self_contain_Prob026_simple_stopwatch",
+        "chipbench/self_contain_Prob027_settable_counter",
+        "cvdp/cvdp_copilot_axis_joiner_0001",
+        "cvdp/cvdp_copilot_caesar_cipher_0001",
+        "cvdp/cvdp_copilot_cascaded_adder_0001",
+        "cvdp/cvdp_copilot_data_width_converter_0003",
+        "cvdp/cvdp_copilot_dbi_0001",
+        "cvdp/cvdp_copilot_factorial_0001",
+        "cvdp/cvdp_copilot_matrix_multiplier_0001",
+        "cvdp/cvdp_copilot_morse_code_0001",
+        "cvdp/cvdp_copilot_perceptron_0001",
+        "cvdp/cvdp_copilot_perfect_squares_0001",
+        "rtllm/ROM",
+        "rtllm/adder_bcd",
+        "rtllm/div_16bit",
+        "rtllm/multi_16bit",
+        "rtllm/parallel2serial",
+        "rtllm/pe",
+        "rtllm/sequence_detector",
+        "rtllm/serial2parallel",
+        "rtllm/signal_generator",
+        "rtllm/width_8to16",
+        "vev2/Prob021_mux256to1v",
+        "vev2/Prob045_edgedetect2",
+        "vev2/Prob063_review2015_shiftcount",
+        "vev2/Prob078_dualedge",
+        "vev2/Prob079_fsm3onehot",
+        "vev2/Prob084_ece241_2013_q12",
+        "vev2/Prob086_lfsr5",
+        "vev2/Prob088_ece241_2014_q5b",
+        "vev2/Prob095_review2015_fsmshift",
+        "vev2/Prob105_rotate100",
+        "vev2/Prob108_rule90",
+        "vev2/Prob112_always_case2",
+        "vev2/Prob115_shift18",
+        "vev2/Prob117_circuit9",
+        "vev2/Prob118_history_shift",
+        "vev2/Prob124_rule110",
+        "vev2/Prob125_kmap3",
+        "vev2/Prob127_lemmings1",
+        "vev2/Prob131_mt2015_q4",
+        "vev2/Prob136_m2014_q6",
+        "vev2/Prob137_fsm_serial",
+        "vev2/Prob139_2013_q2bfsm",
+        "vev2/Prob140_fsm_hdlc",
+        "vev2/Prob142_lemmings2",
+        "vev2/Prob144_conwaylife",
+        "vev2/Prob145_circuit8",
+        "vev2/Prob146_fsm_serialdata",
+        "vev2/Prob147_circuit10",
+        "vev2/Prob152_lemmings3",
+        "vev2/Prob153_gshare",
+        "vev2/Prob154_fsm_ps2data"
+      ],
+      "gained_vs_first": [
+        "chipbench/self_contain_Prob010_integer_multiple_data_bit_width_conversion_8to16",
+        "chipbench/self_contain_Prob011_4-bit_carry_look-ahead_adder_circuit",
+        "chipbench/self_contain_Prob017_arbitrary_fractional_frequency_division",
+        "cvdp/cvdp_copilot_8x3_priority_encoder_0001",
+        "cvdp/cvdp_copilot_axis_joiner_0001",
+        "cvdp/cvdp_copilot_binary_to_one_hot_decoder_0001",
+        "cvdp/cvdp_copilot_data_width_converter_0003",
+        "cvdp/cvdp_copilot_ethernet_packet_parser_0001",
+        "cvdp/cvdp_copilot_factorial_0001",
+        "cvdp/cvdp_copilot_hamming_code_tx_and_rx_0003",
+        "cvdp/cvdp_copilot_matrix_multiplier_0001",
+        "cvdp/cvdp_copilot_palindrome_3b_0002",
+        "cvdp/cvdp_copilot_perceptron_0001",
+        "rtllm/serial2parallel",
+        "rtllm/width_8to16",
+        "vev2/Prob078_dualedge",
+        "vev2/Prob086_lfsr5",
+        "vev2/Prob137_fsm_serial"
+      ],
+      "lost": [
+        "cvdp/cvdp_copilot_bcd_counter_0001",
+        "cvdp/cvdp_copilot_edge_detector_0001",
+        "cvdp/cvdp_copilot_filo_0005",
+        "cvdp/cvdp_copilot_fsm_seq_detector_0001",
+        "cvdp/cvdp_copilot_piso_0001",
+        "cvdp/cvdp_copilot_thermostat_0001",
+        "rtllm/adder_16bit",
+        "rtllm/square_wave",
+        "vev2/Prob099_m2014_q6c",
+        "vev2/Prob129_ece241_2013_q8",
+        "vev2/Prob143_fsm_onehot"
+      ],
+      "lost_vs_first": [
+        "chipbench/self_contain_Prob025_pulse_synchronization_circuit",
+        "cvdp/cvdp_copilot_edge_detector_0001",
+        "cvdp/cvdp_copilot_nbit_swizzling_0001",
+        "rtllm/LIFObuffer",
+        "rtllm/alu",
+        "vev2/Prob089_ece241_2014_q5a",
+        "vev2/Prob093_ece241_2014_q3",
+        "vev2/Prob113_2012_q1g",
+        "vev2/Prob116_m2014_q3",
+        "vev2/Prob133_2014_q3fsm"
+      ],
+      "outcomes": {
+        "chipmate_v_first": {
+          "compile_fail": 35,
+          "mismatch": 66,
+          "pass": 192,
+          "tb_incompat": 2,
+          "timeout": 2
+        },
+        "chipmate_v_lean": {
+          "compile_fail": 16,
+          "mismatch": 76,
+          "pass": 200,
+          "tb_incompat": 2,
+          "timeout": 3
+        },
+        "qwen_lean": {
+          "compile_fail": 50,
+          "mismatch": 65,
+          "no_submission": 22,
+          "pass": 153,
+          "tb_incompat": 3,
+          "timeout": 4
+        }
+      },
+      "pass_rate": {
+        "chipmate_v_first": 0.6464646464646465,
+        "chipmate_v_lean": 0.6734006734006734,
+        "qwen_lean": 0.5151515151515151
+      },
+      "passed": {
+        "chipmate_v_first": 192,
+        "chipmate_v_lean": 200,
+        "qwen_lean": 153
+      },
+      "passed_with_exact_agreement": 172,
+      "tasks": 297
+    },
+    "cvdp": {
+      "attempts": 579,
+      "exact_agreement": 27,
+      "gained": [
+        "cvdp/cvdp_copilot_axis_joiner_0001",
+        "cvdp/cvdp_copilot_caesar_cipher_0001",
+        "cvdp/cvdp_copilot_cascaded_adder_0001",
+        "cvdp/cvdp_copilot_data_width_converter_0003",
+        "cvdp/cvdp_copilot_dbi_0001",
+        "cvdp/cvdp_copilot_factorial_0001",
+        "cvdp/cvdp_copilot_matrix_multiplier_0001",
+        "cvdp/cvdp_copilot_morse_code_0001",
+        "cvdp/cvdp_copilot_perceptron_0001",
+        "cvdp/cvdp_copilot_perfect_squares_0001"
+      ],
+      "gained_vs_first": [
+        "cvdp/cvdp_copilot_8x3_priority_encoder_0001",
+        "cvdp/cvdp_copilot_axis_joiner_0001",
+        "cvdp/cvdp_copilot_binary_to_one_hot_decoder_0001",
+        "cvdp/cvdp_copilot_data_width_converter_0003",
+        "cvdp/cvdp_copilot_ethernet_packet_parser_0001",
+        "cvdp/cvdp_copilot_factorial_0001",
+        "cvdp/cvdp_copilot_hamming_code_tx_and_rx_0003",
+        "cvdp/cvdp_copilot_matrix_multiplier_0001",
+        "cvdp/cvdp_copilot_palindrome_3b_0002",
+        "cvdp/cvdp_copilot_perceptron_0001"
+      ],
+      "lost": [
+        "cvdp/cvdp_copilot_bcd_counter_0001",
+        "cvdp/cvdp_copilot_edge_detector_0001",
+        "cvdp/cvdp_copilot_filo_0005",
+        "cvdp/cvdp_copilot_fsm_seq_detector_0001",
+        "cvdp/cvdp_copilot_piso_0001",
+        "cvdp/cvdp_copilot_thermostat_0001"
+      ],
+      "lost_vs_first": [
+        "cvdp/cvdp_copilot_edge_detector_0001",
+        "cvdp/cvdp_copilot_nbit_swizzling_0001"
+      ],
+      "outcomes": {
+        "chipmate_v_first": {
+          "compile_fail": 26,
+          "mismatch": 28,
+          "pass": 20,
+          "tb_incompat": 2,
+          "timeout": 2
+        },
+        "chipmate_v_lean": {
+          "compile_fail": 11,
+          "mismatch": 34,
+          "pass": 28,
+          "tb_incompat": 2,
+          "timeout": 3
+        },
+        "qwen_lean": {
+          "compile_fail": 34,
+          "mismatch": 7,
+          "no_submission": 6,
+          "pass": 24,
+          "tb_incompat": 3,
+          "timeout": 4
+        }
+      },
+      "pass_rate": {
+        "chipmate_v_first": 0.2564102564102564,
+        "chipmate_v_lean": 0.358974358974359,
+        "qwen_lean": 0.3076923076923077
+      },
+      "passed": {
+        "chipmate_v_first": 20,
+        "chipmate_v_lean": 28,
+        "qwen_lean": 24
+      },
+      "passed_with_exact_agreement": 20,
+      "tasks": 78
+    },
+    "rtllm": {
+      "attempts": 195,
+      "exact_agreement": 20,
+      "gained": [
+        "rtllm/ROM",
+        "rtllm/adder_bcd",
+        "rtllm/div_16bit",
+        "rtllm/multi_16bit",
+        "rtllm/parallel2serial",
+        "rtllm/pe",
+        "rtllm/sequence_detector",
+        "rtllm/serial2parallel",
+        "rtllm/signal_generator",
+        "rtllm/width_8to16"
+      ],
+      "gained_vs_first": [
+        "rtllm/serial2parallel",
+        "rtllm/width_8to16"
+      ],
+      "lost": [
+        "rtllm/adder_16bit",
+        "rtllm/square_wave"
+      ],
+      "lost_vs_first": [
+        "rtllm/LIFObuffer",
+        "rtllm/alu"
+      ],
+      "outcomes": {
+        "chipmate_v_first": {
+          "compile_fail": 2,
+          "mismatch": 9,
+          "pass": 22
+        },
+        "chipmate_v_lean": {
+          "compile_fail": 2,
+          "mismatch": 9,
+          "pass": 22
+        },
+        "qwen_lean": {
+          "compile_fail": 5,
+          "mismatch": 12,
+          "no_submission": 2,
+          "pass": 14
+        }
+      },
+      "pass_rate": {
+        "chipmate_v_first": 0.6666666666666666,
+        "chipmate_v_lean": 0.6666666666666666,
+        "qwen_lean": 0.42424242424242425
+      },
+      "passed": {
+        "chipmate_v_first": 22,
+        "chipmate_v_lean": 22,
+        "qwen_lean": 14
+      },
+      "passed_with_exact_agreement": 18,
+      "tasks": 33
+    },
+    "vev2": {
+      "attempts": 711,
+      "exact_agreement": 125,
+      "gained": [
+        "vev2/Prob021_mux256to1v",
+        "vev2/Prob045_edgedetect2",
+        "vev2/Prob063_review2015_shiftcount",
+        "vev2/Prob078_dualedge",
+        "vev2/Prob079_fsm3onehot",
+        "vev2/Prob084_ece241_2013_q12",
+        "vev2/Prob086_lfsr5",
+        "vev2/Prob088_ece241_2014_q5b",
+        "vev2/Prob095_review2015_fsmshift",
+        "vev2/Prob105_rotate100",
+        "vev2/Prob108_rule90",
+        "vev2/Prob112_always_case2",
+        "vev2/Prob115_shift18",
+        "vev2/Prob117_circuit9",
+        "vev2/Prob118_history_shift",
+        "vev2/Prob124_rule110",
+        "vev2/Prob125_kmap3",
+        "vev2/Prob127_lemmings1",
+        "vev2/Prob131_mt2015_q4",
+        "vev2/Prob136_m2014_q6",
+        "vev2/Prob137_fsm_serial",
+        "vev2/Prob139_2013_q2bfsm",
+        "vev2/Prob140_fsm_hdlc",
+        "vev2/Prob142_lemmings2",
+        "vev2/Prob144_conwaylife",
+        "vev2/Prob145_circuit8",
+        "vev2/Prob146_fsm_serialdata",
+        "vev2/Prob147_circuit10",
+        "vev2/Prob152_lemmings3",
+        "vev2/Prob153_gshare",
+        "vev2/Prob154_fsm_ps2data"
+      ],
+      "gained_vs_first": [
+        "vev2/Prob078_dualedge",
+        "vev2/Prob086_lfsr5",
+        "vev2/Prob137_fsm_serial"
+      ],
+      "lost": [
+        "vev2/Prob099_m2014_q6c",
+        "vev2/Prob129_ece241_2013_q8",
+        "vev2/Prob143_fsm_onehot"
+      ],
+      "lost_vs_first": [
+        "vev2/Prob089_ece241_2014_q5a",
+        "vev2/Prob093_ece241_2014_q3",
+        "vev2/Prob113_2012_q1g",
+        "vev2/Prob116_m2014_q3",
+        "vev2/Prob133_2014_q3fsm"
+      ],
+      "outcomes": {
+        "chipmate_v_first": {
+          "compile_fail": 5,
+          "mismatch": 15,
+          "pass": 136
+        },
+        "chipmate_v_lean": {
+          "compile_fail": 3,
+          "mismatch": 19,
+          "pass": 134
+        },
+        "qwen_lean": {
+          "compile_fail": 9,
+          "mismatch": 35,
+          "no_submission": 6,
+          "pass": 106
+        }
+      },
+      "pass_rate": {
+        "chipmate_v_first": 0.8717948717948718,
+        "chipmate_v_lean": 0.8589743589743589,
+        "qwen_lean": 0.6794871794871795
+      },
+      "passed": {
+        "chipmate_v_first": 136,
+        "chipmate_v_lean": 134,
+        "qwen_lean": 106
+      },
+      "passed_with_exact_agreement": 120,
+      "tasks": 156
+    }
+  },
+  "tasks_sha256": "08e9aec095341ea81eefa41a3eb8aea4490eff4d90319a9aa6177905b4fdce1a"
+}

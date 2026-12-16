@@ -1,0 +1,12 @@
+task,per_output,joint
+chipbench/self_contain_Prob033_traffic_lights,mismatch,mismatch
+cvdp/cvdp_copilot_apb_dsp_unit_0001,mismatch,mismatch
+cvdp/cvdp_copilot_apb_history_shift_register_0001,mismatch,compile_fail
+cvdp/cvdp_copilot_configurable_digital_low_pass_filter_0001,mismatch,compile_fail
+cvdp/cvdp_copilot_configurable_digital_low_pass_filter_0004,mismatch,mismatch
+cvdp/cvdp_copilot_fifo_async_0001,mismatch,mismatch
+cvdp/cvdp_copilot_gcd_0001,mismatch,mismatch
+rtllm/alu,mismatch,mismatch
+rtllm/radix2_div,mismatch,mismatch
+vev2/Prob068_countbcd,mismatch,mismatch
+vev2/Prob092_gatesv100,mismatch,compile_fail

@@ -1,6 +1,6 @@
 # Lean 在电路生成和验证里能做什么？
 
-**本轮最高通过率是 51.52%。** 用 ChipMATE 模板让 Qwen3.5-9B 写 Verilog，再让 Goedel-Prover-V3 写 Lean 行为模型交叉检查。换成 Python 参考端时为 49.83%。目前更值得继续试的是让 Lean 辅助验证。
+**四套综合通过率最高为 67.34%。** 统一候选顶层模块名后，ChipMATE-V-9B 的首个 Verilog 答案通过率为 64.65%。加入 Goedel-Prover-V3 生成的 Lean 参考模型、候选筛选与修复后，净增 2.69 个百分点。这个实验用 Lean 计算预期输出，没有执行定理证明。
 
 四套共 297 题，每题等权。只在确定提交后用 benchmark 评分，缺交、超时都算失败。下表报告功能仿真通过率。
 
@@ -34,7 +34,7 @@ Goedel-Prover-V3 BF16 读题面和端口，生成 Lean 电路，编译器再导�
 
 两组共用首轮 Verilog 和随机输入。每轮三对候选，每对比较 1,000 组输入。完全一致就停，否则把差异反馈给双方。最多三轮，优先选一致率最高的设计。
 
-**本次使用 ChipMATE 的提示模板和选择规则。** 因微调权重受限，Verilog 和 Python 都由 Qwen3.5-9B 生成，Lean 由 Goedel-Prover-V3 BF16 生成。这里的 Lean 程序逐拍计算预期输出，不再转成 Verilog。
+**本次使用 ChipMATE 的提示模板和选择规则。** 第 3 至 7 节实验时还没有获得微调权重，Verilog 和 Python 都由 Qwen3.5-9B 生成，Lean 由 Goedel-Prover-V3 BF16 生成。这里的 Lean 程序逐拍计算预期输出，不再转成 Verilog。
 
 | 最终提交 | VerilogEval V2 | RTLLM V2 | ChipBench-SC | CVDP | 综合 |
 |---|---:|---:|---:|---:|---:|
@@ -87,3 +87,23 @@ Lean 可以证明两份函数在所有输入上等价，但生成的数学规格
 新增 577 次模型调用（+15.90%），换了 3 份提交。双沿触发器从失败变为通过，计时器从通过变为失败，JK 触发器仍通过。三次改动都来自两份 Lean 函数一致、Verilog 却给出不同输出的情况。两份 Lean 函数之间的 74 个反例没有带来新通过。
 
 计时器在第一次加载前输出未知值，两份 Lean 函数却都默认初值为零。修复时强制清零反而丢分。建议先检查规格是否规定初值，缺少规定时等复位或加载后再判错。证明只覆盖指定输入范围，时序题只检查预热后两拍。[流程与逐题结果](experiments/lean_rtl/results/legacy_proof/README.md)
+
+## 8. 换成 ChipMATE-V-9B 写 Verilog
+
+Goedel-Prover-V3 继续写 Lean 行为模型。每轮 3 对候选，用 1,000 组输入交叉检查，最多 3 轮。先锁定提交，再用四套 benchmark 评分。
+
+| 评测集 | Qwen + Lean | V-9B 首个答案 | V-9B + Lean |
+|---|---:|---:|---:|
+| VerilogEval V2 | 67.95% | 87.18% | 85.90% |
+| RTLLM V2 | 42.42% | 66.67% | 66.67% |
+| ChipBench-SC | 30.00% | 46.67% | 53.33% |
+| CVDP | 30.77% | 25.64% | 35.90% |
+| 四套综合 | 51.52% | 64.65% | 67.34% |
+
+**模块名会影响结果。** 原检查器连候选自己声明的 `RefModule` 也会拒绝，导致 186 道题缺交，综合仅 16.84%。上表对 V-9B 的首个答案和最终答案都统一了顶层模块名。首轮回答完全相同，后续按新的反馈修复。旧版 Qwen 的候选不受这一改动影响。旧版关闭了思考模式，V-9B 使用其默认模板。
+
+**交叉检查的净收益为 +2.69 个百分点。** 相对 V-9B 首个答案，新增通过 18 道、失去 10 道。其中 CVDP 净增 8 题，ChipBench-SC 净增 2 题，VerilogEval 净减 2 题，RTLLM 持平。这里还包含多候选筛选和修复，无法单独归因于 Lean。
+
+**逐信号一致不能证明功能正确。** 189 道内部完全一致的题中，17 道没通过 benchmark，其中 13 道是输出不符，另 4 道是编译或测试台问题。固定已生成的候选和历史反馈，改为同一拍所有输出都一致才计分，11 道题换了答案。复测后这 11 道题两种选法都没通过。建议下一步直接对候选 RTL 的状态转移验证关键规格，区分初值未知和真实错误。
+
+[实验细节](experiments/lean_rtl/results/chipmate_v_compat/README.md) · [逐题记录](experiments/lean_rtl/results/chipmate_v_compat/tasks.csv) · [原检查器结果](experiments/lean_rtl/results/chipmate_v_lean/README.md)

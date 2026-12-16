@@ -1,0 +1,549 @@
+{
+  "baseline_sha256": "564fbe552e8c5f065ad26154bbb738e12ab03995b050697bf534a4ff42d0cd01",
+  "checkpoints": {
+    "L": [
+      "Goedel-Prover-V3",
+      "a3c768ef80fa584bee63777bc68eecaf6c0858ca"
+    ],
+    "Q": [
+      "Qwen3.5-9B",
+      "c202236235762e1c871ad0ccb60c8ee5ba337b9a"
+    ],
+    "V": [
+      "ChipMATE-V-9B",
+      "3f3b66e96077801d8420058b407bccb6bf522eb8"
+    ]
+  },
+  "results": {
+    "chipbench": {
+      "attempts": 270,
+      "exact_agreement": 0,
+      "gained": [],
+      "gained_vs_first": [],
+      "lost": [
+        "chipbench/self_contain_Prob000_Four-to-one_multiplexer",
+        "chipbench/self_contain_Prob001_continuous_input_sequence_detect",
+        "chipbench/self_contain_Prob010_integer_multiple_data_bit_width_conversion_8to16",
+        "chipbench/self_contain_Prob011_4-bit_carry_look-ahead_adder_circuit",
+        "chipbench/self_contain_Prob024_multiplication_and_bitwise_operations",
+        "chipbench/self_contain_Prob028_up_and_down_counter",
+        "chipbench/self_contain_Prob030_simple_implementation_RAM",
+        "chipbench/self_contain_Prob031_johnson_counter",
+        "chipbench/self_contain_Prob034_gaming_machine_billing_program"
+      ],
+      "lost_vs_first": [],
+      "outcomes": {
+        "chipmate_v_first": {
+          "no_submission": 30
+        },
+        "chipmate_v_lean": {
+          "no_submission": 30
+        },
+        "qwen_lean": {
+          "compile_fail": 2,
+          "mismatch": 11,
+          "no_submission": 8,
+          "pass": 9
+        }
+      },
+      "pass_rate": {
+        "chipmate_v_first": 0.0,
+        "chipmate_v_lean": 0.0,
+        "qwen_lean": 0.3
+      },
+      "passed": {
+        "chipmate_v_first": 0,
+        "chipmate_v_lean": 0,
+        "qwen_lean": 9
+      },
+      "passed_with_exact_agreement": 0,
+      "tasks": 30
+    },
+    "combined": {
+      "attempts": 2451,
+      "exact_agreement": 47,
+      "gained": [
+        "cvdp/cvdp_copilot_axis_joiner_0001",
+        "cvdp/cvdp_copilot_caesar_cipher_0001",
+        "cvdp/cvdp_copilot_cascaded_adder_0001",
+        "cvdp/cvdp_copilot_data_width_converter_0003",
+        "cvdp/cvdp_copilot_dbi_0001",
+        "cvdp/cvdp_copilot_factorial_0001",
+        "cvdp/cvdp_copilot_matrix_multiplier_0001",
+        "cvdp/cvdp_copilot_morse_code_0001",
+        "cvdp/cvdp_copilot_perceptron_0001",
+        "cvdp/cvdp_copilot_perfect_squares_0001",
+        "rtllm/ROM",
+        "rtllm/adder_bcd",
+        "rtllm/div_16bit",
+        "rtllm/multi_16bit",
+        "rtllm/parallel2serial",
+        "rtllm/pe",
+        "rtllm/sequence_detector",
+        "rtllm/serial2parallel",
+        "rtllm/signal_generator",
+        "rtllm/width_8to16"
+      ],
+      "gained_vs_first": [
+        "cvdp/cvdp_copilot_8x3_priority_encoder_0001",
+        "cvdp/cvdp_copilot_axis_joiner_0001",
+        "cvdp/cvdp_copilot_binary_to_one_hot_decoder_0001",
+        "cvdp/cvdp_copilot_data_width_converter_0003",
+        "cvdp/cvdp_copilot_ethernet_packet_parser_0001",
+        "cvdp/cvdp_copilot_factorial_0001",
+        "cvdp/cvdp_copilot_hamming_code_tx_and_rx_0003",
+        "cvdp/cvdp_copilot_matrix_multiplier_0001",
+        "cvdp/cvdp_copilot_palindrome_3b_0002",
+        "cvdp/cvdp_copilot_perceptron_0001",
+        "rtllm/serial2parallel",
+        "rtllm/width_8to16"
+      ],
+      "lost": [
+        "chipbench/self_contain_Prob000_Four-to-one_multiplexer",
+        "chipbench/self_contain_Prob001_continuous_input_sequence_detect",
+        "chipbench/self_contain_Prob010_integer_multiple_data_bit_width_conversion_8to16",
+        "chipbench/self_contain_Prob011_4-bit_carry_look-ahead_adder_circuit",
+        "chipbench/self_contain_Prob024_multiplication_and_bitwise_operations",
+        "chipbench/self_contain_Prob028_up_and_down_counter",
+        "chipbench/self_contain_Prob030_simple_implementation_RAM",
+        "chipbench/self_contain_Prob031_johnson_counter",
+        "chipbench/self_contain_Prob034_gaming_machine_billing_program",
+        "cvdp/cvdp_copilot_bcd_counter_0001",
+        "cvdp/cvdp_copilot_edge_detector_0001",
+        "cvdp/cvdp_copilot_filo_0005",
+        "cvdp/cvdp_copilot_fsm_seq_detector_0001",
+        "cvdp/cvdp_copilot_piso_0001",
+        "cvdp/cvdp_copilot_thermostat_0001",
+        "rtllm/adder_16bit",
+        "rtllm/square_wave",
+        "vev2/Prob001_zero",
+        "vev2/Prob002_m2014_q4i",
+        "vev2/Prob003_step_one",
+        "vev2/Prob004_vector2",
+        "vev2/Prob005_notgate",
+        "vev2/Prob006_vectorr",
+        "vev2/Prob007_wire",
+        "vev2/Prob008_m2014_q4h",
+        "vev2/Prob009_popcount3",
+        "vev2/Prob010_mt2015_q4a",
+        "vev2/Prob011_norgate",
+        "vev2/Prob012_xnorgate",
+        "vev2/Prob013_m2014_q4e",
+        "vev2/Prob014_andgate",
+        "vev2/Prob015_vector1",
+        "vev2/Prob016_m2014_q4j",
+        "vev2/Prob017_mux2to1v",
+        "vev2/Prob018_mux256to1",
+        "vev2/Prob019_m2014_q4f",
+        "vev2/Prob020_mt2015_eq2",
+        "vev2/Prob022_mux2to1",
+        "vev2/Prob023_vector100r",
+        "vev2/Prob024_hadd",
+        "vev2/Prob025_reduction",
+        "vev2/Prob026_alwaysblock1",
+        "vev2/Prob027_fadd",
+        "vev2/Prob028_m2014_q4a",
+        "vev2/Prob029_m2014_q4g",
+        "vev2/Prob030_popcount255",
+        "vev2/Prob031_dff",
+        "vev2/Prob032_vector0",
+        "vev2/Prob033_ece241_2014_q1c",
+        "vev2/Prob034_dff8",
+        "vev2/Prob035_count1to10",
+        "vev2/Prob036_ringer",
+        "vev2/Prob037_review2015_count1k",
+        "vev2/Prob038_count15",
+        "vev2/Prob039_always_if",
+        "vev2/Prob040_count10",
+        "vev2/Prob041_dff8r",
+        "vev2/Prob042_vector4",
+        "vev2/Prob043_vector5",
+        "vev2/Prob044_vectorgates",
+        "vev2/Prob046_dff8p",
+        "vev2/Prob047_dff8ar",
+        "vev2/Prob048_m2014_q4c",
+        "vev2/Prob049_m2014_q4b",
+        "vev2/Prob050_kmap1",
+        "vev2/Prob051_gates4",
+        "vev2/Prob052_gates100",
+        "vev2/Prob053_m2014_q4d",
+        "vev2/Prob054_edgedetect",
+        "vev2/Prob055_conditional",
+        "vev2/Prob056_ece241_2013_q7",
+        "vev2/Prob057_kmap2",
+        "vev2/Prob058_alwaysblock2",
+        "vev2/Prob059_wire4",
+        "vev2/Prob060_m2014_q4k",
+        "vev2/Prob061_2014_q4a",
+        "vev2/Prob064_vector3",
+        "vev2/Prob065_7420",
+        "vev2/Prob066_edgecapture",
+        "vev2/Prob067_countslow",
+        "vev2/Prob069_truthtable1",
+        "vev2/Prob071_always_casez",
+        "vev2/Prob072_thermostat",
+        "vev2/Prob073_dff16e",
+        "vev2/Prob074_ece241_2014_q4",
+        "vev2/Prob075_counter_2bc",
+        "vev2/Prob076_always_case",
+        "vev2/Prob077_wire_decl",
+        "vev2/Prob080_timer",
+        "vev2/Prob081_7458",
+        "vev2/Prob083_mt2015_q4b",
+        "vev2/Prob085_shift4",
+        "vev2/Prob087_gates",
+        "vev2/Prob090_circuit1",
+        "vev2/Prob091_2012_q2b",
+        "vev2/Prob096_review2015_fsmseq",
+        "vev2/Prob098_circuit7",
+        "vev2/Prob099_m2014_q6c",
+        "vev2/Prob100_fsm3comb",
+        "vev2/Prob101_circuit4",
+        "vev2/Prob102_circuit3",
+        "vev2/Prob103_circuit2",
+        "vev2/Prob104_mt2015_muxdff",
+        "vev2/Prob106_always_nolatches",
+        "vev2/Prob107_fsm1s",
+        "vev2/Prob109_fsm1",
+        "vev2/Prob110_fsm2",
+        "vev2/Prob111_fsm2s",
+        "vev2/Prob114_bugs_case",
+        "vev2/Prob119_fsm3",
+        "vev2/Prob120_fsm3s",
+        "vev2/Prob121_2014_q3bfsm",
+        "vev2/Prob122_kmap4",
+        "vev2/Prob123_bugs_addsubz",
+        "vev2/Prob126_circuit6",
+        "vev2/Prob128_fsm_ps2",
+        "vev2/Prob129_ece241_2013_q8",
+        "vev2/Prob130_circuit5",
+        "vev2/Prob132_always_if2",
+        "vev2/Prob138_2012_q2fsm",
+        "vev2/Prob143_fsm_onehot",
+        "vev2/Prob148_2013_q2afsm",
+        "vev2/Prob155_lemmings4"
+      ],
+      "lost_vs_first": [
+        "cvdp/cvdp_copilot_edge_detector_0001",
+        "cvdp/cvdp_copilot_nbit_swizzling_0001",
+        "rtllm/LIFObuffer",
+        "rtllm/alu"
+      ],
+      "outcomes": {
+        "chipmate_v_first": {
+          "compile_fail": 28,
+          "mismatch": 36,
+          "no_submission": 187,
+          "pass": 42,
+          "tb_incompat": 2,
+          "timeout": 2
+        },
+        "chipmate_v_lean": {
+          "compile_fail": 13,
+          "mismatch": 43,
+          "no_submission": 186,
+          "pass": 50,
+          "tb_incompat": 2,
+          "timeout": 3
+        },
+        "qwen_lean": {
+          "compile_fail": 50,
+          "mismatch": 65,
+          "no_submission": 22,
+          "pass": 153,
+          "tb_incompat": 3,
+          "timeout": 4
+        }
+      },
+      "pass_rate": {
+        "chipmate_v_first": 0.1414141414141414,
+        "chipmate_v_lean": 0.16835016835016836,
+        "qwen_lean": 0.5151515151515151
+      },
+      "passed": {
+        "chipmate_v_first": 42,
+        "chipmate_v_lean": 50,
+        "qwen_lean": 153
+      },
+      "passed_with_exact_agreement": 38,
+      "tasks": 297
+    },
+    "cvdp": {
+      "attempts": 582,
+      "exact_agreement": 27,
+      "gained": [
+        "cvdp/cvdp_copilot_axis_joiner_0001",
+        "cvdp/cvdp_copilot_caesar_cipher_0001",
+        "cvdp/cvdp_copilot_cascaded_adder_0001",
+        "cvdp/cvdp_copilot_data_width_converter_0003",
+        "cvdp/cvdp_copilot_dbi_0001",
+        "cvdp/cvdp_copilot_factorial_0001",
+        "cvdp/cvdp_copilot_matrix_multiplier_0001",
+        "cvdp/cvdp_copilot_morse_code_0001",
+        "cvdp/cvdp_copilot_perceptron_0001",
+        "cvdp/cvdp_copilot_perfect_squares_0001"
+      ],
+      "gained_vs_first": [
+        "cvdp/cvdp_copilot_8x3_priority_encoder_0001",
+        "cvdp/cvdp_copilot_axis_joiner_0001",
+        "cvdp/cvdp_copilot_binary_to_one_hot_decoder_0001",
+        "cvdp/cvdp_copilot_data_width_converter_0003",
+        "cvdp/cvdp_copilot_ethernet_packet_parser_0001",
+        "cvdp/cvdp_copilot_factorial_0001",
+        "cvdp/cvdp_copilot_hamming_code_tx_and_rx_0003",
+        "cvdp/cvdp_copilot_matrix_multiplier_0001",
+        "cvdp/cvdp_copilot_palindrome_3b_0002",
+        "cvdp/cvdp_copilot_perceptron_0001"
+      ],
+      "lost": [
+        "cvdp/cvdp_copilot_bcd_counter_0001",
+        "cvdp/cvdp_copilot_edge_detector_0001",
+        "cvdp/cvdp_copilot_filo_0005",
+        "cvdp/cvdp_copilot_fsm_seq_detector_0001",
+        "cvdp/cvdp_copilot_piso_0001",
+        "cvdp/cvdp_copilot_thermostat_0001"
+      ],
+      "lost_vs_first": [
+        "cvdp/cvdp_copilot_edge_detector_0001",
+        "cvdp/cvdp_copilot_nbit_swizzling_0001"
+      ],
+      "outcomes": {
+        "chipmate_v_first": {
+          "compile_fail": 26,
+          "mismatch": 27,
+          "no_submission": 1,
+          "pass": 20,
+          "tb_incompat": 2,
+          "timeout": 2
+        },
+        "chipmate_v_lean": {
+          "compile_fail": 11,
+          "mismatch": 34,
+          "pass": 28,
+          "tb_incompat": 2,
+          "timeout": 3
+        },
+        "qwen_lean": {
+          "compile_fail": 34,
+          "mismatch": 7,
+          "no_submission": 6,
+          "pass": 24,
+          "tb_incompat": 3,
+          "timeout": 4
+        }
+      },
+      "pass_rate": {
+        "chipmate_v_first": 0.2564102564102564,
+        "chipmate_v_lean": 0.358974358974359,
+        "qwen_lean": 0.3076923076923077
+      },
+      "passed": {
+        "chipmate_v_first": 20,
+        "chipmate_v_lean": 28,
+        "qwen_lean": 24
+      },
+      "passed_with_exact_agreement": 20,
+      "tasks": 78
+    },
+    "rtllm": {
+      "attempts": 195,
+      "exact_agreement": 20,
+      "gained": [
+        "rtllm/ROM",
+        "rtllm/adder_bcd",
+        "rtllm/div_16bit",
+        "rtllm/multi_16bit",
+        "rtllm/parallel2serial",
+        "rtllm/pe",
+        "rtllm/sequence_detector",
+        "rtllm/serial2parallel",
+        "rtllm/signal_generator",
+        "rtllm/width_8to16"
+      ],
+      "gained_vs_first": [
+        "rtllm/serial2parallel",
+        "rtllm/width_8to16"
+      ],
+      "lost": [
+        "rtllm/adder_16bit",
+        "rtllm/square_wave"
+      ],
+      "lost_vs_first": [
+        "rtllm/LIFObuffer",
+        "rtllm/alu"
+      ],
+      "outcomes": {
+        "chipmate_v_first": {
+          "compile_fail": 2,
+          "mismatch": 9,
+          "pass": 22
+        },
+        "chipmate_v_lean": {
+          "compile_fail": 2,
+          "mismatch": 9,
+          "pass": 22
+        },
+        "qwen_lean": {
+          "compile_fail": 5,
+          "mismatch": 12,
+          "no_submission": 2,
+          "pass": 14
+        }
+      },
+      "pass_rate": {
+        "chipmate_v_first": 0.6666666666666666,
+        "chipmate_v_lean": 0.6666666666666666,
+        "qwen_lean": 0.42424242424242425
+      },
+      "passed": {
+        "chipmate_v_first": 22,
+        "chipmate_v_lean": 22,
+        "qwen_lean": 14
+      },
+      "passed_with_exact_agreement": 18,
+      "tasks": 33
+    },
+    "vev2": {
+      "attempts": 1404,
+      "exact_agreement": 0,
+      "gained": [],
+      "gained_vs_first": [],
+      "lost": [
+        "vev2/Prob001_zero",
+        "vev2/Prob002_m2014_q4i",
+        "vev2/Prob003_step_one",
+        "vev2/Prob004_vector2",
+        "vev2/Prob005_notgate",
+        "vev2/Prob006_vectorr",
+        "vev2/Prob007_wire",
+        "vev2/Prob008_m2014_q4h",
+        "vev2/Prob009_popcount3",
+        "vev2/Prob010_mt2015_q4a",
+        "vev2/Prob011_norgate",
+        "vev2/Prob012_xnorgate",
+        "vev2/Prob013_m2014_q4e",
+        "vev2/Prob014_andgate",
+        "vev2/Prob015_vector1",
+        "vev2/Prob016_m2014_q4j",
+        "vev2/Prob017_mux2to1v",
+        "vev2/Prob018_mux256to1",
+        "vev2/Prob019_m2014_q4f",
+        "vev2/Prob020_mt2015_eq2",
+        "vev2/Prob022_mux2to1",
+        "vev2/Prob023_vector100r",
+        "vev2/Prob024_hadd",
+        "vev2/Prob025_reduction",
+        "vev2/Prob026_alwaysblock1",
+        "vev2/Prob027_fadd",
+        "vev2/Prob028_m2014_q4a",
+        "vev2/Prob029_m2014_q4g",
+        "vev2/Prob030_popcount255",
+        "vev2/Prob031_dff",
+        "vev2/Prob032_vector0",
+        "vev2/Prob033_ece241_2014_q1c",
+        "vev2/Prob034_dff8",
+        "vev2/Prob035_count1to10",
+        "vev2/Prob036_ringer",
+        "vev2/Prob037_review2015_count1k",
+        "vev2/Prob038_count15",
+        "vev2/Prob039_always_if",
+        "vev2/Prob040_count10",
+        "vev2/Prob041_dff8r",
+        "vev2/Prob042_vector4",
+        "vev2/Prob043_vector5",
+        "vev2/Prob044_vectorgates",
+        "vev2/Prob046_dff8p",
+        "vev2/Prob047_dff8ar",
+        "vev2/Prob048_m2014_q4c",
+        "vev2/Prob049_m2014_q4b",
+        "vev2/Prob050_kmap1",
+        "vev2/Prob051_gates4",
+        "vev2/Prob052_gates100",
+        "vev2/Prob053_m2014_q4d",
+        "vev2/Prob054_edgedetect",
+        "vev2/Prob055_conditional",
+        "vev2/Prob056_ece241_2013_q7",
+        "vev2/Prob057_kmap2",
+        "vev2/Prob058_alwaysblock2",
+        "vev2/Prob059_wire4",
+        "vev2/Prob060_m2014_q4k",
+        "vev2/Prob061_2014_q4a",
+        "vev2/Prob064_vector3",
+        "vev2/Prob065_7420",
+        "vev2/Prob066_edgecapture",
+        "vev2/Prob067_countslow",
+        "vev2/Prob069_truthtable1",
+        "vev2/Prob071_always_casez",
+        "vev2/Prob072_thermostat",
+        "vev2/Prob073_dff16e",
+        "vev2/Prob074_ece241_2014_q4",
+        "vev2/Prob075_counter_2bc",
+        "vev2/Prob076_always_case",
+        "vev2/Prob077_wire_decl",
+        "vev2/Prob080_timer",
+        "vev2/Prob081_7458",
+        "vev2/Prob083_mt2015_q4b",
+        "vev2/Prob085_shift4",
+        "vev2/Prob087_gates",
+        "vev2/Prob090_circuit1",
+        "vev2/Prob091_2012_q2b",
+        "vev2/Prob096_review2015_fsmseq",
+        "vev2/Prob098_circuit7",
+        "vev2/Prob099_m2014_q6c",
+        "vev2/Prob100_fsm3comb",
+        "vev2/Prob101_circuit4",
+        "vev2/Prob102_circuit3",
+        "vev2/Prob103_circuit2",
+        "vev2/Prob104_mt2015_muxdff",
+        "vev2/Prob106_always_nolatches",
+        "vev2/Prob107_fsm1s",
+        "vev2/Prob109_fsm1",
+        "vev2/Prob110_fsm2",
+        "vev2/Prob111_fsm2s",
+        "vev2/Prob114_bugs_case",
+        "vev2/Prob119_fsm3",
+        "vev2/Prob120_fsm3s",
+        "vev2/Prob121_2014_q3bfsm",
+        "vev2/Prob122_kmap4",
+        "vev2/Prob123_bugs_addsubz",
+        "vev2/Prob126_circuit6",
+        "vev2/Prob128_fsm_ps2",
+        "vev2/Prob129_ece241_2013_q8",
+        "vev2/Prob130_circuit5",
+        "vev2/Prob132_always_if2",
+        "vev2/Prob138_2012_q2fsm",
+        "vev2/Prob143_fsm_onehot",
+        "vev2/Prob148_2013_q2afsm",
+        "vev2/Prob155_lemmings4"
+      ],
+      "lost_vs_first": [],
+      "outcomes": {
+        "chipmate_v_first": {
+          "no_submission": 156
+        },
+        "chipmate_v_lean": {
+          "no_submission": 156
+        },
+        "qwen_lean": {
+          "compile_fail": 9,
+          "mismatch": 35,
+          "no_submission": 6,
+          "pass": 106
+        }
+      },
+      "pass_rate": {
+        "chipmate_v_first": 0.0,
+        "chipmate_v_lean": 0.0,
+        "qwen_lean": 0.6794871794871795
+      },
+      "passed": {
+        "chipmate_v_first": 0,
+        "chipmate_v_lean": 0,
+        "qwen_lean": 106
+      },
+      "passed_with_exact_agreement": 0,
+      "tasks": 156
+    }
+  },
+  "tasks_sha256": "1e0f3163e634f28dabaf81d0a681b8b92ec00ea34facb869377346831441e952"
+}
