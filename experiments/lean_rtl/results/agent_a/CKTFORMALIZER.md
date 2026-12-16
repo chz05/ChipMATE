@@ -52,8 +52,11 @@ For example, a review can be as small as this.
 ```text
 Read the public specification, port declarations and your current Lean implementation.
 Check the selected input for each mux value, clock edge, reset polarity and priority,
-widths, bit order and the cycle when each output becomes valid. If the specification
-requires a handshake, name a reachable state that can assert it. Ignore inapplicable checks.
+widths, bit order and the cycle when each output becomes valid. Ignore inapplicable checks.
+For every event the specification requires, explain when the current Lean code can
+produce it (for example, done or valid asserting, ready becoming active, or an output
+clock toggling). If a required event can never happen, fix the logic. A long wait
+alone is not evidence of an error.
 If the public specification leaves the relevant behavior open, return UNKNOWN.
 If you find no specific contradiction, return KEEP.
 For FIX, give one concrete input or short cycle trace, state what the specification
