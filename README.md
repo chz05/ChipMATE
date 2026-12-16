@@ -51,6 +51,10 @@ The API baseline rows in Table 1 (GPT/Claude/DeepSeek/CodeV-R1) are **single-pas
 
 Each BF16 model generated Lean from the hardware specification using [Sparkle 0.2.2](https://github.com/Verilean/sparkle/tree/b50e1bbdd64a9a04795e3b9975c0ee7985616fa5). Sparkle exported SystemVerilog for functional simulation. The following experiments use the same four suites and the original functional tests.
 
+### VerilogEval pilot · 24 tasks
+
+[Independent Lean checks and specification rewrites](experiments/lean_rtl/results/property_pilot/README.md) compare Goedel-Prover-V3 BF16 on 12 combinational and 12 clocked tasks. The pilot uses a separate subset and scoring protocol. Full-suite results follow below.
+
 ### Agent with specification review · up to ten calls
 
 Each model starts with its own saved first answer. It can repair failed builds or restart after a repeated error. If budget remains after the first successful build, the model reviews the Lean circuit against the public specification once. Only a complete correction that passes the build checks can replace the original candidate. Each task contributes at most one final design to the functional score.

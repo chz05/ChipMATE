@@ -1,0 +1,131 @@
+{
+  "totals": {
+    "matched": 163,
+    "mismatched": 35,
+    "unknown": 1,
+    "usable_tasks": 21,
+    "mistaken_tasks": 8,
+    "rewritten_tasks": 24,
+    "actual_calls": 238,
+    "actual_output_tokens": 75953
+  },
+  "metrics": {
+    "original": {
+      "rate": 0.4583333333333333,
+      "comb": 0.5,
+      "seq": 0.4166666666666667,
+      "submitted": 22,
+      "calls": 33,
+      "output_tokens": 12430,
+      "gained": [],
+      "lost": []
+    },
+    "original_gate": {
+      "rate": 0.4166666666666667,
+      "comb": 0.5,
+      "seq": 0.3333333333333333,
+      "submitted": 10,
+      "calls": 108,
+      "output_tokens": 42963,
+      "gained": [
+        "Prob055_conditional"
+      ],
+      "lost": [
+        "Prob051_gates4",
+        "Prob111_fsm2s"
+      ]
+    },
+    "clean": {
+      "rate": 0.5416666666666666,
+      "comb": 0.6666666666666666,
+      "seq": 0.4166666666666667,
+      "submitted": 22,
+      "calls": 35,
+      "output_tokens": 12363,
+      "gained": [
+        "Prob044_vectorgates",
+        "Prob087_gates"
+      ],
+      "lost": []
+    },
+    "structured": {
+      "rate": 0.6666666666666666,
+      "comb": 0.75,
+      "seq": 0.5833333333333334,
+      "submitted": 23,
+      "calls": 58,
+      "output_tokens": 16895,
+      "gained": [
+        "Prob016_m2014_q4j",
+        "Prob044_vectorgates",
+        "Prob067_countslow",
+        "Prob087_gates",
+        "Prob107_fsm1s"
+      ],
+      "lost": []
+    },
+    "structured_gate": {
+      "rate": 0.5,
+      "comb": 0.5833333333333334,
+      "seq": 0.4166666666666667,
+      "submitted": 12,
+      "calls": 133,
+      "output_tokens": 47649,
+      "gained": [
+        "Prob054_edgedetect",
+        "Prob055_conditional"
+      ],
+      "lost": [
+        "Prob016_m2014_q4j",
+        "Prob044_vectorgates",
+        "Prob051_gates4",
+        "Prob067_countslow",
+        "Prob107_fsm1s",
+        "Prob111_fsm2s"
+      ]
+    },
+    "original_fallback": {
+      "rate": 0.5,
+      "comb": 0.5833333333333334,
+      "seq": 0.4166666666666667,
+      "submitted": 22,
+      "calls": 108,
+      "output_tokens": 42963,
+      "gained": [
+        "Prob055_conditional"
+      ],
+      "lost": []
+    },
+    "structured_fallback": {
+      "rate": 0.75,
+      "comb": 0.8333333333333334,
+      "seq": 0.6666666666666666,
+      "submitted": 23,
+      "calls": 133,
+      "output_tokens": 47649,
+      "gained": [
+        "Prob054_edgedetect",
+        "Prob055_conditional"
+      ],
+      "lost": []
+    }
+  },
+  "feedback": {
+    "original": {
+      "messages": 32,
+      "matched": 16,
+      "messages_with_supported_target": 8,
+      "rtl_matched": 55,
+      "mismatched": 38,
+      "unknown": 1
+    },
+    "structured": {
+      "messages": 33,
+      "matched": 18,
+      "messages_with_supported_target": 9,
+      "rtl_matched": 57,
+      "mismatched": 35,
+      "unknown": 4
+    }
+  }
+}
