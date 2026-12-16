@@ -1,0 +1,28 @@
+{
+  "control": {
+    "wrong_inputs": 1,
+    "rounds": 1,
+    "stop": "random_match"
+  },
+  "proof": {
+    "wrong_inputs": 0,
+    "rounds": 2,
+    "stop": "proved_and_matched"
+  },
+  "example": {
+    "inputs": {
+      "x": 65535
+    },
+    "reference": {
+      "y": 0
+    },
+    "contract": {
+      "y": 65535
+    },
+    "rtl": {
+      "y": 0
+    },
+    "new_input": true
+  },
+  "random_agreement": 1.0
+}

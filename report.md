@@ -52,3 +52,9 @@ Lean 组比首个候选高 **12.46 个百分点**。相对 Python，新增通过
 - **下一轮固定参考模型。** 让同一个模型分别写 Python 和 Lean，固定候选和预算，用多组随机种子复测。
 
 [逐题结果](experiments/lean_rtl/results/agent_study/tasks.csv) · [失败统计](experiments/lean_rtl/results/agent_study/diagnostics.json) · [评分与复现](experiments/lean_rtl/AGENT_STUDY.md)
+
+## 5. 加入定理证明和反例反馈的小实验
+
+从 VerilogEval V2 抽取 24 道组合逻辑题。在 ChipMATE 测试台上，上一版 Verilog + Lean 通过率为 **91.67%**。换成定宽 `BitVec` 参考函数后为 **79.17%**，再加 Lean 证明和反例反馈仍为 **79.17%**。两组通过的题目完全相同，加入证明后模型调用量增加了 28.75%。这组结果单列，不并入四套综合成绩。
+
+Lean 可以证明两份函数在所有输入上等价，但生成的数学规格本身也会错。提交后对照参考电路，17 个反例输入中有 8 个的规格预测错误。另有一题确实找出了随机测试漏掉的电路错误，修复失败后却回退到了原设计。建议先保留上一版，优先改进规格交叉检查和回退时的候选选择。[实验细节与逐题记录](experiments/lean_rtl/results/proof_pilot/README.md)

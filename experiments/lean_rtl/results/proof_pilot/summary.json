@@ -1,0 +1,62 @@
+{
+  "chipmate": {
+    "accepted_but_failed": [],
+    "gained": [],
+    "lost": [],
+    "passed": {
+      "control": 19,
+      "historical": 22,
+      "proof": 19
+    }
+  },
+  "digests": {
+    "frozen.json": "bbcd318c5d454af2c6d9a9a68f137760c7bb877110fb1a72ec1bbb602af8bf31",
+    "manifest.json": "81d2718e728042904cde91564ba07f84abd8932b3efd89e0357ec85c860c2123",
+    "scores.json": "c450c492b717bf5c37258df5f800b7dbb80e0b8c8e62cf1c6b2e8bc5820500e1",
+    "scoring.json": "d5562f4a30eb6c3c3a4a21acda19a0b01ffe8cb51102d5f8ea09d23919445949",
+    "tasks.csv": "6bc06ccf728c99d5cf6c165bbe45a34b9fb73eb3ea6ead508682e02e83e1a84c",
+    "traces.json": "30e42b43e25e340b4afd00f2ecca93002291b493a1a9e8001738d7744f8f6bbb"
+  },
+  "fresh_requests": {
+    "L": 198,
+    "L_length": 19,
+    "Q": 93,
+    "Q_length": 61
+  },
+  "logical_calls": {
+    "control": 240,
+    "proof": 309
+  },
+  "task_counts": {
+    "accepted": 13,
+    "changed": 4,
+    "changed_after_feedback": 4,
+    "contract": 21,
+    "counterexample": 9,
+    "feedback_turns": 8,
+    "proved": 14,
+    "unknown": 0,
+    "unseen": 3
+  },
+  "tasks": 24,
+  "totals": {
+    "contract_calls": 33,
+    "counterexample": 42,
+    "feedback_turns": 15,
+    "new_requests": 291,
+    "proved": 32,
+    "unchecked": 64,
+    "unknown": 0,
+    "witnesses": 17
+  },
+  "verilogeval": {
+    "accepted_but_failed": [],
+    "gained": [],
+    "lost": [],
+    "passed": {
+      "control": 19,
+      "historical": 23,
+      "proof": 19
+    }
+  }
+}
