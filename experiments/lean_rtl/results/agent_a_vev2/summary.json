@@ -1,0 +1,114 @@
+{
+  "tasks": 156,
+  "no_feedback": [
+    {
+      "round": 1,
+      "new_calls": 156,
+      "total_calls": 156,
+      "output_tokens": 50834,
+      "rtl": 104,
+      "rtl_rate": 0.6666666666666666,
+      "passed": 54,
+      "functional_rate": 0.34615384615384615
+    },
+    {
+      "round": 2,
+      "new_calls": 52,
+      "total_calls": 208,
+      "output_tokens": 83562,
+      "rtl": 125,
+      "rtl_rate": 0.8012820512820513,
+      "passed": 60,
+      "functional_rate": 0.38461538461538464
+    },
+    {
+      "round": 3,
+      "new_calls": 31,
+      "total_calls": 239,
+      "output_tokens": 103654,
+      "rtl": 134,
+      "rtl_rate": 0.8589743589743589,
+      "passed": 63,
+      "functional_rate": 0.40384615384615385
+    },
+    {
+      "round": 4,
+      "new_calls": 22,
+      "total_calls": 261,
+      "output_tokens": 137402,
+      "rtl": 138,
+      "rtl_rate": 0.8846153846153846,
+      "passed": 63,
+      "functional_rate": 0.40384615384615385
+    },
+    {
+      "round": 5,
+      "new_calls": 18,
+      "total_calls": 279,
+      "output_tokens": 176802,
+      "rtl": 139,
+      "rtl_rate": 0.8910256410256411,
+      "passed": 63,
+      "functional_rate": 0.40384615384615385
+    }
+  ],
+  "agent_a": [
+    {
+      "round": 1,
+      "new_calls": 156,
+      "total_calls": 156,
+      "output_tokens": 50834,
+      "rtl": 104,
+      "rtl_rate": 0.6666666666666666,
+      "passed": 54,
+      "functional_rate": 0.34615384615384615
+    },
+    {
+      "round": 2,
+      "new_calls": 52,
+      "total_calls": 208,
+      "output_tokens": 71361,
+      "rtl": 132,
+      "rtl_rate": 0.8461538461538461,
+      "passed": 61,
+      "functional_rate": 0.391025641025641
+    },
+    {
+      "round": 3,
+      "new_calls": 24,
+      "total_calls": 232,
+      "output_tokens": 79536,
+      "rtl": 136,
+      "rtl_rate": 0.8717948717948718,
+      "passed": 62,
+      "functional_rate": 0.3974358974358974
+    },
+    {
+      "round": 4,
+      "new_calls": 20,
+      "total_calls": 252,
+      "output_tokens": 94070,
+      "rtl": 142,
+      "rtl_rate": 0.9102564102564102,
+      "passed": 62,
+      "functional_rate": 0.3974358974358974
+    },
+    {
+      "round": 5,
+      "new_calls": 14,
+      "total_calls": 266,
+      "output_tokens": 111480,
+      "rtl": 143,
+      "rtl_rate": 0.9166666666666666,
+      "passed": 62,
+      "functional_rate": 0.3974358974358974
+    }
+  ],
+  "gained": [
+    "Prob071_always_casez"
+  ],
+  "lost": [
+    "Prob065_7420",
+    "Prob085_shift4"
+  ]
+}
