@@ -1,0 +1,168 @@
+{
+  "functional_verdicts": {
+    "extended": {
+      "compile_fail": 3,
+      "mismatch": 148,
+      "no_submission": 29,
+      "pass": 106,
+      "tb_incompat": 4,
+      "timeout": 7
+    },
+    "first": {
+      "compile_fail": 68,
+      "mismatch": 25,
+      "no_submission": 88,
+      "pass": 116
+    },
+    "lean": {
+      "compile_fail": 50,
+      "mismatch": 65,
+      "no_submission": 22,
+      "pass": 153,
+      "tb_incompat": 3,
+      "timeout": 4
+    },
+    "plan": {
+      "compile_fail": 1,
+      "mismatch": 143,
+      "no_submission": 33,
+      "pass": 112,
+      "tb_incompat": 3,
+      "timeout": 5
+    },
+    "python": {
+      "compile_fail": 51,
+      "mismatch": 63,
+      "no_submission": 29,
+      "pass": 148,
+      "tb_incompat": 2,
+      "timeout": 4
+    }
+  },
+  "generation": {
+    "calls": 6561,
+    "first": {
+      "missing_with_truncated_output": 85,
+      "no_design": 88,
+      "v_calls": 891,
+      "v_tokens": 2305476,
+      "v_truncated": 395
+    },
+    "lean": {
+      "all_zero": 72,
+      "benchmark_given_perfect_agreement": {
+        "compile_fail": 2,
+        "mismatch": 23,
+        "pass": 138,
+        "tb_incompat": 1,
+        "timeout": 1
+      },
+      "benchmark_without_perfect_agreement": {
+        "compile_fail": 48,
+        "mismatch": 42,
+        "no_submission": 22,
+        "pass": 15,
+        "tb_incompat": 2,
+        "timeout": 3
+      },
+      "compared_pairs": 539,
+      "no_design": 22,
+      "no_reference_success": 71,
+      "perfect": 165,
+      "r_calls": 1815,
+      "r_empty": 180,
+      "r_failed": 87,
+      "r_tokens": 3168560,
+      "r_truncated": 505,
+      "rounds_used": {
+        "1": 130,
+        "2": 26,
+        "3": 141
+      },
+      "turns": 605,
+      "v_calls": 924,
+      "v_empty": 684,
+      "v_failed": 443,
+      "v_tokens": 3270602,
+      "v_truncated": 688
+    },
+    "python": {
+      "all_zero": 87,
+      "benchmark_given_perfect_agreement": {
+        "compile_fail": 1,
+        "mismatch": 20,
+        "pass": 128,
+        "tb_incompat": 1
+      },
+      "benchmark_without_perfect_agreement": {
+        "compile_fail": 50,
+        "mismatch": 43,
+        "no_submission": 29,
+        "pass": 20,
+        "tb_incompat": 1,
+        "timeout": 4
+      },
+      "compared_pairs": 496,
+      "no_design": 29,
+      "no_reference_success": 84,
+      "perfect": 150,
+      "r_calls": 1911,
+      "r_empty": 511,
+      "r_failed": 84,
+      "r_tokens": 5567681,
+      "r_truncated": 997,
+      "rounds_used": {
+        "1": 118,
+        "2": 18,
+        "3": 161
+      },
+      "turns": 637,
+      "v_calls": 1020,
+      "v_empty": 727,
+      "v_failed": 389,
+      "v_tokens": 3582784,
+      "v_truncated": 725
+    },
+    "roles": {
+      "lean": "L",
+      "python": "Q",
+      "verilog": "Q"
+    },
+    "tasks": 297,
+    "tokens": 17895103,
+    "trace_sha256": "760bd3a0f57afeda9a866ab9d639f43f683e2628958a56f8b5ee6eed1668da94"
+  },
+  "pairs": {
+    "first_to_lean": {
+      "exact_p": 7.839844329282641e-10,
+      "gained": 39,
+      "identical_submissions": 101,
+      "lost": 2
+    },
+    "first_to_python": {
+      "exact_p": 4.4337048166198656e-07,
+      "gained": 37,
+      "identical_submissions": 98,
+      "lost": 5
+    },
+    "python_to_lean": {
+      "exact_p": 0.42435622215270996,
+      "gained": 15,
+      "identical_submissions": 101,
+      "lost": 10
+    }
+  },
+  "plan": {
+    "calls": 2004,
+    "changed_after_review": 23,
+    "stop": {
+      "build_limit": 33,
+      "fix_build_failed": 36,
+      "invalid": 149,
+      "keep": 26,
+      "repeated_design": 49,
+      "review_limit": 3,
+      "unknown": 1
+    }
+  }
+}

@@ -1,0 +1,54 @@
+# Lean 在电路生成和验证里能做什么？
+
+**本轮最高通过率是 51.52%。** 用 ChipMATE 模板让 Qwen3.5-9B 写 Verilog，再让 Goedel-Prover-V3 写 Lean 行为模型交叉检查。换成 Python 参考端时为 49.83%。目前更值得继续试的是让 Lean 辅助验证。
+
+四套共 297 题，每题等权。只在确定提交后用 benchmark 评分，缺交、超时都算失败。下表报告功能仿真通过率。
+
+## 1. 先让 Goedel 直接写 Lean 电路
+
+Goedel-Prover-V3 BF16 读题面和端口，生成 Lean 电路，编译器再导出 Verilog。每题独立采样五次。**pass@1** 只看第一次，**pass@5** 看五次里是否至少有一次通过。
+
+| 编译器与提示设置 | pass@1 | pass@5 |
+|---|---:|---:|
+| [CKTLean](experiments/lean_rtl/results/bf16_all/samples.csv)，4,096 token | 20.20% | 32.32% |
+| [Sparkle](experiments/lean_rtl/results/sparkle/README.md)，4,096 token | 17.17% | 28.28% |
+| [Sparkle 加四个教程示例](experiments/lean_rtl/results/sparkle_tutorial_8192/README.md)，8,192 token | 22.22% | 35.02% |
+
+切换到 Sparkle 后分数先降，加入教程并提高上限后回升。后两个改动一起做，无法拆分各自贡献。
+
+## 2. 加入反馈，让 Agent 自己选一份提交
+
+各版都用 Goedel 和 Sparkle。每题只交一份设计，修复时看不到 benchmark 判定。表内次数是每题模型调用上限。
+
+| 版本 | 做了什么 | 综合通过率 |
+|---|---|---:|
+| [编译反馈](experiments/lean_rtl/results/agent_a/README.md) · 5 次 | 修类型、位宽和接口，首次成功导出即停 | 28.28% |
+| [规格自检](experiments/lean_rtl/results/agent_review/README.md) · 10 次 | 对照题面推演时序，有具体反例才修改 | 30.30% |
+| [数学规格](experiments/lean_rtl/results/property_all/README.md) · 10 次 | 把题面改写为状态和输出关系，独立生成断言，用反例修复 | 32.66% |
+| [扩展修复](experiments/lean_rtl/results/property_budget/README.md) · 20 次 | 给构建失败和断言失败的题更多重试机会 | 35.69% |
+| [架构规划与联合复核](experiments/lean_rtl/AGENT_STUDY.md) · 20 次 | 先规划寄存器和状态转移，再一起检查 Lean 与导出的 RTL，修复未获确认就回退 | **37.71%** |
+
+最新版比仅用编译反馈高 **9.43 个百分点**。各版同时改变了流程和调用预算。单看 VerilogEval，联合复核前为 53.21%，复核后为 52.56%，说明复核也会改坏正确设计。
+
+## 3. 改让 Lean 做参考端
+
+两组共用首轮 Verilog 和随机输入。每轮三对候选，每对比较 1,000 组输入。完全一致就停，否则把差异反馈给双方。最多三轮，优先选一致率最高的设计。
+
+**本次使用 ChipMATE 的提示模板和选择规则。** 因微调权重受限，Verilog 和 Python 都由 Qwen3.5-9B 生成，Lean 由 Goedel-Prover-V3 BF16 生成。这里的 Lean 程序逐拍计算预期输出，不再转成 Verilog。
+
+| 最终提交 | VerilogEval V2 | RTLLM V2 | ChipBench-SC | CVDP | 综合 |
+|---|---:|---:|---:|---:|---:|
+| Goedel 写 Lean 电路，Sparkle 导出 | 52.56% | 27.27% | 13.33% | 21.79% | 37.71% |
+| 首个 Verilog 候选 | 57.69% | 33.33% | 23.33% | 10.26% | 39.06% |
+| Verilog + Python 参考端 | 65.38% | **45.45%** | **33.33%** | 26.92% | 49.83% |
+| Verilog + Lean 参考端 | **67.95%** | 42.42% | 30.00% | **30.77%** | **51.52%** |
+
+Lean 组比首个候选高 **12.46 个百分点**。相对 Python，新增通过 15 题、失去 10 题，净增 5 题（**1.68 个百分点**，按未舍入数据计算）。两套上升、两套下降。参考端语言和模型同时换了，每题只跑一条轨迹，尚无足够证据说明 Lean 稳定占优（配对检验 p = 0.42）。
+
+## 4. 最值得优化的地方
+
+- **先提高测试覆盖。** Lean 和 Verilog 在 1,000 组输入上完全一致的 165 题中，仍有 27 题没通过 benchmark。优先补复位切换、位宽边界和跨周期延迟检查，保留修复前的版本。
+- **按任务处理输出问题。** Sparkle 教程版 1,485 次生成中有 736 次表达式或编译失败，仅 8 次触及上限，适合先约束类型和位宽。直接写 Verilog 时，首个候选缺交的 88 题里有 85 题触及 4,096 token 上限，值得测试缩短解释或提高上限。
+- **下一轮固定参考模型。** 让同一个模型分别写 Python 和 Lean，固定候选和预算，用多组随机种子复测。
+
+[逐题结果](experiments/lean_rtl/results/agent_study/tasks.csv) · [失败统计](experiments/lean_rtl/results/agent_study/diagnostics.json) · [评分与复现](experiments/lean_rtl/AGENT_STUDY.md)
