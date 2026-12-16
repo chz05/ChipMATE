@@ -1,6 +1,6 @@
 # Lean to RTL evaluation
 
-[Sparkle results](results/sparkle/README.md) · [Dataset sources and revisions](DATA.md) · [Historical CKTLean results](results/MODELS.md)
+[Tutorial results · 8,192 tokens](results/sparkle_tutorial_8192/README.md) · [Sparkle baseline · 4,096 tokens](results/sparkle/README.md) · [Dataset sources and revisions](DATA.md) · [Historical CKTLean results](results/MODELS.md)
 
 Each model implements digital circuits from natural-language specifications. The evaluator gives the model the public task, port declaration, and a fixed guide to supported Sparkle operations. It withholds reference implementations and tests. [Sparkle 0.2.2](https://github.com/Verilean/sparkle/tree/b50e1bbdd64a9a04795e3b9975c0ee7985616fa5) on Lean 4.36.0 exports the accepted circuits as SystemVerilog. A fixed adapter connects each exported module to the requested ports for simulation with Icarus Verilog.
 
@@ -10,7 +10,7 @@ Functional simulation is the primary metric. ChipBench-SC also has a separate st
 
 ### Tutorial examples and output budget
 
-New Sparkle runs allow 8,192 output tokens and include [four worked examples](sparkle_tutorial.py). The [published results](results/sparkle/README.md) used the original guide alone and a 4,096-token limit. To reproduce those inputs, use `--no-tutorial --max-tokens 4096`.
+The [tutorial run](results/sparkle_tutorial_8192/README.md) allows 8,192 output tokens and includes [four worked examples](sparkle_tutorial.py). The [baseline](results/sparkle/README.md) used the original guide alone and a 4,096-token limit. To reproduce the baseline inputs, use `--no-tutorial --max-tokens 4096`.
 
 We adapted the [slicing and packing operations](https://github.com/Verilean/sparkle/blob/b50e1bbdd64a9a04795e3b9975c0ee7985616fa5/docs/Tutorial.md#L926-L940), [four-operation ALU](https://github.com/Verilean/sparkle/blob/b50e1bbdd64a9a04795e3b9975c0ee7985616fa5/docs/tutorial/md/Ch04_Modules.md#L150-L165), [pipelined multiply-add](https://github.com/Verilean/sparkle/blob/b50e1bbdd64a9a04795e3b9975c0ee7985616fa5/docs/Tutorial.md#L499-L511) and [enabled counter with an odd flag](https://github.com/Verilean/sparkle/blob/b50e1bbdd64a9a04795e3b9975c0ee7985616fa5/docs/Tutorial.md#L84-L94) from Sparkle's [Apache-2.0](LICENSE.sparkle) tutorials. All four examples use the same restricted function-body format as the tasks. We packed record fields into a single bit vector and added an explicit synchronous reset to the counter. Each prompt includes the same examples, independently of the task. The tests compile and simulate each body against a separate RTL reference.
 
@@ -24,6 +24,7 @@ From this directory, use Python 3.11 or newer.
 
 ```bash
 python3 results/sparkle/scores.py --check
+python3 results/sparkle_tutorial_8192/scores.py --check
 ```
 
 Published files exclude weights, raw prompts, generated code, third-party test data, credentials and machine logs. Full local runs keep those experiment artifacts separate from the archive. In local summaries, `first_passed` counts tasks solved with seed 0 and `solved` counts tasks solved within five attempts. The diagnostic field `passed_samples` counts successful generations across all seeds.

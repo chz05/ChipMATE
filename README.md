@@ -53,6 +53,29 @@ Each BF16 model generated Lean from the hardware specification using [Sparkle 0.
 
 **Pass@1** uses the first attempt (seed 0). **Pass@5** counts a task if any of the five attempts passes. Both percentages use all tasks in the benchmark, including those with invalid answers, compilation failures or timeouts.
 
+### Sparkle with tutorial examples · 8,192 output tokens
+
+This run adds [four worked examples](experiments/lean_rtl/sparkle_tutorial.py) and doubles the output limit. All four models generated fresh answers to the same 297 tasks. The [comparison and run details](experiments/lean_rtl/results/sparkle_tutorial_8192/README.md) cover both changes together.
+
+<!-- sparkle-tutorial-results -->
+
+| Model | Metric | VerilogEval V2 | RTLLM V2 | ChipBench-SC | CVDP cid003 |
+|---|---|---:|---:|---:|---:|
+| [Goedel-Prover-V3 BF16](experiments/lean_rtl/results/sparkle_tutorial_8192/goedel.csv) | pass@1 | 34.62% | 12.12% | 6.67% | 7.69% |
+|  | pass@5 | 51.28% | 21.21% | 10.00% | 17.95% |
+| [Pythagoras-Prover-32B BF16](experiments/lean_rtl/results/sparkle_tutorial_8192/pythagoras.csv) | pass@1 | 20.51% | 12.12% | 3.33% | 5.13% |
+|  | pass@5 | 36.54% | 12.12% | 6.67% | 10.26% |
+| [Seed-Coder-8B-Instruct BF16](experiments/lean_rtl/results/sparkle_tutorial_8192/seed_coder.csv) | pass@1 | 18.59% | 3.03% | 3.33% | 1.28% |
+|  | pass@5 | 25.64% | 6.06% | 3.33% | 5.13% |
+| [OProver-32B BF16](experiments/lean_rtl/results/sparkle_tutorial_8192/oprover.csv) | pass@1 | 9.62% | 0.00% | 3.33% | 2.56% |
+|  | pass@5 | 25.00% | 3.03% | 3.33% | 6.41% |
+
+<!-- sparkle-tutorial-results -->
+
+### Sparkle baseline · 4,096 output tokens
+
+This run used the original guide without the four additional examples.
+
 <!-- sparkle-results -->
 
 | Model | Metric | VerilogEval V2 | RTLLM V2 | ChipBench-SC | CVDP cid003 |
@@ -68,7 +91,7 @@ Each BF16 model generated Lean from the hardware specification using [Sparkle 0.
 
 <!-- sparkle-results -->
 
-The evaluator accepts a repeated function declaration only when it exactly matches the supplied signature. CVDP uses the supplied cocotb tests, which can miss incorrect outputs. See [scores and limitations](experiments/lean_rtl/results/sparkle/README.md), [dataset selection](experiments/lean_rtl/DATA.md), [reproduction instructions](experiments/lean_rtl/README.md) and the [historical CKTLean comparison](experiments/lean_rtl/results/MODELS.md).
+Both runs accept a repeated function declaration only when it exactly matches the supplied signature. CVDP uses the supplied cocotb tests, which can miss incorrect outputs. See [baseline scores and shared limitations](experiments/lean_rtl/results/sparkle/README.md), [dataset selection](experiments/lean_rtl/DATA.md), [reproduction instructions](experiments/lean_rtl/README.md) and the [historical CKTLean comparison](experiments/lean_rtl/results/MODELS.md).
 
 ## Install
 
