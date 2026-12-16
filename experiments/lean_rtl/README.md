@@ -1,6 +1,6 @@
 # Lean to RTL evaluation
 
-[Agent A compiler feedback](results/agent_a/README.md) · [Tutorial results · 8,192 tokens](results/sparkle_tutorial_8192/README.md) · [Sparkle baseline · 4,096 tokens](results/sparkle/README.md) · [Dataset sources and revisions](DATA.md) · [Historical CKTLean results](results/MODELS.md)
+[Math specifications and independent Lean checks](results/property_all/README.md) · [Specification review](results/agent_review/README.md) · [Agent A compiler feedback](results/agent_a/README.md) · [Tutorial results · 8,192 tokens](results/sparkle_tutorial_8192/README.md) · [Sparkle baseline · 4,096 tokens](results/sparkle/README.md) · [Dataset sources and revisions](DATA.md) · [Historical CKTLean results](results/MODELS.md)
 
 Each model implements digital circuits from natural-language specifications. The evaluator gives the model the public task, port declaration, and a fixed guide to supported Sparkle operations. It withholds reference implementations and tests. [Sparkle 0.2.2](https://github.com/Verilean/sparkle/tree/b50e1bbdd64a9a04795e3b9975c0ee7985616fa5) on Lean 4.36.0 exports the accepted circuits as SystemVerilog. A fixed adapter connects each exported module to the requested ports for simulation with Icarus Verilog.
 

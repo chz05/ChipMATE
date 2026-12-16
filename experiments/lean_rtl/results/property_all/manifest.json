@@ -1,0 +1,112 @@
+{
+  "protocol": {
+    "baseline_sha256": "f85daaf56bcaa1931c192c9c041175516ca40ebed8bdcda2a2183661a0a8ad62",
+    "models": {
+      "goedel": {
+        "precision": "bf16",
+        "repository": "PrincetonPLI/Goedel-Prover-V3",
+        "revision": "a3c768ef80fa584bee63777bc68eecaf6c0858ca"
+      },
+      "pythagoras": {
+        "precision": "bf16",
+        "repository": "Pythagoras-LM/Pythagoras-Prover-32B",
+        "revision": "de862fe8358461b5b90e95d25609929d4ff6ef9d"
+      },
+      "seed_coder": {
+        "precision": "bf16",
+        "repository": "ByteDance-Seed/Seed-Coder-8B-Instruct",
+        "revision": "1c5af72afa21c22c9272a0b60a3a404195e88fcd"
+      },
+      "oprover": {
+        "precision": "bf16",
+        "repository": "m-a-p/OProver-32B",
+        "revision": "81410928f35c5164ba3e5d565149f0d0a06ec5b9"
+      }
+    },
+    "max_calls": 10,
+    "params": {
+      "max_tokens": 8192,
+      "top_p": 0.95,
+      "top_k": 20,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    },
+    "temperature": 1.0,
+    "chipbench_revision": "d9354fb0d73390eeb5c98c3d40056ea8a43d17f7",
+    "structure_seed": 9,
+    "property_seeds": [
+      7,
+      8
+    ],
+    "design_seeds": [
+      0,
+      1,
+      2
+    ],
+    "repair_seeds": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "selection": "verified_else_first",
+    "timing": "hold_each_input_through_edge",
+    "compiler": {
+      "compiler": "Verilean/sparkle",
+      "compiler_version": "0.2.2",
+      "revision": "b50e1bbdd64a9a04795e3b9975c0ee7985616fa5",
+      "lean": "4.36.0",
+      "exact_signature": true
+    }
+  },
+  "inputs_sha256": "02056732349b8f258c1d77c1d62ab9c396cd7d4647bfb1b794d2ddcdc8ab3777",
+  "scoring_sha256": "9dd6f5381ef94387dc2c670fcc19c82b6ad12039c108cfbc9b9714e6b2795584",
+  "hashes": {
+    "goedel": {
+      "manifest": "5054b3230ee9784eda5fab1405b57a0fcc498e109ae14001dcd3a22615f9bb94",
+      "frozen": "30ee3da8cfa38df67b7eab6ded450817137876d7f2af82eb41991b4ffcebbf60",
+      "scores": "b47a81317365a6c86125408838f15acf588cde852d56fb94af7b0be9c397260c"
+    },
+    "pythagoras": {
+      "manifest": "1ace9551ed43d8fac06468d16545b711a4edd06df9807543bb6dfc7582a9493e",
+      "frozen": "0110b7d37467cb1861082a61836e67281c5095173a00d3631e9ee432c35445af",
+      "scores": "824a8e7f17eca06a8b869fdfa83ce2fb2577519896535070ddcffd4f3f6a69ae"
+    },
+    "seed_coder": {
+      "manifest": "010f483825e0ff1b9de183c003a75fc5cfaa7a8a8ed0a3b75d0d76a26473acfa",
+      "frozen": "7a8fc084a200ee116b2b876fd24eb6eb346125d676dd42de1c05b760c17738f8",
+      "scores": "234a7f344a01d6c914b50a30cd88b4e40af797a22883d8378e1da55adcad32e6"
+    },
+    "oprover": {
+      "manifest": "b65aeb1fd8f3385c26dce4f3b1f7f1401d2d0e582b30b8aead5aaa3212dcaa7c",
+      "frozen": "be6a8b4cde84a71080b159e244a54089b3f063bdac27af76b0e26cf4b6bd65d1",
+      "scores": "f503e7853f85aead6987c98f9db6507253d5e704d34e64ce924c33327f6d9832"
+    }
+  },
+  "scripts": {
+    "property_pilot.py": "04a128c0c0d5e31b34972dc9e13352729402f47b737ebfd1ffc0c6669b886397",
+    "property_lean.py": "891428970851db05a9761627bfbcaeb9474a03b931887fa2d2b1d508c5ba2f2b",
+    "property_vectors.py": "e8e9dcecdaf22cd167dcf950a8730912ce3bfbf6f072b21db2278a64af57d0ac",
+    "spec_variants.py": "e038a5f09dd96e5dcf16fe6091aed7d80a918eb8706822f146bb3a0e4d50ecdf",
+    "batch.py": "3a57f3a724d52623f3634a0bbe76f442951ed2706142475d6a8e4368f1a8a668",
+    "client.py": "7639d85a05fc4aeda5ce47cc72e12ba2602777d68b259461797ea667b3db29dd",
+    "rtlflow.py": "4fd86b670617b216d9d82a77ba32fae5c1f7103b02a999b0391c589f6e4de921",
+    "agent_a.py": "be4dc7b247fd9dc69b7a6ab832d96763ad11b62f2e8d2b4ec00e34a8d33479b2",
+    "agent_review.py": "b41694387a2f0ced04bb922f6796fa5c0344a1f0f4b3777145dc5a8af8322645",
+    "bench_vev2.py": "33211a64959da29a430d05b7acd3c73a3be59680f81c6bd6d1f42caa6828a06b",
+    "sparkle_tutorial.py": "261681a10a425c516159beb4a75395d848cb87ee3eab37fb1aa55a2e9ad1e7f9",
+    "property_all.py": "222b56b9f228cbd57272ac1402a42984da67a427687b0a85a9877ba9fa59512a",
+    "property_all_score.py": "1d1add155ce3868c3a2aeefbb1f87c0e0c5b642317a9ba5fd9707de564a3160d",
+    "property_score.py": "6b96dffe89c4c791ef84a2bb5c4d78c1f9f313f32d5437298db6b1ed81dca12c",
+    "data/lock.json": "9f7680e449a7c64af6b15ac4e674902affd365cbdb57705e6ab44f7d3e98cc8c",
+    "bench_rtllm.py": "54cd96eb85fe7b5ac7cffcb5119aa653394e33415b3870ae1b56f3eb60c9b9f9",
+    "bench_chipbench.py": "6e7ef2839947e59c697a68cd29883c693e12279f7750e3ba19ce96b18cdb9aea",
+    "bench_cvdp.py": "1aeb45952e5b4f6547aab1444d6d16097e06249c5c1e64e27dc73c6efdb5a610"
+  },
+  "tools": {
+    "iverilog": "1f2670e63e6cb37c1201b30a874e58a7f6d041d5ab6afa4f2b84f949102882f3",
+    "vvp": "4ab3b8e22128d4611c3330e2f196de09e67b646267b94596293adbb02b0b7908"
+  },
+  "tasks_sha256": "592ac24db0714e95b83a8783607afacc8cb540f311a995612b16b01a5f6fccab"
+}

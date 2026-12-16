@@ -59,9 +59,36 @@ The design agent rewrites the public specification and generates a Sparkle circu
 
 [Full-size diagram](experiments/lean_rtl/docs/math_spec_agent.png) · [SVG](experiments/lean_rtl/docs/math_spec_agent.svg) · [Responsive HTML](experiments/lean_rtl/docs/math_spec_agent.html)
 
+Each model has up to ten calls per task across both roles. The table shows one final submission per task, with missing submissions counted as failures. The combined rate gives equal weight to every task.
+
+<!-- property-all-results -->
+
+| BF16 model | VerilogEval V2 | RTLLM V2 | ChipBench-SC | CVDP cid003 | Combined |
+|---|---:|---:|---:|---:|---:|
+| Goedel-Prover-V3 | 47.44% | 24.24% | 16.67% | 12.82% | 32.66% |
+| Pythagoras-Prover-32B | 28.21% | 3.03% | 3.33% | 8.97% | 17.85% |
+| Seed-Coder-8B-Instruct | 18.59% | 0.00% | 3.33% | 3.85% | 11.11% |
+| OProver-32B | 18.59% | 3.03% | 3.33% | 3.85% | 11.45% |
+
+<!-- property-all-results -->
+
+[Selection rules, rewrite coverage and paired results](experiments/lean_rtl/results/property_all/README.md) show how often the mathematical rewrite was used and whether accepting a repair helped or hurt. See the [call budget experiment](experiments/lean_rtl/results/property_budget/README.md) for limits of 3–20 calls and the tradeoff between build retries and logic repairs.
+
+### Extended call budget · up to twenty calls
+
+The [extended experiment](experiments/lean_rtl/results/property_budget/README.md) continues exhausted trajectories for the three models that finished first. It allows up to eight initial build attempts and nine repairs, with up to three additional calls for the verifier and specification writer. OProver only ran the original policy.
+
+| BF16 model | VerilogEval V2 | RTLLM V2 | ChipBench-SC | CVDP cid003 | Combined |
+|---|---:|---:|---:|---:|---:|
+| Goedel-Prover-V3 | 50.00% | 24.24% | 16.67% | 19.23% | 35.69% |
+| Pythagoras-Prover-32B | 32.69% | 9.09% | 3.33% | 11.54% | 21.55% |
+| Seed-Coder-8B-Instruct | 23.08% | 3.03% | 3.33% | 3.85% | 13.80% |
+
+The three models matched their twenty-call results by a total cap of thirteen. Only Goedel exceeded its earlier tutorial pass@5 overall. The [budget curves and comparisons](experiments/lean_rtl/results/property_budget/README.md#main-findings) distinguish extra build attempts from additional logic repairs.
+
 ### VerilogEval pilot · 24 tasks
 
-[Independent Lean checks and specification rewrites](experiments/lean_rtl/results/property_pilot/README.md) compare Goedel-Prover-V3 BF16 on 12 combinational and 12 clocked tasks. The pilot uses a separate subset and scoring protocol. Full-suite results follow below.
+[Independent Lean checks and specification rewrites](experiments/lean_rtl/results/property_pilot/README.md) compare Goedel-Prover-V3 BF16 on 12 combinational and 12 clocked tasks. The pilot uses a separate subset and scoring protocol.
 
 ### Agent with specification review · up to ten calls
 

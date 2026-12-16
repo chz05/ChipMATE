@@ -1,0 +1,728 @@
+{
+  "goedel": {
+    "vev2": {
+      "tasks": 156,
+      "passed": 74,
+      "rate": 0.47435897435897434,
+      "first_passed": 69,
+      "first_rate": 0.4423076923076923,
+      "gained": [
+        "vev2/Prob012_xnorgate",
+        "vev2/Prob055_conditional",
+        "vev2/Prob085_shift4",
+        "vev2/Prob126_circuit6",
+        "vev2/Prob131_mt2015_q4"
+      ],
+      "lost": [],
+      "rewrites": 155,
+      "valid_claims": 133,
+      "assertions": 1228,
+      "attempted_repair": 76,
+      "repair_calls": 295,
+      "accepted_repairs": 7,
+      "verified": 49,
+      "fallback": 89,
+      "no_submission": 18,
+      "first_checks": {
+        "no_claims": 20,
+        "fail": 76,
+        "pass": 42,
+        "no_submission": 18
+      },
+      "outcomes": {
+        "pass": 74,
+        "mismatch": 61,
+        "no_submission": 18,
+        "compile_fail": 2,
+        "timeout": 1
+      },
+      "calls": 960,
+      "input_tokens": 1266879,
+      "output_tokens": 488674,
+      "truncated": 13
+    },
+    "rtllm": {
+      "tasks": 33,
+      "passed": 8,
+      "rate": 0.24242424242424243,
+      "first_passed": 6,
+      "first_rate": 0.18181818181818182,
+      "gained": [
+        "rtllm/comparator_3bit",
+        "rtllm/comparator_4bit"
+      ],
+      "lost": [],
+      "rewrites": 32,
+      "valid_claims": 28,
+      "assertions": 283,
+      "attempted_repair": 19,
+      "repair_calls": 68,
+      "accepted_repairs": 3,
+      "verified": 8,
+      "fallback": 17,
+      "no_submission": 8,
+      "first_checks": {
+        "fail": 19,
+        "no_submission": 8,
+        "pass": 5,
+        "no_claims": 1
+      },
+      "outcomes": {
+        "mismatch": 17,
+        "no_submission": 8,
+        "pass": 8
+      },
+      "calls": 215,
+      "input_tokens": 328258,
+      "output_tokens": 115546,
+      "truncated": 1
+    },
+    "chipbench": {
+      "tasks": 30,
+      "passed": 5,
+      "rate": 0.16666666666666666,
+      "first_passed": 5,
+      "first_rate": 0.16666666666666666,
+      "gained": [],
+      "lost": [],
+      "rewrites": 30,
+      "valid_claims": 28,
+      "assertions": 338,
+      "attempted_repair": 15,
+      "repair_calls": 57,
+      "accepted_repairs": 1,
+      "verified": 5,
+      "fallback": 16,
+      "no_submission": 9,
+      "first_checks": {
+        "pass": 4,
+        "fail": 15,
+        "no_submission": 9,
+        "no_claims": 2
+      },
+      "outcomes": {
+        "pass": 5,
+        "mismatch": 16,
+        "no_submission": 9
+      },
+      "calls": 203,
+      "input_tokens": 302702,
+      "output_tokens": 146630,
+      "truncated": 3
+    },
+    "cvdp": {
+      "tasks": 78,
+      "passed": 10,
+      "rate": 0.1282051282051282,
+      "first_passed": 9,
+      "first_rate": 0.11538461538461539,
+      "gained": [
+        "cvdp/cvdp_copilot_serial_in_parallel_out_0004"
+      ],
+      "lost": [],
+      "rewrites": 72,
+      "valid_claims": 63,
+      "assertions": 660,
+      "attempted_repair": 33,
+      "repair_calls": 127,
+      "accepted_repairs": 4,
+      "verified": 9,
+      "fallback": 40,
+      "no_submission": 29,
+      "first_checks": {
+        "fail": 33,
+        "no_submission": 29,
+        "pass": 5,
+        "no_claims": 11
+      },
+      "outcomes": {
+        "mismatch": 30,
+        "no_submission": 29,
+        "pass": 10,
+        "timeout": 5,
+        "tb_incompat": 4
+      },
+      "calls": 531,
+      "input_tokens": 1175573,
+      "output_tokens": 590890,
+      "truncated": 18
+    },
+    "total": {
+      "tasks": 297,
+      "passed": 97,
+      "rate": 0.3265993265993266,
+      "first_passed": 89,
+      "first_rate": 0.2996632996632997,
+      "gained": [
+        "cvdp/cvdp_copilot_serial_in_parallel_out_0004",
+        "rtllm/comparator_3bit",
+        "rtllm/comparator_4bit",
+        "vev2/Prob012_xnorgate",
+        "vev2/Prob055_conditional",
+        "vev2/Prob085_shift4",
+        "vev2/Prob126_circuit6",
+        "vev2/Prob131_mt2015_q4"
+      ],
+      "lost": [],
+      "rewrites": 289,
+      "valid_claims": 252,
+      "assertions": 2509,
+      "attempted_repair": 143,
+      "repair_calls": 547,
+      "accepted_repairs": 15,
+      "verified": 71,
+      "fallback": 162,
+      "no_submission": 64,
+      "first_checks": {
+        "pass": 56,
+        "fail": 143,
+        "no_submission": 64,
+        "no_claims": 34
+      },
+      "outcomes": {
+        "pass": 97,
+        "mismatch": 124,
+        "no_submission": 64,
+        "timeout": 6,
+        "tb_incompat": 4,
+        "compile_fail": 2
+      },
+      "calls": 1909,
+      "input_tokens": 3073412,
+      "output_tokens": 1341740,
+      "truncated": 35
+    }
+  },
+  "pythagoras": {
+    "vev2": {
+      "tasks": 156,
+      "passed": 44,
+      "rate": 0.28205128205128205,
+      "first_passed": 43,
+      "first_rate": 0.27564102564102566,
+      "gained": [
+        "vev2/Prob067_countslow",
+        "vev2/Prob072_thermostat"
+      ],
+      "lost": [
+        "vev2/Prob048_m2014_q4c"
+      ],
+      "rewrites": 104,
+      "valid_claims": 144,
+      "assertions": 1395,
+      "attempted_repair": 62,
+      "repair_calls": 241,
+      "accepted_repairs": 4,
+      "verified": 32,
+      "fallback": 65,
+      "no_submission": 59,
+      "first_checks": {
+        "no_claims": 7,
+        "fail": 62,
+        "no_submission": 59,
+        "pass": 28
+      },
+      "outcomes": {
+        "pass": 44,
+        "mismatch": 50,
+        "no_submission": 59,
+        "compile_fail": 3
+      },
+      "calls": 890,
+      "input_tokens": 1105437,
+      "output_tokens": 142371,
+      "truncated": 0
+    },
+    "rtllm": {
+      "tasks": 33,
+      "passed": 1,
+      "rate": 0.030303030303030304,
+      "first_passed": 2,
+      "first_rate": 0.06060606060606061,
+      "gained": [],
+      "lost": [
+        "rtllm/pulse_detect"
+      ],
+      "rewrites": 20,
+      "valid_claims": 31,
+      "assertions": 354,
+      "attempted_repair": 14,
+      "repair_calls": 55,
+      "accepted_repairs": 2,
+      "verified": 5,
+      "fallback": 12,
+      "no_submission": 16,
+      "first_checks": {
+        "no_submission": 16,
+        "fail": 14,
+        "pass": 3
+      },
+      "outcomes": {
+        "no_submission": 16,
+        "mismatch": 16,
+        "pass": 1
+      },
+      "calls": 200,
+      "input_tokens": 280265,
+      "output_tokens": 45435,
+      "truncated": 0
+    },
+    "chipbench": {
+      "tasks": 30,
+      "passed": 1,
+      "rate": 0.03333333333333333,
+      "first_passed": 1,
+      "first_rate": 0.03333333333333333,
+      "gained": [],
+      "lost": [],
+      "rewrites": 17,
+      "valid_claims": 29,
+      "assertions": 407,
+      "attempted_repair": 11,
+      "repair_calls": 42,
+      "accepted_repairs": 1,
+      "verified": 4,
+      "fallback": 10,
+      "no_submission": 16,
+      "first_checks": {
+        "pass": 3,
+        "no_submission": 16,
+        "fail": 11
+      },
+      "outcomes": {
+        "pass": 1,
+        "no_submission": 16,
+        "mismatch": 13
+      },
+      "calls": 179,
+      "input_tokens": 259441,
+      "output_tokens": 48512,
+      "truncated": 0
+    },
+    "cvdp": {
+      "tasks": 78,
+      "passed": 7,
+      "rate": 0.08974358974358974,
+      "first_passed": 7,
+      "first_rate": 0.08974358974358974,
+      "gained": [],
+      "lost": [],
+      "rewrites": 18,
+      "valid_claims": 69,
+      "assertions": 766,
+      "attempted_repair": 35,
+      "repair_calls": 138,
+      "accepted_repairs": 1,
+      "verified": 4,
+      "fallback": 40,
+      "no_submission": 34,
+      "first_checks": {
+        "fail": 35,
+        "no_claims": 6,
+        "no_submission": 34,
+        "pass": 3
+      },
+      "outcomes": {
+        "mismatch": 27,
+        "no_submission": 34,
+        "pass": 7,
+        "timeout": 8,
+        "tb_incompat": 2
+      },
+      "calls": 476,
+      "input_tokens": 1083314,
+      "output_tokens": 136622,
+      "truncated": 0
+    },
+    "total": {
+      "tasks": 297,
+      "passed": 53,
+      "rate": 0.17845117845117844,
+      "first_passed": 53,
+      "first_rate": 0.17845117845117844,
+      "gained": [
+        "vev2/Prob067_countslow",
+        "vev2/Prob072_thermostat"
+      ],
+      "lost": [
+        "rtllm/pulse_detect",
+        "vev2/Prob048_m2014_q4c"
+      ],
+      "rewrites": 159,
+      "valid_claims": 273,
+      "assertions": 2922,
+      "attempted_repair": 122,
+      "repair_calls": 476,
+      "accepted_repairs": 8,
+      "verified": 45,
+      "fallback": 127,
+      "no_submission": 125,
+      "first_checks": {
+        "pass": 37,
+        "no_submission": 125,
+        "fail": 122,
+        "no_claims": 13
+      },
+      "outcomes": {
+        "pass": 53,
+        "no_submission": 125,
+        "mismatch": 106,
+        "timeout": 8,
+        "tb_incompat": 2,
+        "compile_fail": 3
+      },
+      "calls": 1745,
+      "input_tokens": 2728457,
+      "output_tokens": 372940,
+      "truncated": 0
+    }
+  },
+  "seed_coder": {
+    "vev2": {
+      "tasks": 156,
+      "passed": 29,
+      "rate": 0.1858974358974359,
+      "first_passed": 28,
+      "first_rate": 0.1794871794871795,
+      "gained": [
+        "vev2/Prob059_wire4"
+      ],
+      "lost": [],
+      "rewrites": 138,
+      "valid_claims": 106,
+      "assertions": 883,
+      "attempted_repair": 39,
+      "repair_calls": 148,
+      "accepted_repairs": 1,
+      "verified": 14,
+      "fallback": 54,
+      "no_submission": 88,
+      "first_checks": {
+        "no_claims": 16,
+        "no_submission": 88,
+        "fail": 39,
+        "pass": 13
+      },
+      "outcomes": {
+        "pass": 29,
+        "mismatch": 38,
+        "no_submission": 88,
+        "compile_fail": 1
+      },
+      "calls": 901,
+      "input_tokens": 1122396,
+      "output_tokens": 210312,
+      "truncated": 5
+    },
+    "rtllm": {
+      "tasks": 33,
+      "passed": 0,
+      "rate": 0.0,
+      "first_passed": 0,
+      "first_rate": 0.0,
+      "gained": [],
+      "lost": [],
+      "rewrites": 30,
+      "valid_claims": 18,
+      "assertions": 181,
+      "attempted_repair": 7,
+      "repair_calls": 25,
+      "accepted_repairs": 0,
+      "verified": 1,
+      "fallback": 9,
+      "no_submission": 23,
+      "first_checks": {
+        "no_submission": 23,
+        "no_claims": 2,
+        "fail": 7,
+        "pass": 1
+      },
+      "outcomes": {
+        "no_submission": 23,
+        "mismatch": 10
+      },
+      "calls": 193,
+      "input_tokens": 258024,
+      "output_tokens": 54166,
+      "truncated": 1
+    },
+    "chipbench": {
+      "tasks": 30,
+      "passed": 1,
+      "rate": 0.03333333333333333,
+      "first_passed": 1,
+      "first_rate": 0.03333333333333333,
+      "gained": [],
+      "lost": [],
+      "rewrites": 27,
+      "valid_claims": 18,
+      "assertions": 226,
+      "attempted_repair": 1,
+      "repair_calls": 4,
+      "accepted_repairs": 0,
+      "verified": 1,
+      "fallback": 2,
+      "no_submission": 27,
+      "first_checks": {
+        "pass": 1,
+        "no_submission": 27,
+        "fail": 1,
+        "no_claims": 1
+      },
+      "outcomes": {
+        "pass": 1,
+        "no_submission": 27,
+        "mismatch": 2
+      },
+      "calls": 164,
+      "input_tokens": 214333,
+      "output_tokens": 49929,
+      "truncated": 1
+    },
+    "cvdp": {
+      "tasks": 78,
+      "passed": 3,
+      "rate": 0.038461538461538464,
+      "first_passed": 2,
+      "first_rate": 0.02564102564102564,
+      "gained": [
+        "cvdp/cvdp_copilot_Carry_Lookahead_Adder_0001"
+      ],
+      "lost": [],
+      "rewrites": 56,
+      "valid_claims": 46,
+      "assertions": 414,
+      "attempted_repair": 3,
+      "repair_calls": 10,
+      "accepted_repairs": 1,
+      "verified": 2,
+      "fallback": 5,
+      "no_submission": 71,
+      "first_checks": {
+        "no_submission": 71,
+        "fail": 3,
+        "no_claims": 3,
+        "pass": 1
+      },
+      "outcomes": {
+        "no_submission": 71,
+        "mismatch": 3,
+        "pass": 3,
+        "timeout": 1
+      },
+      "calls": 436,
+      "input_tokens": 884796,
+      "output_tokens": 186057,
+      "truncated": 2
+    },
+    "total": {
+      "tasks": 297,
+      "passed": 33,
+      "rate": 0.1111111111111111,
+      "first_passed": 31,
+      "first_rate": 0.10437710437710437,
+      "gained": [
+        "cvdp/cvdp_copilot_Carry_Lookahead_Adder_0001",
+        "vev2/Prob059_wire4"
+      ],
+      "lost": [],
+      "rewrites": 251,
+      "valid_claims": 188,
+      "assertions": 1704,
+      "attempted_repair": 50,
+      "repair_calls": 187,
+      "accepted_repairs": 2,
+      "verified": 18,
+      "fallback": 70,
+      "no_submission": 209,
+      "first_checks": {
+        "pass": 16,
+        "no_submission": 209,
+        "fail": 50,
+        "no_claims": 22
+      },
+      "outcomes": {
+        "pass": 33,
+        "no_submission": 209,
+        "mismatch": 53,
+        "timeout": 1,
+        "compile_fail": 1
+      },
+      "calls": 1694,
+      "input_tokens": 2479549,
+      "output_tokens": 500464,
+      "truncated": 9
+    }
+  },
+  "oprover": {
+    "vev2": {
+      "tasks": 156,
+      "passed": 29,
+      "rate": 0.1858974358974359,
+      "first_passed": 29,
+      "first_rate": 0.1858974358974359,
+      "gained": [],
+      "lost": [],
+      "rewrites": 17,
+      "valid_claims": 114,
+      "assertions": 1204,
+      "attempted_repair": 27,
+      "repair_calls": 102,
+      "accepted_repairs": 2,
+      "verified": 20,
+      "fallback": 45,
+      "no_submission": 91,
+      "first_checks": {
+        "no_claims": 20,
+        "no_submission": 91,
+        "pass": 18,
+        "fail": 27
+      },
+      "outcomes": {
+        "pass": 29,
+        "no_submission": 91,
+        "mismatch": 35,
+        "compile_fail": 1
+      },
+      "calls": 853,
+      "input_tokens": 1169514,
+      "output_tokens": 885407,
+      "truncated": 43
+    },
+    "rtllm": {
+      "tasks": 33,
+      "passed": 1,
+      "rate": 0.030303030303030304,
+      "first_passed": 1,
+      "first_rate": 0.030303030303030304,
+      "gained": [],
+      "lost": [],
+      "rewrites": 2,
+      "valid_claims": 22,
+      "assertions": 247,
+      "attempted_repair": 7,
+      "repair_calls": 28,
+      "accepted_repairs": 0,
+      "verified": 0,
+      "fallback": 10,
+      "no_submission": 23,
+      "first_checks": {
+        "no_claims": 3,
+        "no_submission": 23,
+        "fail": 7
+      },
+      "outcomes": {
+        "mismatch": 9,
+        "no_submission": 23,
+        "pass": 1
+      },
+      "calls": 197,
+      "input_tokens": 313160,
+      "output_tokens": 341466,
+      "truncated": 21
+    },
+    "chipbench": {
+      "tasks": 30,
+      "passed": 1,
+      "rate": 0.03333333333333333,
+      "first_passed": 1,
+      "first_rate": 0.03333333333333333,
+      "gained": [],
+      "lost": [],
+      "rewrites": 5,
+      "valid_claims": 21,
+      "assertions": 277,
+      "attempted_repair": 4,
+      "repair_calls": 16,
+      "accepted_repairs": 1,
+      "verified": 3,
+      "fallback": 6,
+      "no_submission": 21,
+      "first_checks": {
+        "pass": 2,
+        "no_submission": 21,
+        "fail": 4,
+        "no_claims": 3
+      },
+      "outcomes": {
+        "pass": 1,
+        "no_submission": 21,
+        "mismatch": 8
+      },
+      "calls": 168,
+      "input_tokens": 248987,
+      "output_tokens": 196236,
+      "truncated": 8
+    },
+    "cvdp": {
+      "tasks": 78,
+      "passed": 3,
+      "rate": 0.038461538461538464,
+      "first_passed": 3,
+      "first_rate": 0.038461538461538464,
+      "gained": [],
+      "lost": [],
+      "rewrites": 1,
+      "valid_claims": 33,
+      "assertions": 386,
+      "attempted_repair": 8,
+      "repair_calls": 32,
+      "accepted_repairs": 0,
+      "verified": 0,
+      "fallback": 22,
+      "no_submission": 56,
+      "first_checks": {
+        "no_submission": 56,
+        "no_claims": 14,
+        "fail": 8
+      },
+      "outcomes": {
+        "no_submission": 56,
+        "mismatch": 14,
+        "pass": 3,
+        "timeout": 4,
+        "tb_incompat": 1
+      },
+      "calls": 446,
+      "input_tokens": 1053383,
+      "output_tokens": 648173,
+      "truncated": 40
+    },
+    "total": {
+      "tasks": 297,
+      "passed": 34,
+      "rate": 0.11447811447811448,
+      "first_passed": 34,
+      "first_rate": 0.11447811447811448,
+      "gained": [],
+      "lost": [],
+      "rewrites": 25,
+      "valid_claims": 190,
+      "assertions": 2114,
+      "attempted_repair": 46,
+      "repair_calls": 178,
+      "accepted_repairs": 3,
+      "verified": 23,
+      "fallback": 83,
+      "no_submission": 191,
+      "first_checks": {
+        "pass": 20,
+        "no_submission": 191,
+        "fail": 46,
+        "no_claims": 40
+      },
+      "outcomes": {
+        "pass": 34,
+        "no_submission": 191,
+        "mismatch": 66,
+        "timeout": 4,
+        "tb_incompat": 1,
+        "compile_fail": 1
+      },
+      "calls": 1664,
+      "input_tokens": 2785044,
+      "output_tokens": 2071282,
+      "truncated": 112
+    }
+  }
+}

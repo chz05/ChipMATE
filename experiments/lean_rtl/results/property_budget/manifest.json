@@ -1,0 +1,29 @@
+{
+  "hashes": {
+    "goedel": {
+      "manifest": "aa97513478ad9cf8d0128453e1b2efa1c595947c0e612d58508999d62fda1876",
+      "frozen": "7eb6afb62b032e10b5399db53ae5d4cd0fb87dc243382fccfbacef966e8b6a68",
+      "scores": "9cccaee732b44011b9ed72f59e0168e6e7aa27fe7a312a81973bce0d07417dcf"
+    },
+    "pythagoras": {
+      "manifest": "6e388c031d5f5db4dc500ad443808c5fb22dfa5d5a331b4e1ac1d505933abe3c",
+      "frozen": "b892819a4bdc27e446e5c2159f510e94f741695dc447a9bd99c9100491c0231f",
+      "scores": "8b1536591134706b4ba38f9497f678dfac5934d520bb13d5aff8c79d75aa8513"
+    },
+    "seed_coder": {
+      "manifest": "1b5397f7d5f8ad366a2bb98e123d8bc00d7c09d07c2dd8086752ddd2dba233c8",
+      "frozen": "8188ada53dc96b18317b888eca2949ff0dfa145f106f443a94f461243b7657b1",
+      "scores": "3cac44c7c7a17aebc2ebb62fc7c8b150029bc7207a8aff3e7a33e9d559168e96"
+    }
+  },
+  "tasks_sha256": "9782fcd60c8ea43f8076e8d80a3525b5d4c1cfbb78ad2a0bdd74896c1d567200",
+  "baseline_tasks_sha256": "592ac24db0714e95b83a8783607afacc8cb540f311a995612b16b01a5f6fccab",
+  "baseline_manifest_sha256": "71e91192ff975246ac370688aaebb28b3541bb106bb76c6efa0510eb69bbb186",
+  "scoring_sha256": "e0dbd1c419001cc6c959af43bc63fcdb072d120c5d3a0ff44b227497dd80b42e",
+  "scripts": {
+    "property_budget.py": "0a3a1514624e57b01394d43164e005e8262150e7912df70f0cdb1b58db25ce39",
+    "property_budget_score.py": "f45ca98e166c2cef51ca0ba17f21a21e9a7b9e697243c8c5b6668ae6a8a42a20",
+    "property_all_score.py": "1d1add155ce3868c3a2aeefbb1f87c0e0c5b642317a9ba5fd9707de564a3160d",
+    "results/property_budget/scores.py": "c63785fa7395717fab1c8d6a03d2173b944fd97ff2933e1f55127d48d0f87beb"
+  }
+}

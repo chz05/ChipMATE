@@ -1,0 +1,1400 @@
+{
+  "baseline_sha256": "592ac24db0714e95b83a8783607afacc8cb540f311a995612b16b01a5f6fccab",
+  "tasks_sha256": "9782fcd60c8ea43f8076e8d80a3525b5d4c1cfbb78ad2a0bdd74896c1d567200",
+  "original": {
+    "goedel": {
+      "3": {
+        "tasks": 297,
+        "submitted": 44,
+        "calls": 891,
+        "input_tokens": 789429,
+        "output_tokens": 843323,
+        "passed": 28,
+        "rate": 0.09427609427609428,
+        "gained": 28,
+        "lost": 0
+      },
+      "4": {
+        "tasks": 297,
+        "submitted": 159,
+        "calls": 1163,
+        "input_tokens": 1270929,
+        "output_tokens": 990110,
+        "passed": 74,
+        "rate": 0.24915824915824916,
+        "gained": 46,
+        "lost": 0
+      },
+      "5": {
+        "tasks": 297,
+        "submitted": 208,
+        "calls": 1388,
+        "input_tokens": 1821014,
+        "output_tokens": 1113680,
+        "passed": 88,
+        "rate": 0.2962962962962963,
+        "gained": 14,
+        "lost": 0
+      },
+      "6": {
+        "tasks": 297,
+        "submitted": 233,
+        "calls": 1587,
+        "input_tokens": 2314009,
+        "output_tokens": 1206804,
+        "passed": 93,
+        "rate": 0.31313131313131315,
+        "gained": 5,
+        "lost": 0
+      },
+      "7": {
+        "tasks": 297,
+        "submitted": 233,
+        "calls": 1722,
+        "input_tokens": 2620398,
+        "output_tokens": 1258287,
+        "passed": 95,
+        "rate": 0.31986531986531985,
+        "gained": 2,
+        "lost": 0
+      },
+      "8": {
+        "tasks": 297,
+        "submitted": 233,
+        "calls": 1840,
+        "input_tokens": 2899032,
+        "output_tokens": 1309992,
+        "passed": 97,
+        "rate": 0.3265993265993266,
+        "gained": 2,
+        "lost": 0
+      },
+      "9": {
+        "tasks": 297,
+        "submitted": 233,
+        "calls": 1891,
+        "input_tokens": 3028812,
+        "output_tokens": 1333363,
+        "passed": 97,
+        "rate": 0.3265993265993266,
+        "gained": 0,
+        "lost": 0
+      },
+      "10": {
+        "tasks": 297,
+        "submitted": 233,
+        "calls": 1909,
+        "input_tokens": 3073412,
+        "output_tokens": 1341740,
+        "passed": 97,
+        "rate": 0.3265993265993266,
+        "gained": 0,
+        "lost": 0
+      }
+    },
+    "pythagoras": {
+      "3": {
+        "tasks": 297,
+        "submitted": 94,
+        "calls": 891,
+        "input_tokens": 914112,
+        "output_tokens": 185911,
+        "passed": 32,
+        "rate": 0.10774410774410774,
+        "gained": 32,
+        "lost": 0
+      },
+      "4": {
+        "tasks": 297,
+        "submitted": 150,
+        "calls": 1162,
+        "input_tokens": 1451850,
+        "output_tokens": 241989,
+        "passed": 46,
+        "rate": 0.15488215488215487,
+        "gained": 14,
+        "lost": 0
+      },
+      "5": {
+        "tasks": 297,
+        "submitted": 171,
+        "calls": 1414,
+        "input_tokens": 1982433,
+        "output_tokens": 300099,
+        "passed": 53,
+        "rate": 0.17845117845117844,
+        "gained": 7,
+        "lost": 0
+      },
+      "6": {
+        "tasks": 297,
+        "submitted": 172,
+        "calls": 1561,
+        "input_tokens": 2308127,
+        "output_tokens": 332233,
+        "passed": 52,
+        "rate": 0.1750841750841751,
+        "gained": 1,
+        "lost": 2
+      },
+      "7": {
+        "tasks": 297,
+        "submitted": 172,
+        "calls": 1677,
+        "input_tokens": 2567738,
+        "output_tokens": 356770,
+        "passed": 53,
+        "rate": 0.17845117845117844,
+        "gained": 1,
+        "lost": 0
+      },
+      "8": {
+        "tasks": 297,
+        "submitted": 172,
+        "calls": 1728,
+        "input_tokens": 2689280,
+        "output_tokens": 368941,
+        "passed": 53,
+        "rate": 0.17845117845117844,
+        "gained": 0,
+        "lost": 0
+      },
+      "9": {
+        "tasks": 297,
+        "submitted": 172,
+        "calls": 1745,
+        "input_tokens": 2728457,
+        "output_tokens": 372940,
+        "passed": 53,
+        "rate": 0.17845117845117844,
+        "gained": 0,
+        "lost": 0
+      },
+      "10": {
+        "tasks": 297,
+        "submitted": 172,
+        "calls": 1745,
+        "input_tokens": 2728457,
+        "output_tokens": 372940,
+        "passed": 53,
+        "rate": 0.17845117845117844,
+        "gained": 0,
+        "lost": 0
+      }
+    },
+    "seed_coder": {
+      "3": {
+        "tasks": 297,
+        "submitted": 38,
+        "calls": 891,
+        "input_tokens": 890773,
+        "output_tokens": 262620,
+        "passed": 18,
+        "rate": 0.06060606060606061,
+        "gained": 18,
+        "lost": 0
+      },
+      "4": {
+        "tasks": 297,
+        "submitted": 70,
+        "calls": 1175,
+        "input_tokens": 1401490,
+        "output_tokens": 346442,
+        "passed": 29,
+        "rate": 0.09764309764309764,
+        "gained": 11,
+        "lost": 0
+      },
+      "5": {
+        "tasks": 297,
+        "submitted": 81,
+        "calls": 1442,
+        "input_tokens": 1963340,
+        "output_tokens": 431217,
+        "passed": 32,
+        "rate": 0.10774410774410774,
+        "gained": 3,
+        "lost": 0
+      },
+      "6": {
+        "tasks": 297,
+        "submitted": 88,
+        "calls": 1616,
+        "input_tokens": 2336976,
+        "output_tokens": 490233,
+        "passed": 33,
+        "rate": 0.1111111111111111,
+        "gained": 1,
+        "lost": 0
+      },
+      "7": {
+        "tasks": 297,
+        "submitted": 88,
+        "calls": 1661,
+        "input_tokens": 2419745,
+        "output_tokens": 496365,
+        "passed": 33,
+        "rate": 0.1111111111111111,
+        "gained": 0,
+        "lost": 0
+      },
+      "8": {
+        "tasks": 297,
+        "submitted": 88,
+        "calls": 1684,
+        "input_tokens": 2461835,
+        "output_tokens": 499345,
+        "passed": 33,
+        "rate": 0.1111111111111111,
+        "gained": 0,
+        "lost": 0
+      },
+      "9": {
+        "tasks": 297,
+        "submitted": 88,
+        "calls": 1691,
+        "input_tokens": 2474227,
+        "output_tokens": 500052,
+        "passed": 33,
+        "rate": 0.1111111111111111,
+        "gained": 0,
+        "lost": 0
+      },
+      "10": {
+        "tasks": 297,
+        "submitted": 88,
+        "calls": 1694,
+        "input_tokens": 2479549,
+        "output_tokens": 500464,
+        "passed": 33,
+        "rate": 0.1111111111111111,
+        "gained": 0,
+        "lost": 0
+      }
+    },
+    "oprover": {
+      "3": {
+        "tasks": 297,
+        "submitted": 27,
+        "calls": 891,
+        "input_tokens": 837310,
+        "output_tokens": 1260954,
+        "passed": 7,
+        "rate": 0.02356902356902357,
+        "gained": 7,
+        "lost": 0
+      },
+      "4": {
+        "tasks": 297,
+        "submitted": 76,
+        "calls": 1181,
+        "input_tokens": 1474822,
+        "output_tokens": 1503250,
+        "passed": 23,
+        "rate": 0.07744107744107744,
+        "gained": 16,
+        "lost": 0
+      },
+      "5": {
+        "tasks": 297,
+        "submitted": 100,
+        "calls": 1438,
+        "input_tokens": 2142828,
+        "output_tokens": 1793031,
+        "passed": 31,
+        "rate": 0.10437710437710437,
+        "gained": 8,
+        "lost": 0
+      },
+      "6": {
+        "tasks": 297,
+        "submitted": 106,
+        "calls": 1585,
+        "input_tokens": 2571533,
+        "output_tokens": 1961039,
+        "passed": 34,
+        "rate": 0.11447811447811448,
+        "gained": 3,
+        "lost": 0
+      },
+      "7": {
+        "tasks": 297,
+        "submitted": 106,
+        "calls": 1629,
+        "input_tokens": 2694199,
+        "output_tokens": 2015715,
+        "passed": 34,
+        "rate": 0.11447811447811448,
+        "gained": 0,
+        "lost": 0
+      },
+      "8": {
+        "tasks": 297,
+        "submitted": 106,
+        "calls": 1655,
+        "input_tokens": 2763826,
+        "output_tokens": 2055009,
+        "passed": 34,
+        "rate": 0.11447811447811448,
+        "gained": 0,
+        "lost": 0
+      },
+      "9": {
+        "tasks": 297,
+        "submitted": 106,
+        "calls": 1663,
+        "input_tokens": 2782954,
+        "output_tokens": 2071062,
+        "passed": 34,
+        "rate": 0.11447811447811448,
+        "gained": 0,
+        "lost": 0
+      },
+      "10": {
+        "tasks": 297,
+        "submitted": 106,
+        "calls": 1664,
+        "input_tokens": 2785044,
+        "output_tokens": 2071282,
+        "passed": 34,
+        "rate": 0.11447811447811448,
+        "gained": 0,
+        "lost": 0
+      }
+    }
+  },
+  "extended": {
+    "goedel": {
+      "3": {
+        "tasks": 297,
+        "submitted": 44,
+        "calls": 891,
+        "input_tokens": 789429,
+        "output_tokens": 843323,
+        "passed": 28,
+        "rate": 0.09427609427609428,
+        "gained": 28,
+        "lost": 0,
+        "vs_original": {
+          "cap": 3,
+          "gained": 0,
+          "lost": 0,
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        }
+      },
+      "4": {
+        "tasks": 297,
+        "submitted": 159,
+        "calls": 1163,
+        "input_tokens": 1270929,
+        "output_tokens": 990110,
+        "passed": 74,
+        "rate": 0.24915824915824916,
+        "gained": 46,
+        "lost": 0,
+        "vs_original": {
+          "cap": 4,
+          "gained": 0,
+          "lost": 0,
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        }
+      },
+      "5": {
+        "tasks": 297,
+        "submitted": 208,
+        "calls": 1388,
+        "input_tokens": 1821014,
+        "output_tokens": 1113680,
+        "passed": 88,
+        "rate": 0.2962962962962963,
+        "gained": 14,
+        "lost": 0,
+        "vs_original": {
+          "cap": 5,
+          "gained": 0,
+          "lost": 0,
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        }
+      },
+      "6": {
+        "tasks": 297,
+        "submitted": 236,
+        "calls": 1596,
+        "input_tokens": 2332977,
+        "output_tokens": 1210026,
+        "passed": 93,
+        "rate": 0.31313131313131315,
+        "gained": 5,
+        "lost": 0,
+        "vs_original": {
+          "cap": 6,
+          "gained": 0,
+          "lost": 0,
+          "calls": 9,
+          "input_tokens": 18968,
+          "output_tokens": 3222
+        }
+      },
+      "7": {
+        "tasks": 297,
+        "submitted": 251,
+        "calls": 1795,
+        "input_tokens": 2818669,
+        "output_tokens": 1317060,
+        "passed": 96,
+        "rate": 0.32323232323232326,
+        "gained": 3,
+        "lost": 0,
+        "vs_original": {
+          "cap": 7,
+          "gained": 1,
+          "lost": 0,
+          "calls": 73,
+          "input_tokens": 198271,
+          "output_tokens": 58773
+        }
+      },
+      "8": {
+        "tasks": 297,
+        "submitted": 255,
+        "calls": 1987,
+        "input_tokens": 3293555,
+        "output_tokens": 1419331,
+        "passed": 99,
+        "rate": 0.3333333333333333,
+        "gained": 3,
+        "lost": 0,
+        "vs_original": {
+          "cap": 8,
+          "gained": 2,
+          "lost": 0,
+          "calls": 147,
+          "input_tokens": 394523,
+          "output_tokens": 109339
+        }
+      },
+      "9": {
+        "tasks": 297,
+        "submitted": 260,
+        "calls": 2174,
+        "input_tokens": 3758715,
+        "output_tokens": 1514903,
+        "passed": 101,
+        "rate": 0.3400673400673401,
+        "gained": 2,
+        "lost": 0,
+        "vs_original": {
+          "cap": 9,
+          "gained": 4,
+          "lost": 0,
+          "calls": 283,
+          "input_tokens": 729903,
+          "output_tokens": 181540
+        }
+      },
+      "10": {
+        "tasks": 297,
+        "submitted": 265,
+        "calls": 2356,
+        "input_tokens": 4211219,
+        "output_tokens": 1616490,
+        "passed": 104,
+        "rate": 0.3501683501683502,
+        "gained": 3,
+        "lost": 0,
+        "vs_original": {
+          "cap": 10,
+          "gained": 7,
+          "lost": 0,
+          "calls": 447,
+          "input_tokens": 1137807,
+          "output_tokens": 274750
+        }
+      },
+      "11": {
+        "tasks": 297,
+        "submitted": 268,
+        "calls": 2532,
+        "input_tokens": 4650320,
+        "output_tokens": 1707491,
+        "passed": 106,
+        "rate": 0.3569023569023569,
+        "gained": 2,
+        "lost": 0,
+        "vs_original": {
+          "cap": 10,
+          "gained": 9,
+          "lost": 0,
+          "calls": 623,
+          "input_tokens": 1576908,
+          "output_tokens": 365751
+        }
+      },
+      "12": {
+        "tasks": 297,
+        "submitted": 268,
+        "calls": 2680,
+        "input_tokens": 5007245,
+        "output_tokens": 1769348,
+        "passed": 106,
+        "rate": 0.3569023569023569,
+        "gained": 0,
+        "lost": 0,
+        "vs_original": {
+          "cap": 10,
+          "gained": 9,
+          "lost": 0,
+          "calls": 771,
+          "input_tokens": 1933833,
+          "output_tokens": 427608
+        }
+      },
+      "13": {
+        "tasks": 297,
+        "submitted": 268,
+        "calls": 2817,
+        "input_tokens": 5339521,
+        "output_tokens": 1831611,
+        "passed": 106,
+        "rate": 0.3569023569023569,
+        "gained": 0,
+        "lost": 0,
+        "vs_original": {
+          "cap": 10,
+          "gained": 9,
+          "lost": 0,
+          "calls": 908,
+          "input_tokens": 2266109,
+          "output_tokens": 489871
+        }
+      },
+      "14": {
+        "tasks": 297,
+        "submitted": 268,
+        "calls": 2888,
+        "input_tokens": 5529712,
+        "output_tokens": 1875081,
+        "passed": 106,
+        "rate": 0.3569023569023569,
+        "gained": 0,
+        "lost": 0,
+        "vs_original": {
+          "cap": 10,
+          "gained": 9,
+          "lost": 0,
+          "calls": 979,
+          "input_tokens": 2456300,
+          "output_tokens": 533341
+        }
+      },
+      "15": {
+        "tasks": 297,
+        "submitted": 268,
+        "calls": 2928,
+        "input_tokens": 5644398,
+        "output_tokens": 1903531,
+        "passed": 106,
+        "rate": 0.3569023569023569,
+        "gained": 0,
+        "lost": 0,
+        "vs_original": {
+          "cap": 10,
+          "gained": 9,
+          "lost": 0,
+          "calls": 1019,
+          "input_tokens": 2570986,
+          "output_tokens": 561791
+        }
+      },
+      "16": {
+        "tasks": 297,
+        "submitted": 268,
+        "calls": 2948,
+        "input_tokens": 5707685,
+        "output_tokens": 1929339,
+        "passed": 106,
+        "rate": 0.3569023569023569,
+        "gained": 0,
+        "lost": 0,
+        "vs_original": {
+          "cap": 10,
+          "gained": 9,
+          "lost": 0,
+          "calls": 1039,
+          "input_tokens": 2634273,
+          "output_tokens": 587599
+        }
+      },
+      "17": {
+        "tasks": 297,
+        "submitted": 268,
+        "calls": 2958,
+        "input_tokens": 5740439,
+        "output_tokens": 1940499,
+        "passed": 106,
+        "rate": 0.3569023569023569,
+        "gained": 0,
+        "lost": 0,
+        "vs_original": {
+          "cap": 10,
+          "gained": 9,
+          "lost": 0,
+          "calls": 1049,
+          "input_tokens": 2667027,
+          "output_tokens": 598759
+        }
+      },
+      "18": {
+        "tasks": 297,
+        "submitted": 268,
+        "calls": 2965,
+        "input_tokens": 5763446,
+        "output_tokens": 1948901,
+        "passed": 106,
+        "rate": 0.3569023569023569,
+        "gained": 0,
+        "lost": 0,
+        "vs_original": {
+          "cap": 10,
+          "gained": 9,
+          "lost": 0,
+          "calls": 1056,
+          "input_tokens": 2690034,
+          "output_tokens": 607161
+        }
+      },
+      "19": {
+        "tasks": 297,
+        "submitted": 268,
+        "calls": 2971,
+        "input_tokens": 5784068,
+        "output_tokens": 1966550,
+        "passed": 106,
+        "rate": 0.3569023569023569,
+        "gained": 0,
+        "lost": 0,
+        "vs_original": {
+          "cap": 10,
+          "gained": 9,
+          "lost": 0,
+          "calls": 1062,
+          "input_tokens": 2710656,
+          "output_tokens": 624810
+        }
+      },
+      "20": {
+        "tasks": 297,
+        "submitted": 268,
+        "calls": 2972,
+        "input_tokens": 5792092,
+        "output_tokens": 1973854,
+        "passed": 106,
+        "rate": 0.3569023569023569,
+        "gained": 0,
+        "lost": 0,
+        "vs_original": {
+          "cap": 10,
+          "gained": 9,
+          "lost": 0,
+          "calls": 1063,
+          "input_tokens": 2718680,
+          "output_tokens": 632114
+        }
+      }
+    },
+    "pythagoras": {
+      "3": {
+        "tasks": 297,
+        "submitted": 94,
+        "calls": 891,
+        "input_tokens": 914112,
+        "output_tokens": 185911,
+        "passed": 32,
+        "rate": 0.10774410774410774,
+        "gained": 32,
+        "lost": 0,
+        "vs_original": {
+          "cap": 3,
+          "gained": 0,
+          "lost": 0,
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        }
+      },
+      "4": {
+        "tasks": 297,
+        "submitted": 150,
+        "calls": 1162,
+        "input_tokens": 1451850,
+        "output_tokens": 241989,
+        "passed": 46,
+        "rate": 0.15488215488215487,
+        "gained": 14,
+        "lost": 0,
+        "vs_original": {
+          "cap": 4,
+          "gained": 0,
+          "lost": 0,
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        }
+      },
+      "5": {
+        "tasks": 297,
+        "submitted": 171,
+        "calls": 1414,
+        "input_tokens": 1982433,
+        "output_tokens": 300099,
+        "passed": 53,
+        "rate": 0.17845117845117844,
+        "gained": 7,
+        "lost": 0,
+        "vs_original": {
+          "cap": 5,
+          "gained": 0,
+          "lost": 0,
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        }
+      },
+      "6": {
+        "tasks": 297,
+        "submitted": 180,
+        "calls": 1659,
+        "input_tokens": 2505325,
+        "output_tokens": 358974,
+        "passed": 52,
+        "rate": 0.1750841750841751,
+        "gained": 1,
+        "lost": 2,
+        "vs_original": {
+          "cap": 6,
+          "gained": 0,
+          "lost": 0,
+          "calls": 98,
+          "input_tokens": 197198,
+          "output_tokens": 26741
+        }
+      },
+      "7": {
+        "tasks": 297,
+        "submitted": 188,
+        "calls": 1900,
+        "input_tokens": 3024572,
+        "output_tokens": 418792,
+        "passed": 56,
+        "rate": 0.18855218855218855,
+        "gained": 4,
+        "lost": 0,
+        "vs_original": {
+          "cap": 7,
+          "gained": 3,
+          "lost": 0,
+          "calls": 223,
+          "input_tokens": 456834,
+          "output_tokens": 62022
+        }
+      },
+      "8": {
+        "tasks": 297,
+        "submitted": 193,
+        "calls": 2137,
+        "input_tokens": 3540769,
+        "output_tokens": 478446,
+        "passed": 59,
+        "rate": 0.19865319865319866,
+        "gained": 3,
+        "lost": 0,
+        "vs_original": {
+          "cap": 8,
+          "gained": 6,
+          "lost": 0,
+          "calls": 409,
+          "input_tokens": 851489,
+          "output_tokens": 109505
+        }
+      },
+      "9": {
+        "tasks": 297,
+        "submitted": 198,
+        "calls": 2373,
+        "input_tokens": 4056091,
+        "output_tokens": 537596,
+        "passed": 61,
+        "rate": 0.2053872053872054,
+        "gained": 2,
+        "lost": 0,
+        "vs_original": {
+          "cap": 9,
+          "gained": 8,
+          "lost": 0,
+          "calls": 628,
+          "input_tokens": 1327634,
+          "output_tokens": 164656
+        }
+      },
+      "10": {
+        "tasks": 297,
+        "submitted": 205,
+        "calls": 2609,
+        "input_tokens": 4571782,
+        "output_tokens": 601313,
+        "passed": 63,
+        "rate": 0.21212121212121213,
+        "gained": 2,
+        "lost": 0,
+        "vs_original": {
+          "cap": 10,
+          "gained": 10,
+          "lost": 0,
+          "calls": 864,
+          "input_tokens": 1843325,
+          "output_tokens": 228373
+        }
+      },
+      "11": {
+        "tasks": 297,
+        "submitted": 206,
+        "calls": 2772,
+        "input_tokens": 4942076,
+        "output_tokens": 652771,
+        "passed": 64,
+        "rate": 0.21548821548821548,
+        "gained": 1,
+        "lost": 0,
+        "vs_original": {
+          "cap": 10,
+          "gained": 11,
+          "lost": 0,
+          "calls": 1027,
+          "input_tokens": 2213619,
+          "output_tokens": 279831
+        }
+      },
+      "12": {
+        "tasks": 297,
+        "submitted": 206,
+        "calls": 2912,
+        "input_tokens": 5264958,
+        "output_tokens": 694312,
+        "passed": 64,
+        "rate": 0.21548821548821548,
+        "gained": 0,
+        "lost": 0,
+        "vs_original": {
+          "cap": 10,
+          "gained": 11,
+          "lost": 0,
+          "calls": 1167,
+          "input_tokens": 2536501,
+          "output_tokens": 321372
+        }
+      },
+      "13": {
+        "tasks": 297,
+        "submitted": 206,
+        "calls": 2989,
+        "input_tokens": 5443583,
+        "output_tokens": 714070,
+        "passed": 64,
+        "rate": 0.21548821548821548,
+        "gained": 0,
+        "lost": 0,
+        "vs_original": {
+          "cap": 10,
+          "gained": 11,
+          "lost": 0,
+          "calls": 1244,
+          "input_tokens": 2715126,
+          "output_tokens": 341130
+        }
+      },
+      "14": {
+        "tasks": 297,
+        "submitted": 206,
+        "calls": 3032,
+        "input_tokens": 5538272,
+        "output_tokens": 725373,
+        "passed": 64,
+        "rate": 0.21548821548821548,
+        "gained": 0,
+        "lost": 0,
+        "vs_original": {
+          "cap": 10,
+          "gained": 11,
+          "lost": 0,
+          "calls": 1287,
+          "input_tokens": 2809815,
+          "output_tokens": 352433
+        }
+      },
+      "15": {
+        "tasks": 297,
+        "submitted": 206,
+        "calls": 3059,
+        "input_tokens": 5595006,
+        "output_tokens": 732019,
+        "passed": 64,
+        "rate": 0.21548821548821548,
+        "gained": 0,
+        "lost": 0,
+        "vs_original": {
+          "cap": 10,
+          "gained": 11,
+          "lost": 0,
+          "calls": 1314,
+          "input_tokens": 2866549,
+          "output_tokens": 359079
+        }
+      },
+      "16": {
+        "tasks": 297,
+        "submitted": 206,
+        "calls": 3078,
+        "input_tokens": 5634614,
+        "output_tokens": 735265,
+        "passed": 64,
+        "rate": 0.21548821548821548,
+        "gained": 0,
+        "lost": 0,
+        "vs_original": {
+          "cap": 10,
+          "gained": 11,
+          "lost": 0,
+          "calls": 1333,
+          "input_tokens": 2906157,
+          "output_tokens": 362325
+        }
+      },
+      "17": {
+        "tasks": 297,
+        "submitted": 206,
+        "calls": 3091,
+        "input_tokens": 5660729,
+        "output_tokens": 737235,
+        "passed": 64,
+        "rate": 0.21548821548821548,
+        "gained": 0,
+        "lost": 0,
+        "vs_original": {
+          "cap": 10,
+          "gained": 11,
+          "lost": 0,
+          "calls": 1346,
+          "input_tokens": 2932272,
+          "output_tokens": 364295
+        }
+      },
+      "18": {
+        "tasks": 297,
+        "submitted": 206,
+        "calls": 3099,
+        "input_tokens": 5676176,
+        "output_tokens": 738254,
+        "passed": 64,
+        "rate": 0.21548821548821548,
+        "gained": 0,
+        "lost": 0,
+        "vs_original": {
+          "cap": 10,
+          "gained": 11,
+          "lost": 0,
+          "calls": 1354,
+          "input_tokens": 2947719,
+          "output_tokens": 365314
+        }
+      },
+      "19": {
+        "tasks": 297,
+        "submitted": 206,
+        "calls": 3103,
+        "input_tokens": 5683828,
+        "output_tokens": 738731,
+        "passed": 64,
+        "rate": 0.21548821548821548,
+        "gained": 0,
+        "lost": 0,
+        "vs_original": {
+          "cap": 10,
+          "gained": 11,
+          "lost": 0,
+          "calls": 1358,
+          "input_tokens": 2955371,
+          "output_tokens": 365791
+        }
+      },
+      "20": {
+        "tasks": 297,
+        "submitted": 206,
+        "calls": 3103,
+        "input_tokens": 5683828,
+        "output_tokens": 738731,
+        "passed": 64,
+        "rate": 0.21548821548821548,
+        "gained": 0,
+        "lost": 0,
+        "vs_original": {
+          "cap": 10,
+          "gained": 11,
+          "lost": 0,
+          "calls": 1358,
+          "input_tokens": 2955371,
+          "output_tokens": 365791
+        }
+      }
+    },
+    "seed_coder": {
+      "3": {
+        "tasks": 297,
+        "submitted": 38,
+        "calls": 891,
+        "input_tokens": 890773,
+        "output_tokens": 262620,
+        "passed": 18,
+        "rate": 0.06060606060606061,
+        "gained": 18,
+        "lost": 0,
+        "vs_original": {
+          "cap": 3,
+          "gained": 0,
+          "lost": 0,
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        }
+      },
+      "4": {
+        "tasks": 297,
+        "submitted": 70,
+        "calls": 1175,
+        "input_tokens": 1401490,
+        "output_tokens": 346442,
+        "passed": 29,
+        "rate": 0.09764309764309764,
+        "gained": 11,
+        "lost": 0,
+        "vs_original": {
+          "cap": 4,
+          "gained": 0,
+          "lost": 0,
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        }
+      },
+      "5": {
+        "tasks": 297,
+        "submitted": 81,
+        "calls": 1442,
+        "input_tokens": 1963340,
+        "output_tokens": 431217,
+        "passed": 32,
+        "rate": 0.10774410774410774,
+        "gained": 3,
+        "lost": 0,
+        "vs_original": {
+          "cap": 5,
+          "gained": 0,
+          "lost": 0,
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        }
+      },
+      "6": {
+        "tasks": 297,
+        "submitted": 91,
+        "calls": 1702,
+        "input_tokens": 2514233,
+        "output_tokens": 515263,
+        "passed": 34,
+        "rate": 0.11447811447811448,
+        "gained": 2,
+        "lost": 0,
+        "vs_original": {
+          "cap": 6,
+          "gained": 1,
+          "lost": 0,
+          "calls": 86,
+          "input_tokens": 177257,
+          "output_tokens": 25030
+        }
+      },
+      "7": {
+        "tasks": 297,
+        "submitted": 96,
+        "calls": 1956,
+        "input_tokens": 3055557,
+        "output_tokens": 598466,
+        "passed": 35,
+        "rate": 0.11784511784511785,
+        "gained": 1,
+        "lost": 0,
+        "vs_original": {
+          "cap": 7,
+          "gained": 2,
+          "lost": 0,
+          "calls": 295,
+          "input_tokens": 635812,
+          "output_tokens": 102101
+        }
+      },
+      "8": {
+        "tasks": 297,
+        "submitted": 101,
+        "calls": 2209,
+        "input_tokens": 3594936,
+        "output_tokens": 681705,
+        "passed": 36,
+        "rate": 0.12121212121212122,
+        "gained": 1,
+        "lost": 0,
+        "vs_original": {
+          "cap": 8,
+          "gained": 3,
+          "lost": 0,
+          "calls": 525,
+          "input_tokens": 1133101,
+          "output_tokens": 182360
+        }
+      },
+      "9": {
+        "tasks": 297,
+        "submitted": 107,
+        "calls": 2461,
+        "input_tokens": 4134117,
+        "output_tokens": 770761,
+        "passed": 37,
+        "rate": 0.12457912457912458,
+        "gained": 1,
+        "lost": 0,
+        "vs_original": {
+          "cap": 9,
+          "gained": 4,
+          "lost": 0,
+          "calls": 770,
+          "input_tokens": 1659890,
+          "output_tokens": 270709
+        }
+      },
+      "10": {
+        "tasks": 297,
+        "submitted": 110,
+        "calls": 2703,
+        "input_tokens": 4655896,
+        "output_tokens": 849200,
+        "passed": 39,
+        "rate": 0.13131313131313133,
+        "gained": 2,
+        "lost": 0,
+        "vs_original": {
+          "cap": 10,
+          "gained": 6,
+          "lost": 0,
+          "calls": 1009,
+          "input_tokens": 2176347,
+          "output_tokens": 348736
+        }
+      },
+      "11": {
+        "tasks": 297,
+        "submitted": 112,
+        "calls": 2857,
+        "input_tokens": 4990356,
+        "output_tokens": 903019,
+        "passed": 39,
+        "rate": 0.13131313131313133,
+        "gained": 0,
+        "lost": 0,
+        "vs_original": {
+          "cap": 10,
+          "gained": 6,
+          "lost": 0,
+          "calls": 1163,
+          "input_tokens": 2510807,
+          "output_tokens": 402555
+        }
+      },
+      "12": {
+        "tasks": 297,
+        "submitted": 112,
+        "calls": 2900,
+        "input_tokens": 5071324,
+        "output_tokens": 909046,
+        "passed": 40,
+        "rate": 0.13468013468013468,
+        "gained": 1,
+        "lost": 0,
+        "vs_original": {
+          "cap": 10,
+          "gained": 7,
+          "lost": 0,
+          "calls": 1206,
+          "input_tokens": 2591775,
+          "output_tokens": 408582
+        }
+      },
+      "13": {
+        "tasks": 297,
+        "submitted": 112,
+        "calls": 2929,
+        "input_tokens": 5126995,
+        "output_tokens": 914203,
+        "passed": 41,
+        "rate": 0.13804713804713806,
+        "gained": 1,
+        "lost": 0,
+        "vs_original": {
+          "cap": 10,
+          "gained": 8,
+          "lost": 0,
+          "calls": 1235,
+          "input_tokens": 2647446,
+          "output_tokens": 413739
+        }
+      },
+      "14": {
+        "tasks": 297,
+        "submitted": 112,
+        "calls": 2947,
+        "input_tokens": 5162912,
+        "output_tokens": 917984,
+        "passed": 41,
+        "rate": 0.13804713804713806,
+        "gained": 0,
+        "lost": 0,
+        "vs_original": {
+          "cap": 10,
+          "gained": 8,
+          "lost": 0,
+          "calls": 1253,
+          "input_tokens": 2683363,
+          "output_tokens": 417520
+        }
+      },
+      "15": {
+        "tasks": 297,
+        "submitted": 112,
+        "calls": 2964,
+        "input_tokens": 5197669,
+        "output_tokens": 920986,
+        "passed": 41,
+        "rate": 0.13804713804713806,
+        "gained": 0,
+        "lost": 0,
+        "vs_original": {
+          "cap": 10,
+          "gained": 8,
+          "lost": 0,
+          "calls": 1270,
+          "input_tokens": 2718120,
+          "output_tokens": 420522
+        }
+      },
+      "16": {
+        "tasks": 297,
+        "submitted": 112,
+        "calls": 2975,
+        "input_tokens": 5221124,
+        "output_tokens": 923569,
+        "passed": 41,
+        "rate": 0.13804713804713806,
+        "gained": 0,
+        "lost": 0,
+        "vs_original": {
+          "cap": 10,
+          "gained": 8,
+          "lost": 0,
+          "calls": 1281,
+          "input_tokens": 2741575,
+          "output_tokens": 423105
+        }
+      },
+      "17": {
+        "tasks": 297,
+        "submitted": 112,
+        "calls": 2983,
+        "input_tokens": 5238939,
+        "output_tokens": 925744,
+        "passed": 41,
+        "rate": 0.13804713804713806,
+        "gained": 0,
+        "lost": 0,
+        "vs_original": {
+          "cap": 10,
+          "gained": 8,
+          "lost": 0,
+          "calls": 1289,
+          "input_tokens": 2759390,
+          "output_tokens": 425280
+        }
+      },
+      "18": {
+        "tasks": 297,
+        "submitted": 112,
+        "calls": 2987,
+        "input_tokens": 5248344,
+        "output_tokens": 927192,
+        "passed": 41,
+        "rate": 0.13804713804713806,
+        "gained": 0,
+        "lost": 0,
+        "vs_original": {
+          "cap": 10,
+          "gained": 8,
+          "lost": 0,
+          "calls": 1293,
+          "input_tokens": 2768795,
+          "output_tokens": 426728
+        }
+      },
+      "19": {
+        "tasks": 297,
+        "submitted": 112,
+        "calls": 2989,
+        "input_tokens": 5253512,
+        "output_tokens": 928103,
+        "passed": 41,
+        "rate": 0.13804713804713806,
+        "gained": 0,
+        "lost": 0,
+        "vs_original": {
+          "cap": 10,
+          "gained": 8,
+          "lost": 0,
+          "calls": 1295,
+          "input_tokens": 2773963,
+          "output_tokens": 427639
+        }
+      },
+      "20": {
+        "tasks": 297,
+        "submitted": 112,
+        "calls": 2990,
+        "input_tokens": 5255316,
+        "output_tokens": 928271,
+        "passed": 41,
+        "rate": 0.13804713804713806,
+        "gained": 0,
+        "lost": 0,
+        "vs_original": {
+          "cap": 10,
+          "gained": 8,
+          "lost": 0,
+          "calls": 1296,
+          "input_tokens": 2775767,
+          "output_tokens": 427807
+        }
+      }
+    }
+  }
+}

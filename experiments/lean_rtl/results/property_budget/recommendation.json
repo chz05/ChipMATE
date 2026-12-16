@@ -1,0 +1,261 @@
+{
+  "combined": {
+    "cost_choice": {
+      "passed": 203,
+      "calls": 7386,
+      "tasks": 891,
+      "output_tokens": 3108427,
+      "builds": 8,
+      "repairs": 4,
+      "max_calls": 15,
+      "rate": 0.22783389450056116,
+      "mean_calls": 8.289562289562289
+    },
+    "peak_choice": {
+      "passed": 211,
+      "calls": 8421,
+      "tasks": 891,
+      "output_tokens": 3411481,
+      "builds": 8,
+      "repairs": 7,
+      "max_calls": 18,
+      "rate": 0.23681257014590348,
+      "mean_calls": 9.451178451178452
+    },
+    "original": {
+      "passed": 183,
+      "calls": 5348,
+      "tasks": 891,
+      "output_tokens": 2215144,
+      "builds": 3,
+      "repairs": 4,
+      "max_calls": 10,
+      "rate": 0.2053872053872054,
+      "mean_calls": 6.002244668911335
+    },
+    "extended": {
+      "passed": 211,
+      "calls": 9065,
+      "tasks": 891,
+      "output_tokens": 3640856,
+      "builds": 8,
+      "repairs": 9,
+      "max_calls": 20,
+      "rate": 0.23681257014590348,
+      "mean_calls": 10.173961840628508
+    }
+  },
+  "goedel": {
+    "cost_choice": {
+      "passed": 104,
+      "calls": 2230,
+      "tasks": 297,
+      "output_tokens": 1659336,
+      "builds": 8,
+      "repairs": 4,
+      "max_calls": 15,
+      "rate": 0.3501683501683502,
+      "mean_calls": 7.508417508417509
+    },
+    "peak_choice": {
+      "passed": 106,
+      "calls": 2680,
+      "tasks": 297,
+      "output_tokens": 1836765,
+      "builds": 8,
+      "repairs": 7,
+      "max_calls": 18,
+      "rate": 0.3569023569023569,
+      "mean_calls": 9.023569023569024
+    },
+    "original": {
+      "passed": 97,
+      "calls": 1909,
+      "tasks": 297,
+      "output_tokens": 1341740,
+      "builds": 3,
+      "repairs": 4,
+      "max_calls": 10,
+      "rate": 0.3265993265993266,
+      "mean_calls": 6.427609427609427
+    },
+    "extended": {
+      "passed": 106,
+      "calls": 2972,
+      "tasks": 297,
+      "output_tokens": 1973854,
+      "builds": 8,
+      "repairs": 9,
+      "max_calls": 20,
+      "rate": 0.3569023569023569,
+      "mean_calls": 10.006734006734007
+    },
+    "paired": {
+      "gained": 9,
+      "lost": 0,
+      "exact_p": 0.00390625
+    },
+    "active": {
+      "3": 297,
+      "4": 272,
+      "5": 225,
+      "6": 208,
+      "7": 199,
+      "8": 192,
+      "9": 187,
+      "10": 182,
+      "11": 176,
+      "12": 148,
+      "13": 137,
+      "14": 71,
+      "15": 40,
+      "16": 20,
+      "17": 10,
+      "18": 7,
+      "19": 6,
+      "20": 1
+    }
+  },
+  "pythagoras": {
+    "cost_choice": {
+      "passed": 62,
+      "calls": 1818,
+      "tasks": 297,
+      "output_tokens": 435030,
+      "builds": 8,
+      "repairs": 0,
+      "max_calls": 11,
+      "rate": 0.20875420875420875,
+      "mean_calls": 6.121212121212121
+    },
+    "peak_choice": {
+      "passed": 64,
+      "calls": 2686,
+      "tasks": 297,
+      "output_tokens": 622383,
+      "builds": 8,
+      "repairs": 6,
+      "max_calls": 17,
+      "rate": 0.21548821548821548,
+      "mean_calls": 9.043771043771043
+    },
+    "original": {
+      "passed": 53,
+      "calls": 1745,
+      "tasks": 297,
+      "output_tokens": 372940,
+      "builds": 3,
+      "repairs": 4,
+      "max_calls": 10,
+      "rate": 0.17845117845117844,
+      "mean_calls": 5.875420875420875
+    },
+    "extended": {
+      "passed": 64,
+      "calls": 3103,
+      "tasks": 297,
+      "output_tokens": 738731,
+      "builds": 8,
+      "repairs": 9,
+      "max_calls": 20,
+      "rate": 0.21548821548821548,
+      "mean_calls": 10.447811447811448
+    },
+    "paired": {
+      "gained": 11,
+      "lost": 0,
+      "exact_p": 0.0009765625
+    },
+    "active": {
+      "3": 297,
+      "4": 271,
+      "5": 252,
+      "6": 245,
+      "7": 241,
+      "8": 237,
+      "9": 236,
+      "10": 236,
+      "11": 163,
+      "12": 140,
+      "13": 77,
+      "14": 43,
+      "15": 27,
+      "16": 19,
+      "17": 13,
+      "18": 8,
+      "19": 4,
+      "20": 0
+    }
+  },
+  "seed_coder": {
+    "cost_choice": {
+      "passed": 39,
+      "calls": 2054,
+      "tasks": 297,
+      "output_tokens": 596465,
+      "builds": 4,
+      "repairs": 7,
+      "max_calls": 14,
+      "rate": 0.13131313131313133,
+      "mean_calls": 6.915824915824916
+    },
+    "peak_choice": {
+      "passed": 41,
+      "calls": 2518,
+      "tasks": 297,
+      "output_tokens": 766237,
+      "builds": 6,
+      "repairs": 7,
+      "max_calls": 16,
+      "rate": 0.13804713804713806,
+      "mean_calls": 8.478114478114477
+    },
+    "original": {
+      "passed": 33,
+      "calls": 1694,
+      "tasks": 297,
+      "output_tokens": 500464,
+      "builds": 3,
+      "repairs": 4,
+      "max_calls": 10,
+      "rate": 0.1111111111111111,
+      "mean_calls": 5.703703703703703
+    },
+    "extended": {
+      "passed": 41,
+      "calls": 2990,
+      "tasks": 297,
+      "output_tokens": 928271,
+      "builds": 8,
+      "repairs": 9,
+      "max_calls": 20,
+      "rate": 0.13804713804713806,
+      "mean_calls": 10.067340067340067
+    },
+    "paired": {
+      "gained": 8,
+      "lost": 0,
+      "exact_p": 0.0078125
+    },
+    "active": {
+      "3": 297,
+      "4": 284,
+      "5": 267,
+      "6": 260,
+      "7": 254,
+      "8": 253,
+      "9": 252,
+      "10": 242,
+      "11": 154,
+      "12": 43,
+      "13": 29,
+      "14": 18,
+      "15": 17,
+      "16": 11,
+      "17": 8,
+      "18": 4,
+      "19": 2,
+      "20": 1
+    }
+  }
+}
