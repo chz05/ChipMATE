@@ -1,0 +1,838 @@
+{
+  "goedel": {
+    "vev2": {
+      "tasks": 156,
+      "passed": 67,
+      "functional_rate": 0.42948717948717946,
+      "before_review": 65,
+      "before_rate": 0.4166666666666667,
+      "previous_passed": 63,
+      "previous_rate": 0.40384615384615385,
+      "rtl": 150,
+      "calls": 459,
+      "reviews": 148,
+      "actions": {
+        "initial": 156,
+        "review": 148,
+        "repair": 129,
+        "restart": 26
+      },
+      "decisions": {
+        "KEEP": 32,
+        "FIX": 68,
+        "INVALID": 48
+      },
+      "accepted_fixes": 56,
+      "failed_fixes": 12,
+      "gained_in_review": [
+        "vev2/Prob012_xnorgate",
+        "vev2/Prob044_vectorgates",
+        "vev2/Prob050_kmap1",
+        "vev2/Prob078_dualedge",
+        "vev2/Prob103_circuit2",
+        "vev2/Prob141_count_clock"
+      ],
+      "lost_in_review": [
+        "vev2/Prob004_vector2",
+        "vev2/Prob076_always_case",
+        "vev2/Prob100_fsm3comb",
+        "vev2/Prob104_mt2015_muxdff"
+      ],
+      "gained_vs_previous": 8,
+      "lost_vs_previous": 4,
+      "output_tokens": 273068,
+      "input_tokens": 924200,
+      "final_outcomes": {
+        "pass": 67,
+        "mismatch": 80,
+        "lean_compile_fail": 4,
+        "compile_fail": 3,
+        "invalid_dsl": 2
+      }
+    },
+    "rtllm": {
+      "tasks": 33,
+      "passed": 5,
+      "functional_rate": 0.15151515151515152,
+      "before_review": 5,
+      "before_rate": 0.15151515151515152,
+      "previous_passed": 5,
+      "previous_rate": 0.15151515151515152,
+      "rtl": 31,
+      "calls": 105,
+      "reviews": 31,
+      "actions": {
+        "initial": 33,
+        "review": 31,
+        "repair": 31,
+        "restart": 10
+      },
+      "decisions": {
+        "INVALID": 12,
+        "FIX": 16,
+        "KEEP": 3
+      },
+      "accepted_fixes": 10,
+      "failed_fixes": 6,
+      "gained_in_review": [],
+      "lost_in_review": [],
+      "gained_vs_previous": 0,
+      "lost_vs_previous": 0,
+      "output_tokens": 49576,
+      "input_tokens": 218504,
+      "final_outcomes": {
+        "mismatch": 26,
+        "pass": 5,
+        "invalid_dsl": 1,
+        "interface_fail": 1
+      }
+    },
+    "chipbench": {
+      "tasks": 30,
+      "passed": 4,
+      "functional_rate": 0.13333333333333333,
+      "before_review": 3,
+      "before_rate": 0.1,
+      "previous_passed": 3,
+      "previous_rate": 0.1,
+      "rtl": 28,
+      "calls": 121,
+      "reviews": 27,
+      "actions": {
+        "initial": 30,
+        "review": 27,
+        "repair": 53,
+        "restart": 11
+      },
+      "decisions": {
+        "KEEP": 2,
+        "FIX": 19,
+        "INVALID": 6
+      },
+      "accepted_fixes": 13,
+      "failed_fixes": 6,
+      "gained_in_review": [
+        "chipbench/self_contain_Prob011_4-bit_carry_look-ahead_adder_circuit"
+      ],
+      "lost_in_review": [],
+      "gained_vs_previous": 1,
+      "lost_vs_previous": 0,
+      "output_tokens": 56358,
+      "input_tokens": 250486,
+      "final_outcomes": {
+        "pass": 4,
+        "invalid_dsl": 2,
+        "mismatch": 24
+      }
+    },
+    "cvdp": {
+      "tasks": 78,
+      "passed": 14,
+      "functional_rate": 0.1794871794871795,
+      "before_review": 14,
+      "before_rate": 0.1794871794871795,
+      "previous_passed": 13,
+      "previous_rate": 0.16666666666666666,
+      "rtl": 64,
+      "calls": 386,
+      "reviews": 63,
+      "actions": {
+        "initial": 78,
+        "repair": 197,
+        "review": 63,
+        "restart": 48
+      },
+      "decisions": {
+        "FIX": 45,
+        "INVALID": 17,
+        "KEEP": 1
+      },
+      "accepted_fixes": 33,
+      "failed_fixes": 12,
+      "gained_in_review": [
+        "cvdp/cvdp_copilot_axis_joiner_0001",
+        "cvdp/cvdp_copilot_palindrome_3b_0002"
+      ],
+      "lost_in_review": [
+        "cvdp/cvdp_copilot_data_bus_controller_0001",
+        "cvdp/cvdp_copilot_reverse_bits_0001"
+      ],
+      "gained_vs_previous": 5,
+      "lost_vs_previous": 4,
+      "output_tokens": 394039,
+      "input_tokens": 1331986,
+      "final_outcomes": {
+        "mismatch": 44,
+        "pass": 14,
+        "invalid_dsl": 7,
+        "lean_compile_fail": 7,
+        "timeout": 3,
+        "tb_incompat": 3
+      }
+    },
+    "total": {
+      "tasks": 297,
+      "passed": 90,
+      "functional_rate": 0.30303030303030304,
+      "before_review": 87,
+      "before_rate": 0.29292929292929293,
+      "previous_passed": 84,
+      "previous_rate": 0.2828282828282828,
+      "rtl": 273,
+      "calls": 1071,
+      "reviews": 269,
+      "actions": {
+        "initial": 297,
+        "review": 269,
+        "repair": 410,
+        "restart": 95
+      },
+      "decisions": {
+        "KEEP": 38,
+        "FIX": 148,
+        "INVALID": 83
+      },
+      "accepted_fixes": 112,
+      "failed_fixes": 36,
+      "gained_in_review": [
+        "chipbench/self_contain_Prob011_4-bit_carry_look-ahead_adder_circuit",
+        "cvdp/cvdp_copilot_axis_joiner_0001",
+        "cvdp/cvdp_copilot_palindrome_3b_0002",
+        "vev2/Prob012_xnorgate",
+        "vev2/Prob044_vectorgates",
+        "vev2/Prob050_kmap1",
+        "vev2/Prob078_dualedge",
+        "vev2/Prob103_circuit2",
+        "vev2/Prob141_count_clock"
+      ],
+      "lost_in_review": [
+        "cvdp/cvdp_copilot_data_bus_controller_0001",
+        "cvdp/cvdp_copilot_reverse_bits_0001",
+        "vev2/Prob004_vector2",
+        "vev2/Prob076_always_case",
+        "vev2/Prob100_fsm3comb",
+        "vev2/Prob104_mt2015_muxdff"
+      ],
+      "gained_vs_previous": 14,
+      "lost_vs_previous": 8,
+      "output_tokens": 773041,
+      "input_tokens": 2725176,
+      "final_outcomes": {
+        "pass": 90,
+        "invalid_dsl": 12,
+        "mismatch": 174,
+        "lean_compile_fail": 11,
+        "timeout": 3,
+        "tb_incompat": 3,
+        "interface_fail": 1,
+        "compile_fail": 3
+      }
+    }
+  },
+  "pythagoras": {
+    "vev2": {
+      "tasks": 156,
+      "passed": 48,
+      "functional_rate": 0.3076923076923077,
+      "before_review": 48,
+      "before_rate": 0.3076923076923077,
+      "previous_passed": 43,
+      "previous_rate": 0.27564102564102566,
+      "rtl": 129,
+      "calls": 732,
+      "reviews": 127,
+      "actions": {
+        "initial": 156,
+        "review": 127,
+        "repair": 353,
+        "restart": 96
+      },
+      "decisions": {
+        "KEEP": 20,
+        "FIX": 73,
+        "INVALID": 34
+      },
+      "accepted_fixes": 58,
+      "failed_fixes": 15,
+      "gained_in_review": [
+        "vev2/Prob029_m2014_q4g",
+        "vev2/Prob034_dff8",
+        "vev2/Prob078_dualedge",
+        "vev2/Prob119_fsm3"
+      ],
+      "lost_in_review": [
+        "vev2/Prob024_hadd",
+        "vev2/Prob036_ringer",
+        "vev2/Prob047_dff8ar",
+        "vev2/Prob050_kmap1"
+      ],
+      "gained_vs_previous": 11,
+      "lost_vs_previous": 6,
+      "output_tokens": 283921,
+      "input_tokens": 1322112,
+      "final_outcomes": {
+        "pass": 48,
+        "mismatch": 78,
+        "lean_compile_fail": 7,
+        "invalid_dsl": 19,
+        "compile_fail": 3,
+        "generation_limit": 1
+      }
+    },
+    "rtllm": {
+      "tasks": 33,
+      "passed": 4,
+      "functional_rate": 0.12121212121212122,
+      "before_review": 5,
+      "before_rate": 0.15151515151515152,
+      "previous_passed": 4,
+      "previous_rate": 0.12121212121212122,
+      "rtl": 23,
+      "calls": 183,
+      "reviews": 23,
+      "actions": {
+        "initial": 33,
+        "repair": 99,
+        "restart": 28,
+        "review": 23
+      },
+      "decisions": {
+        "FIX": 12,
+        "INVALID": 10,
+        "KEEP": 1
+      },
+      "accepted_fixes": 9,
+      "failed_fixes": 3,
+      "gained_in_review": [],
+      "lost_in_review": [
+        "rtllm/sub_64bit"
+      ],
+      "gained_vs_previous": 0,
+      "lost_vs_previous": 0,
+      "output_tokens": 99375,
+      "input_tokens": 361017,
+      "final_outcomes": {
+        "invalid_dsl": 8,
+        "mismatch": 19,
+        "interface_fail": 1,
+        "pass": 4,
+        "lean_compile_fail": 1
+      }
+    },
+    "chipbench": {
+      "tasks": 30,
+      "passed": 2,
+      "functional_rate": 0.06666666666666667,
+      "before_review": 2,
+      "before_rate": 0.06666666666666667,
+      "previous_passed": 1,
+      "previous_rate": 0.03333333333333333,
+      "rtl": 22,
+      "calls": 190,
+      "reviews": 21,
+      "actions": {
+        "initial": 30,
+        "review": 21,
+        "repair": 109,
+        "restart": 30
+      },
+      "decisions": {
+        "INVALID": 3,
+        "FIX": 15,
+        "KEEP": 3
+      },
+      "accepted_fixes": 13,
+      "failed_fixes": 2,
+      "gained_in_review": [],
+      "lost_in_review": [],
+      "gained_vs_previous": 1,
+      "lost_vs_previous": 0,
+      "output_tokens": 59670,
+      "input_tokens": 361985,
+      "final_outcomes": {
+        "pass": 2,
+        "invalid_dsl": 5,
+        "mismatch": 20,
+        "lean_compile_fail": 3
+      }
+    },
+    "cvdp": {
+      "tasks": 78,
+      "passed": 9,
+      "functional_rate": 0.11538461538461539,
+      "before_review": 9,
+      "before_rate": 0.11538461538461539,
+      "previous_passed": 8,
+      "previous_rate": 0.10256410256410256,
+      "rtl": 54,
+      "calls": 442,
+      "reviews": 53,
+      "actions": {
+        "initial": 78,
+        "repair": 245,
+        "review": 53,
+        "restart": 66
+      },
+      "decisions": {
+        "FIX": 39,
+        "INVALID": 11,
+        "KEEP": 3
+      },
+      "accepted_fixes": 30,
+      "failed_fixes": 9,
+      "gained_in_review": [],
+      "lost_in_review": [],
+      "gained_vs_previous": 1,
+      "lost_vs_previous": 0,
+      "output_tokens": 173426,
+      "input_tokens": 1183060,
+      "final_outcomes": {
+        "mismatch": 34,
+        "invalid_dsl": 18,
+        "pass": 9,
+        "timeout": 9,
+        "lean_compile_fail": 6,
+        "tb_incompat": 2
+      }
+    },
+    "total": {
+      "tasks": 297,
+      "passed": 63,
+      "functional_rate": 0.21212121212121213,
+      "before_review": 64,
+      "before_rate": 0.21548821548821548,
+      "previous_passed": 56,
+      "previous_rate": 0.18855218855218855,
+      "rtl": 228,
+      "calls": 1547,
+      "reviews": 224,
+      "actions": {
+        "initial": 297,
+        "review": 224,
+        "repair": 806,
+        "restart": 220
+      },
+      "decisions": {
+        "INVALID": 58,
+        "FIX": 139,
+        "KEEP": 27
+      },
+      "accepted_fixes": 110,
+      "failed_fixes": 29,
+      "gained_in_review": [
+        "vev2/Prob029_m2014_q4g",
+        "vev2/Prob034_dff8",
+        "vev2/Prob078_dualedge",
+        "vev2/Prob119_fsm3"
+      ],
+      "lost_in_review": [
+        "rtllm/sub_64bit",
+        "vev2/Prob024_hadd",
+        "vev2/Prob036_ringer",
+        "vev2/Prob047_dff8ar",
+        "vev2/Prob050_kmap1"
+      ],
+      "gained_vs_previous": 13,
+      "lost_vs_previous": 6,
+      "output_tokens": 616392,
+      "input_tokens": 3228174,
+      "final_outcomes": {
+        "pass": 63,
+        "invalid_dsl": 50,
+        "mismatch": 151,
+        "lean_compile_fail": 17,
+        "timeout": 9,
+        "tb_incompat": 2,
+        "interface_fail": 1,
+        "compile_fail": 3,
+        "generation_limit": 1
+      }
+    }
+  },
+  "seed_coder": {
+    "vev2": {
+      "tasks": 156,
+      "passed": 37,
+      "functional_rate": 0.23717948717948717,
+      "before_review": 37,
+      "before_rate": 0.23717948717948717,
+      "previous_passed": 36,
+      "previous_rate": 0.23076923076923078,
+      "rtl": 104,
+      "calls": 945,
+      "reviews": 102,
+      "actions": {
+        "initial": 156,
+        "review": 102,
+        "repair": 481,
+        "restart": 206
+      },
+      "decisions": {
+        "KEEP": 65,
+        "INVALID": 36,
+        "FIX": 1
+      },
+      "accepted_fixes": 1,
+      "failed_fixes": 0,
+      "gained_in_review": [],
+      "lost_in_review": [],
+      "gained_vs_previous": 4,
+      "lost_vs_previous": 3,
+      "output_tokens": 230612,
+      "input_tokens": 1823290,
+      "final_outcomes": {
+        "pass": 37,
+        "mismatch": 65,
+        "invalid_dsl": 31,
+        "lean_compile_fail": 21,
+        "compile_fail": 2
+      }
+    },
+    "rtllm": {
+      "tasks": 33,
+      "passed": 3,
+      "functional_rate": 0.09090909090909091,
+      "before_review": 3,
+      "before_rate": 0.09090909090909091,
+      "previous_passed": 2,
+      "previous_rate": 0.06060606060606061,
+      "rtl": 14,
+      "calls": 258,
+      "reviews": 14,
+      "actions": {
+        "initial": 33,
+        "repair": 146,
+        "restart": 65,
+        "review": 14
+      },
+      "decisions": {
+        "KEEP": 9,
+        "INVALID": 5
+      },
+      "accepted_fixes": 0,
+      "failed_fixes": 0,
+      "gained_in_review": [],
+      "lost_in_review": [],
+      "gained_vs_previous": 1,
+      "lost_vs_previous": 0,
+      "output_tokens": 75285,
+      "input_tokens": 521837,
+      "final_outcomes": {
+        "lean_compile_fail": 5,
+        "invalid_dsl": 14,
+        "mismatch": 11,
+        "pass": 3
+      }
+    },
+    "chipbench": {
+      "tasks": 30,
+      "passed": 1,
+      "functional_rate": 0.03333333333333333,
+      "before_review": 1,
+      "before_rate": 0.03333333333333333,
+      "previous_passed": 1,
+      "previous_rate": 0.03333333333333333,
+      "rtl": 12,
+      "calls": 233,
+      "reviews": 12,
+      "actions": {
+        "initial": 30,
+        "review": 12,
+        "repair": 140,
+        "restart": 51
+      },
+      "decisions": {
+        "KEEP": 6,
+        "INVALID": 6
+      },
+      "accepted_fixes": 0,
+      "failed_fixes": 0,
+      "gained_in_review": [],
+      "lost_in_review": [],
+      "gained_vs_previous": 0,
+      "lost_vs_previous": 0,
+      "output_tokens": 65366,
+      "input_tokens": 475199,
+      "final_outcomes": {
+        "pass": 1,
+        "invalid_dsl": 14,
+        "lean_compile_fail": 4,
+        "mismatch": 10,
+        "timeout": 1
+      }
+    },
+    "cvdp": {
+      "tasks": 78,
+      "passed": 2,
+      "functional_rate": 0.02564102564102564,
+      "before_review": 2,
+      "before_rate": 0.02564102564102564,
+      "previous_passed": 3,
+      "previous_rate": 0.038461538461538464,
+      "rtl": 11,
+      "calls": 718,
+      "reviews": 11,
+      "actions": {
+        "initial": 78,
+        "repair": 447,
+        "restart": 182,
+        "review": 11
+      },
+      "decisions": {
+        "KEEP": 7,
+        "INVALID": 4
+      },
+      "accepted_fixes": 0,
+      "failed_fixes": 0,
+      "gained_in_review": [],
+      "lost_in_review": [],
+      "gained_vs_previous": 1,
+      "lost_vs_previous": 2,
+      "output_tokens": 345947,
+      "input_tokens": 2236734,
+      "final_outcomes": {
+        "invalid_dsl": 49,
+        "mismatch": 7,
+        "pass": 2,
+        "lean_compile_fail": 18,
+        "timeout": 1,
+        "tb_incompat": 1
+      }
+    },
+    "total": {
+      "tasks": 297,
+      "passed": 43,
+      "functional_rate": 0.1447811447811448,
+      "before_review": 43,
+      "before_rate": 0.1447811447811448,
+      "previous_passed": 42,
+      "previous_rate": 0.1414141414141414,
+      "rtl": 141,
+      "calls": 2154,
+      "reviews": 139,
+      "actions": {
+        "initial": 297,
+        "review": 139,
+        "repair": 1214,
+        "restart": 504
+      },
+      "decisions": {
+        "KEEP": 87,
+        "INVALID": 51,
+        "FIX": 1
+      },
+      "accepted_fixes": 1,
+      "failed_fixes": 0,
+      "gained_in_review": [],
+      "lost_in_review": [],
+      "gained_vs_previous": 6,
+      "lost_vs_previous": 5,
+      "output_tokens": 717210,
+      "input_tokens": 5057060,
+      "final_outcomes": {
+        "pass": 43,
+        "invalid_dsl": 108,
+        "lean_compile_fail": 48,
+        "mismatch": 93,
+        "timeout": 2,
+        "tb_incompat": 1,
+        "compile_fail": 2
+      }
+    }
+  },
+  "oprover": {
+    "vev2": {
+      "tasks": 156,
+      "passed": 42,
+      "functional_rate": 0.2692307692307692,
+      "before_review": 43,
+      "before_rate": 0.27564102564102566,
+      "previous_passed": 34,
+      "previous_rate": 0.21794871794871795,
+      "rtl": 99,
+      "calls": 1014,
+      "reviews": 94,
+      "actions": {
+        "initial": 156,
+        "repair": 661,
+        "review": 94,
+        "restart": 103
+      },
+      "decisions": {
+        "INVALID": 93,
+        "FIX": 1
+      },
+      "accepted_fixes": 1,
+      "failed_fixes": 0,
+      "gained_in_review": [],
+      "lost_in_review": [
+        "vev2/Prob098_circuit7"
+      ],
+      "gained_vs_previous": 10,
+      "lost_vs_previous": 2,
+      "output_tokens": 1105294,
+      "input_tokens": 2101824,
+      "final_outcomes": {
+        "pass": 42,
+        "mismatch": 55,
+        "invalid_dsl": 37,
+        "generation_limit": 4,
+        "lean_compile_fail": 16,
+        "compile_fail": 2
+      }
+    },
+    "rtllm": {
+      "tasks": 33,
+      "passed": 1,
+      "functional_rate": 0.030303030303030304,
+      "before_review": 1,
+      "before_rate": 0.030303030303030304,
+      "previous_passed": 0,
+      "previous_rate": 0.0,
+      "rtl": 20,
+      "calls": 225,
+      "reviews": 18,
+      "actions": {
+        "initial": 33,
+        "review": 18,
+        "repair": 152,
+        "restart": 22
+      },
+      "decisions": {
+        "FIX": 1,
+        "INVALID": 17
+      },
+      "accepted_fixes": 0,
+      "failed_fixes": 1,
+      "gained_in_review": [],
+      "lost_in_review": [],
+      "gained_vs_previous": 1,
+      "lost_vs_previous": 0,
+      "output_tokens": 339946,
+      "input_tokens": 510339,
+      "final_outcomes": {
+        "mismatch": 19,
+        "invalid_dsl": 9,
+        "lean_compile_fail": 3,
+        "pass": 1,
+        "generation_limit": 1
+      }
+    },
+    "chipbench": {
+      "tasks": 30,
+      "passed": 1,
+      "functional_rate": 0.03333333333333333,
+      "before_review": 1,
+      "before_rate": 0.03333333333333333,
+      "previous_passed": 1,
+      "previous_rate": 0.03333333333333333,
+      "rtl": 12,
+      "calls": 229,
+      "reviews": 12,
+      "actions": {
+        "initial": 30,
+        "review": 12,
+        "repair": 157,
+        "restart": 30
+      },
+      "decisions": {
+        "INVALID": 12
+      },
+      "accepted_fixes": 0,
+      "failed_fixes": 0,
+      "gained_in_review": [],
+      "lost_in_review": [],
+      "gained_vs_previous": 0,
+      "lost_vs_previous": 0,
+      "output_tokens": 272197,
+      "input_tokens": 490589,
+      "final_outcomes": {
+        "pass": 1,
+        "invalid_dsl": 14,
+        "mismatch": 11,
+        "lean_compile_fail": 3,
+        "generation_limit": 1
+      }
+    },
+    "cvdp": {
+      "tasks": 78,
+      "passed": 6,
+      "functional_rate": 0.07692307692307693,
+      "before_review": 6,
+      "before_rate": 0.07692307692307693,
+      "previous_passed": 4,
+      "previous_rate": 0.05128205128205128,
+      "rtl": 43,
+      "calls": 551,
+      "reviews": 42,
+      "actions": {
+        "initial": 78,
+        "repair": 363,
+        "review": 42,
+        "restart": 68
+      },
+      "decisions": {
+        "INVALID": 42
+      },
+      "accepted_fixes": 0,
+      "failed_fixes": 0,
+      "gained_in_review": [],
+      "lost_in_review": [],
+      "gained_vs_previous": 2,
+      "lost_vs_previous": 0,
+      "output_tokens": 767135,
+      "input_tokens": 1773646,
+      "final_outcomes": {
+        "mismatch": 27,
+        "invalid_dsl": 26,
+        "pass": 6,
+        "timeout": 9,
+        "lean_compile_fail": 8,
+        "generation_limit": 1,
+        "tb_incompat": 1
+      }
+    },
+    "total": {
+      "tasks": 297,
+      "passed": 50,
+      "functional_rate": 0.16835016835016836,
+      "before_review": 51,
+      "before_rate": 0.1717171717171717,
+      "previous_passed": 39,
+      "previous_rate": 0.13131313131313133,
+      "rtl": 174,
+      "calls": 2019,
+      "reviews": 166,
+      "actions": {
+        "initial": 297,
+        "review": 166,
+        "repair": 1333,
+        "restart": 223
+      },
+      "decisions": {
+        "INVALID": 164,
+        "FIX": 2
+      },
+      "accepted_fixes": 1,
+      "failed_fixes": 1,
+      "gained_in_review": [],
+      "lost_in_review": [
+        "vev2/Prob098_circuit7"
+      ],
+      "gained_vs_previous": 13,
+      "lost_vs_previous": 2,
+      "output_tokens": 2484572,
+      "input_tokens": 4876398,
+      "final_outcomes": {
+        "pass": 50,
+        "invalid_dsl": 86,
+        "mismatch": 112,
+        "lean_compile_fail": 30,
+        "generation_limit": 7,
+        "timeout": 9,
+        "tb_incompat": 1,
+        "compile_fail": 2
+      }
+    }
+  }
+}

@@ -51,6 +51,23 @@ The API baseline rows in Table 1 (GPT/Claude/DeepSeek/CodeV-R1) are **single-pas
 
 Each BF16 model generated Lean from the hardware specification using [Sparkle 0.2.2](https://github.com/Verilean/sparkle/tree/b50e1bbdd64a9a04795e3b9975c0ee7985616fa5). Sparkle exported SystemVerilog for functional simulation. The following experiments use the same four suites and the original functional tests.
 
+### Agent with specification review · up to ten calls
+
+Each model starts with its own saved first answer. It can repair failed builds or restart after a repeated error. If budget remains after the first successful build, the model reviews the Lean circuit against the public specification once. Only a complete correction that passes the build checks can replace the original candidate. Each task contributes at most one final design to the functional score.
+
+<!-- agent-review-results -->
+
+| BF16 model | VerilogEval V2 | RTLLM V2 | ChipBench-SC | CVDP cid003 | Combined |
+|---|---:|---:|---:|---:|---:|
+| [Goedel-Prover-V3](experiments/lean_rtl/results/agent_review/goedel.csv) | 42.95% | 15.15% | 13.33% | 17.95% | 30.30% |
+| [Pythagoras-Prover-32B](experiments/lean_rtl/results/agent_review/pythagoras.csv) | 30.77% | 12.12% | 6.67% | 11.54% | 21.21% |
+| [Seed-Coder-8B-Instruct](experiments/lean_rtl/results/agent_review/seed_coder.csv) | 23.72% | 9.09% | 3.33% | 2.56% | 14.48% |
+| [OProver-32B](experiments/lean_rtl/results/agent_review/oprover.csv) | 26.92% | 3.03% | 3.33% | 7.69% | 16.84% |
+
+<!-- agent-review-results -->
+
+See the [before-and-after results](experiments/lean_rtl/results/agent_review/README.md) to separate the effect of self-review from changes in the call budget and retry policy. All choices are frozen before benchmark simulation.
+
 ### Agent A · up to five rounds
 
 Agent A starts with the first answer from the Sparkle tutorial run. It can revise the Lean code up to four times using compiler and interface feedback. The first successful RTL export ends the loop. Each task has one final design at most. Golden simulations run only after the selection is frozen.
