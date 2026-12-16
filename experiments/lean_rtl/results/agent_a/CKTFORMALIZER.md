@@ -1,6 +1,6 @@
 # What to borrow from CktFormalizer
 
-This is a design note for a follow-up experiment. The [current Agent A](README.md) stopped at the first RTL export with a valid port adapter. It did not perform a semantic review.
+The [published five-call Agent A](README.md) stopped at the first RTL export with a valid port adapter. The [new ten-call runner](../../agent_review.py) adds a public-specification review. The published scores describe only the five-call policy.
 
 ## How generation works in the paper
 
@@ -18,22 +18,22 @@ The [NL2Chip example command](https://github.com/menik1126/NL2Chip/blob/5f068aa5
 
 In our Goedel run, VerilogEval task `Prob012_xnorgate` requested XNOR. The first design implemented XOR. With both inputs low, the public specification predicts a high output and the generated circuit produces a low output. The design passed the Lean and RTL checks and reached the stopping condition on the first round. A single example derived from the public specification suffices to expose this error. The model did not see a testbench or get a second attempt.
 
-## Proposed single-model experiment
+## Ten-call single-model workflow
 
-Keep the Sparkle guide, four examples, checkpoint, first answer, 8,192-token output cap and five-call limit fixed. Count generation, repair, fresh starts and review against that limit. Local compilation and linting cost no model calls. Test the two policy changes separately, then together.
+The controller allows at most ten model turns per task, counting the archived first answer as turn one. Repair, fresh starts and one optional review share the remaining nine turns. Each turn allows 8,192 output tokens. The Sparkle guide, four examples, checkpoint and initial response match the published run. Local compilation and linting cost no model turns. A direct comparison against the five-call policy would combine changes in budget, recovery and review.
 
 ```mermaid
 flowchart TD
     A[Public specification and interface] --> B[Generate Lean]
     B --> C[Compile in Lean, export RTL, check ports and run Icarus lint]
-    C -->|Failure| D{Calls left?}
+    C -->|Failure| D{Fewer than ten calls?}
     D -->|No| E[Record failure]
     D -->|Yes| F{Repeated failure?}
     F -->|Yes| B
     F -->|No| G[Repair Lean with the latest diagnostic]
     G --> C
     C -->|Success| H[Save a compilable candidate]
-    H --> I{Calls left?}
+    H --> I{Fewer than ten calls?}
     I -->|No| J[Freeze one design]
     I -->|Yes| K[One review against the public specification]
     K -->|KEEP or UNKNOWN| J
@@ -47,25 +47,18 @@ flowchart TD
 1. **Recovery from repeated errors.** If a correction reproduces the same invalid body or repeats the same primary diagnostic, give the next call a fresh start from the original specification. Keep the seed schedule and count that call against the same limit.
 2. **Review after export.** When a candidate builds and budget remains, spend one remaining call on a public-specification review by the same model. Save the current candidate before the review. Require one concrete discrepancy or a decision to keep it. Validate a proposed Lean replacement with the same front end and standalone Icarus lint. Keep the prior candidate if the review is invalid or the replacement fails to build. No reference RTL, golden testbench, second model or synthesis is involved.
 
-For example, a review can be as small as this.
+### Where each rule is enforced
 
-```text
-Read the public specification, port declarations and your current Lean implementation.
-Check the selected input for each mux value, clock edge, reset polarity and priority,
-widths, bit order and the cycle when each output becomes valid. Ignore inapplicable checks.
-For every event the specification requires, explain when the current Lean code can
-produce it (for example, done or valid asserting, ready becoming active, or an output
-clock toggling). If a required event can never happen, fix the logic. A long wait
-alone is not evidence of an error.
-If the public specification leaves the relevant behavior open, return UNKNOWN.
-If you find no specific contradiction, return KEEP.
-For FIX, give one concrete input or short cycle trace, state what the specification
-requires and what the current design would do, then return one corrected Lean body.
-Preserve the interface. Do not edit Verilog.
-```
+| Responsibility | Implementation |
+|---|---|
+| Write a restricted Lean body and preserve the port contract | [Original prompt and expression checks](../../rtlflow.py) |
+| Correct a build failure from the previous answer and diagnostic | [Repair prompt](../../agent_a.py#L34) |
+| Check behavior, control, timing and progress against the public requirements | [Review prompt and response parser](../../agent_review.py#L17) |
+| Count attempts, restart on repeated failures, retain a fallback and freeze one design | [Controller](../../agent_review.py) |
+| Run functional evaluation only after the choices are frozen | Offline `score` action |
 
-For example, if the specification gives synchronous reset priority over enable, set both high on the same rising edge and choose nonzero data. Compare the required cleared value with the next state in Lean. For a two-cycle pipeline, track one distinctive input through successive registers. The model reasons through these examples from the text. It has no automatic proof that its interpretation is right.
+The reviewer receives the original public request and the current Lean implementation. It decides whether each required event can occur. An extended delay alone does not justify changing the design. A `FIX` requires an input or cycle trace, distinct expected and predicted results and a complete replacement body. The parser checks this structure. Only a replacement that passes all build checks can take the place of the saved design. The model can still misinterpret a specification or propose an incorrect fix.
 
-Suppose the first buildable candidate appears on call three. Call four can return a counterexample and a complete Lean replacement together. Keep the third candidate if the response lacks an input trace, the expected and predicted values do not differ, or the new build fails. Otherwise select the replacement. End the trajectory after that decision. If call five produced the first buildable candidate, select it immediately. These checks can reject a malformed answer but cannot prove a proposed fix is correct.
+The client sends text without a tool list. The controller does not provide a shell, run synthesis or include any simulation verdict in the model context. Model instructions cover decisions the model must make. The controller enforces the stopping and evaluation rules.
 
-Freeze the choices for every task before simulation. Score the selected designs for the official functional rate. Separately score the saved pre-review designs offline to count corrected and newly broken cases. Include tasks that initially compiled. Also report RTL export rate, calls and total input and output tokens. Keep all evaluation results outside the model context.
+See [run instructions](../../README.md#agent-with-specification-review) for offline input validation, execution and scoring.

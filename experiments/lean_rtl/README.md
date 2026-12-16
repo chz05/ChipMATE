@@ -124,6 +124,19 @@ python3 -B agent_a.py score --model goedel --workers 16
 
 The optional `prepare` step checks the prompts and recompiles the first answers without model requests. The repair loop reuses cached responses on restart under the same manifest. The first answer counts toward `--rounds` (default 5). Use a separate `--out` for a fresh run or a different cap. Only `repair` needs the model endpoint. Score after the repair process has frozen the selection. Runs stay in `runs/agent_a_all/<model>` by default. The archived [first pilot](results/agent_a_vev2/README.md) used an earlier diagnostic parser and is excluded from these results.
 
+## Agent with specification review
+
+The [ten-call workflow](results/agent_a/CKTFORMALIZER.md#ten-call-single-model-workflow) uses the same private tutorial inputs and model keys as Agent A. It keeps its own results under `runs/agent_review/<model>`. The published five-call runs remain unchanged.
+
+```bash
+python3 -B test_agent_review.py
+python3 -B agent_review.py check --model goedel
+python3 -B agent_review.py run --model goedel --workers 12
+python3 -B agent_review.py score --model goedel --workers 12
+```
+
+Only `run` needs a model endpoint. The saved first answer counts toward the ten-turn limit. After the first successful build, the same model spends one remaining turn on review. If the tenth turn is the first successful build, that candidate is frozen immediately. The `score` action reads the frozen selection and reports functional rates across all tasks. See `round_*/prompt.txt` in a private run for the actual prompt sent on each turn.
+
 ## Historical CKTLean experiments
 
 [Model comparison](results/MODELS.md) · [Goedel precision study](results/README.md)
