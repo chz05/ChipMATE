@@ -36,6 +36,20 @@ def absent():
 
 
 class TestBudget(unittest.TestCase):
+    def test_predefined_tolerance_and_paired_test(self):
+        import recommend
+        def outcome(b, r, n, cost):
+            return dict(passed=n, tasks=297, calls=cost, output_tokens=cost*100,
+                        builds=b, repairs=r, max_calls=3+b+r)
+        data = recommend.recommend({'toy': {'3+4': outcome(3, 4, 77, 900),
+                                            '4+3': outcome(4, 3, 78, 1100),
+                                            '8+9': outcome(8, 9, 80, 1300)}})
+        self.assertEqual(data['cost_choice']['passed'], 78)
+        self.assertEqual(data['peak_choice']['passed'], 80)
+        self.assertEqual(recommend.paired(0, 0), 1)
+        self.assertAlmostEqual(recommend.paired(6, 0), 0.03125)
+        self.assertAlmostEqual(recommend.paired(1, 5), 0.21875)
+
     def test_split_caps_reach_build_and_repair_independently(self):
         import allocation
         requests = [call(7), call(9), reject(0), reject(1), reject(2), rtl(10, 'fail'),
