@@ -32,6 +32,18 @@ flowchart TD
 
 For diagnosis, score every distinct native candidate in the same black-box batch after freezing all policies. Report the fraction of tasks with at least one passing candidate as a hindsight upper bound only. Split losses into missing correct candidates and selection errors. Report formal coverage separately. This is an exploratory experiment on previously used tasks. The complete VerilogEval study used the NVlabs evaluator, so we retain that evaluator for continuity. Other suites use the existing ChipMATE functional evaluators.
 
+## Implementation of the fixed-pool comparison
+
+**6. First three candidates.** [Freeze V+P](select_base.py) once. The first comparison uses the 3×3 Python agreement scores. [Build requirements](select_spec.py) from the question and ports alone. On VerilogEval use the archived Inkling-2-Mini and Goedel-Prover-V3 readings. Elsewhere use two independent prompts to Inkling-2-Mini, with separate seeds, no shared history and at most one syntax retry each. They can have correlated errors. Use a checked whole-domain equality between the readings or a complete explicit table, bit equation or transition relation parsed from the public text. A single typed reading is diagnostic only.
+
+**7. Existing trajectory.** Run the same [verifier](select_verify.py) on every distinct original RTL in the unmodified three-round trajectory. Both comparisons use the same verification evidence. A response repeated verbatim in one task is checked and scored once. The two comparisons use different baseline selectors. Compare each with its own control.
+
+For each candidate, check the declared port names, directions and widths at default parameters. A private copy may rename the top or specialize simple parameter declarations, subject to matching simulation on the original stimulus. Import the binary function or visible output-state transition and have Lean check universal equality. A proved step is lifted to all finite traces starting at a common arbitrary state. These claims assume correct translation and a faithful formal specification. Replay is exhaustive up to eight input and state bits and sampled above that. No claim covers X/Z behavior, hidden state, initial values or general asynchronous logic.
+
+A full switch needs both a witnessed violation and a proved replacement. A prose-only disagreement additionally needs two Python references agreeing with the formal specification at the witness. For structural ports and explicit asynchronous reset values only, check the corresponding narrower theorem on both candidates. The reset check extracts directly wired reset constants from process lowering, without logic synthesis, and replays the assertion edge. These local certificates are never counted as full equivalence. Avoid changes involving explicit initialization or a proved incumbent. Break ties by full certificate, original Python predictions and then candidate order. Reject alternatives that fail to run on the baseline stimulus.
+
+**8. Diagnostic waveform check.** For fully specified consecutive transitions in public waveform tables, check the finite conjunction in Lean and replay it on native RTL. This check cannot trigger a switch. The [freeze](select_freeze.py) records these diagnostics and commits to the original candidate bytes, four selections, fixed tools and all proof records before any [black-box scoring](loop_score.py).
+
 ## Superseded pilot, excluded from every comparison below
 
 The following protocol preceded the decision to leave both original agents untouched. The four additional Verilog retries and the proposed feedback to V are **excluded**. They have no effect on task selection, formal feedback, rankings, scores or upper bounds. The pilot was never graded.
