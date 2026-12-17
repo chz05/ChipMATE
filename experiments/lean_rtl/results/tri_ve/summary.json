@@ -1,0 +1,255 @@
+{
+  "arms": {
+    "first": {
+      "both": 0,
+      "by_method": {},
+      "by_route": {},
+      "changed": 0,
+      "gained": 0,
+      "lost": 0,
+      "outcomes": {
+        "compile_fail": 5,
+        "mismatch": 14,
+        "pass": 137
+      },
+      "parent": null,
+      "passed": 137,
+      "proved": 0,
+      "proved_unpassed": 0,
+      "tasks": 156,
+      "typed": 0
+    },
+    "g_import": {
+      "both": 56,
+      "by_method": {
+        "agent": 57
+      },
+      "by_route": {
+        "livehd": 47,
+        "livehd_step": 6,
+        "sparkle": 3,
+        "sparkle_step": 1
+      },
+      "changed": 2,
+      "gained": 0,
+      "lost": 0,
+      "outcomes": {
+        "compile_fail": 3,
+        "mismatch": 16,
+        "pass": 137
+      },
+      "parent": "g_repair",
+      "passed": 137,
+      "proved": 57,
+      "proved_unpassed": 1,
+      "tasks": 156,
+      "typed": 112
+    },
+    "g_repair": {
+      "both": 54,
+      "by_method": {
+        "agent": 55
+      },
+      "by_route": {
+        "livehd": 47,
+        "livehd_step": 5,
+        "sparkle": 2,
+        "sparkle_step": 1
+      },
+      "changed": 0,
+      "gained": 0,
+      "lost": 0,
+      "outcomes": {
+        "compile_fail": 3,
+        "mismatch": 16,
+        "pass": 137
+      },
+      "parent": "g_select",
+      "passed": 137,
+      "proved": 55,
+      "proved_unpassed": 1,
+      "tasks": 156,
+      "typed": 112
+    },
+    "g_select": {
+      "both": 53,
+      "by_method": {
+        "agent": 54
+      },
+      "by_route": {
+        "livehd": 46,
+        "livehd_step": 5,
+        "sparkle": 2,
+        "sparkle_step": 1
+      },
+      "changed": 0,
+      "gained": 0,
+      "lost": 0,
+      "outcomes": {
+        "compile_fail": 3,
+        "mismatch": 16,
+        "pass": 137
+      },
+      "parent": "vp",
+      "passed": 137,
+      "proved": 54,
+      "proved_unpassed": 1,
+      "tasks": 156,
+      "typed": 112
+    },
+    "g_trace": {
+      "both": 56,
+      "by_method": {
+        "agent": 57
+      },
+      "by_route": {
+        "livehd": 47,
+        "livehd_step": 6,
+        "sparkle": 3,
+        "sparkle_step": 1
+      },
+      "changed": 0,
+      "gained": 0,
+      "lost": 0,
+      "outcomes": {
+        "compile_fail": 3,
+        "mismatch": 16,
+        "pass": 137
+      },
+      "parent": "g_import",
+      "passed": 137,
+      "proved": 57,
+      "proved_unpassed": 1,
+      "tasks": 156,
+      "typed": 112
+    },
+    "i_import": {
+      "both": 67,
+      "by_method": {
+        "agent": 19,
+        "solver": 51
+      },
+      "by_route": {
+        "livehd": 51,
+        "livehd_step": 14,
+        "sparkle": 4,
+        "sparkle_step": 1
+      },
+      "changed": 3,
+      "gained": 0,
+      "lost": 1,
+      "outcomes": {
+        "compile_fail": 3,
+        "mismatch": 17,
+        "pass": 136
+      },
+      "parent": "i_repair",
+      "passed": 136,
+      "proved": 70,
+      "proved_unpassed": 3,
+      "tasks": 156,
+      "typed": 114
+    },
+    "i_repair": {
+      "both": 65,
+      "by_method": {
+        "agent": 17,
+        "solver": 50
+      },
+      "by_route": {
+        "livehd": 51,
+        "livehd_step": 12,
+        "sparkle": 3,
+        "sparkle_step": 1
+      },
+      "changed": 0,
+      "gained": 0,
+      "lost": 0,
+      "outcomes": {
+        "compile_fail": 3,
+        "mismatch": 16,
+        "pass": 137
+      },
+      "parent": "i_select",
+      "passed": 137,
+      "proved": 67,
+      "proved_unpassed": 2,
+      "tasks": 156,
+      "typed": 114
+    },
+    "i_select": {
+      "both": 64,
+      "by_method": {
+        "agent": 16,
+        "solver": 50
+      },
+      "by_route": {
+        "livehd": 50,
+        "livehd_step": 12,
+        "sparkle": 3,
+        "sparkle_step": 1
+      },
+      "changed": 0,
+      "gained": 0,
+      "lost": 0,
+      "outcomes": {
+        "compile_fail": 3,
+        "mismatch": 16,
+        "pass": 137
+      },
+      "parent": "vp",
+      "passed": 137,
+      "proved": 66,
+      "proved_unpassed": 2,
+      "tasks": 156,
+      "typed": 114
+    },
+    "i_trace": {
+      "both": 67,
+      "by_method": {
+        "agent": 19,
+        "solver": 51
+      },
+      "by_route": {
+        "livehd": 51,
+        "livehd_step": 14,
+        "sparkle": 4,
+        "sparkle_step": 1
+      },
+      "changed": 0,
+      "gained": 0,
+      "lost": 0,
+      "outcomes": {
+        "compile_fail": 3,
+        "mismatch": 17,
+        "pass": 136
+      },
+      "parent": "i_import",
+      "passed": 136,
+      "proved": 70,
+      "proved_unpassed": 3,
+      "tasks": 156,
+      "typed": 114
+    },
+    "vp": {
+      "both": 0,
+      "by_method": {},
+      "by_route": {},
+      "changed": 8,
+      "gained": 1,
+      "lost": 1,
+      "outcomes": {
+        "compile_fail": 3,
+        "mismatch": 16,
+        "pass": 137
+      },
+      "parent": "first",
+      "passed": 137,
+      "proved": 0,
+      "proved_unpassed": 0,
+      "tasks": 156,
+      "typed": 0
+    }
+  },
+  "tasks_sha256": "b2aa327bca3998d090b0e82580d048a7357ff698c19f4685d92bf262e808f97e"
+}

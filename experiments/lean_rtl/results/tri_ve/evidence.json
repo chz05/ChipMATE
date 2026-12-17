@@ -1,0 +1,120 @@
+{
+  "checkpoints": {
+    "G": [
+      "Goedel-Prover-V3",
+      "a3c768ef80fa584bee63777bc68eecaf6c0858ca"
+    ],
+    "I": [
+      "Inkling-2-Mini",
+      "5703cc202c340ac1bfcaa761345d5fd4cfc1d21c"
+    ],
+    "P": [
+      "ChipMATE-P-9B",
+      "dc888404ec7f09239cf790576386841af0b972f1"
+    ],
+    "V": [
+      "ChipMATE-V-9B",
+      "3f3b66e96077801d8420058b407bccb6bf522eb8"
+    ]
+  },
+  "freeze_sha256": "004f191a1e05772c1206dada7f22425cf743e9f0aa43ee902e23f942c112fd5f",
+  "protocol_sha256": "4a66dca5494c2d921dcce21b811bfb011f19f07b708782f4915c073c8fffe1f2",
+  "replayed_bundles": 127,
+  "roles": {
+    "G": {
+      "attribution": {
+        "AMBIGUOUS": 6,
+        "SPEC": 5,
+        "none": 145
+      },
+      "final": {
+        "counterexample": 10,
+        "no_spec": 8,
+        "proved": 57,
+        "unknown": 7,
+        "untranslated": 74
+      },
+      "final_proved_with_python": {
+        "passed": 50,
+        "tasks": 51
+      },
+      "final_proved_without_python": {
+        "passed": 6,
+        "tasks": 6
+      },
+      "initial_selection": {
+        "counterexample": 11,
+        "no_spec": 8,
+        "proved": 54,
+        "unknown": 7,
+        "untranslated": 76
+      },
+      "proposals": {
+        "import": 79,
+        "spec": 9
+      },
+      "specs": {
+        "typed": 112,
+        "unsupported": 34,
+        "untyped": 10
+      },
+      "trace_attempts": {
+        "duplicate": 17,
+        "trace_mismatch": 17
+      },
+      "trace_tasks": 17
+    },
+    "I": {
+      "attribution": {
+        "AMBIGUOUS": 7,
+        "SPEC": 1,
+        "none": 148
+      },
+      "final": {
+        "counterexample": 7,
+        "no_spec": 4,
+        "proved": 70,
+        "unknown": 2,
+        "untranslated": 73
+      },
+      "final_proved_with_python": {
+        "passed": 58,
+        "tasks": 60
+      },
+      "final_proved_without_python": {
+        "passed": 9,
+        "tasks": 10
+      },
+      "initial_selection": {
+        "counterexample": 8,
+        "no_spec": 4,
+        "proved": 66,
+        "unknown": 2,
+        "untranslated": 76
+      },
+      "proposals": {
+        "import": 74,
+        "spec": 1
+      },
+      "specs": {
+        "typed": 114,
+        "unsupported": 35,
+        "untyped": 7
+      },
+      "trace_attempts": {
+        "duplicate": 18,
+        "trace_mismatch": 16
+      },
+      "trace_tasks": 17
+    }
+  },
+  "same_rtl_proved_by_both": {
+    "passed": 54,
+    "tasks": 55
+  },
+  "scores_sha256": "1817d313d003ac26dd9cfa5fa425a121db15071830763795b438c00500d1d1d8",
+  "sequence_theorems": 22,
+  "simulations": 167,
+  "tasks_sha256": "b2aa327bca3998d090b0e82580d048a7357ff698c19f4685d92bf262e808f97e",
+  "waveform_compatibility": 0
+}

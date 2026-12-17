@@ -26,6 +26,8 @@ flowchart TD
     F --> E[Independent black-box scoring]
 ```
 
+[Results of all five attempts](results/tri_ve/README.md) · [Per-task decisions](results/tri_ve/tasks.csv)
+
 ## Protocol recorded before the first measurement
 
 Start with the full VerilogEval V2 suite of 156 public descriptions. Use Goedel-Prover-V3 BF16 and Inkling-2-Mini in **separate** Lean arms with the same Verilog and Python candidates. Keep proof coverage, functional pass rate and the fraction passing both checks separate. An unproved design can enter the functional comparison but never counts as verified. Each policy submits at most one native design per task. Missing submissions stay in the denominator.

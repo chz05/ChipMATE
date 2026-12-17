@@ -49,7 +49,20 @@ The API baseline rows in Table 1 (GPT/Claude/DeepSeek/CodeV-R1) are **single-pas
 
 ## Lean results
 
-[Three-agent workflow and experiment log](experiments/lean_rtl/TRI_AGENT.md) · ChipMATE-V writes RTL, ChipMATE-P simulates the specification, and Lean checks equivalence.
+### ChipMATE-V, ChipMATE-P and Lean on VerilogEval V2
+
+ChipMATE-V-9B writes Verilog. ChipMATE-P-9B supplies executable Python predictions. The Lean agent independently formalizes the public description. Lean checks the imported RTL against that specification for every represented binary input and state. We evaluated one frozen submission per policy on each of the 156 NVlabs tasks. All columns use the full suite as their denominator.
+
+| Policy | Functional pass | Lean proof | Both |
+|---|---:|---:|---:|
+| ChipMATE-V-9B first answer | 87.82% | — | — |
+| ChipMATE-V-9B + ChipMATE-P-9B | 87.82% | — | — |
+| Both + Goedel-Prover-V3, final | 87.82% | 36.54% | 35.90% |
+| Both + Inkling-2-Mini, final | 87.18% | 44.87% | 42.95% |
+
+Neither Lean arm improved the functional rate. Before the optional rewrite for importer compatibility, Inkling reached **87.82%** functional pass and **42.95%** proof coverage. That rewrite cost one previously passing task. [Five workflow iterations](experiments/lean_rtl/TRI_AGENT.md) · [All results and limitations](experiments/lean_rtl/results/tri_ve/README.md)
+
+### Earlier Sparkle experiments
 
 Each BF16 model generated Lean from the hardware specification using [Sparkle 0.2.2](https://github.com/Verilean/sparkle/tree/b50e1bbdd64a9a04795e3b9975c0ee7985616fa5). Sparkle exported SystemVerilog for functional simulation. The following experiments use the same four suites and the original functional tests.
 

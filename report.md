@@ -135,3 +135,20 @@ Goedel-Prover-V3 继续写 Lean 行为模型。每轮 3 对候选，用 1,000 �
 固定 ChipMATE-V-9B 的首轮 Verilog 候选，让 Inkling 写 Lean 行为模型，按第 8 节的流程重新交叉检查和修复。四套综合为 **66.67%**，Goedel 为 **67.34%**。Inkling 在 RTLLM 和 VerilogEval 上更高，在 ChipBench-SC 和 CVDP 上更低。合计仅差两题，一轮实验很难分出优劣。
 
 **输出预算值得优先测试。** 在相同的首轮请求中，Inkling 有 40.85% 的回答触及 4,096 token 上限，Goedel 为 23.01%。单独在 CVDP 上把 Inkling 上限提到 8,192 后，首次生成的 Lean 程序能执行的比例从 29.49% 升到 52.56%。这组对照只测了 Lean 能否运行，尚未验证最终 Verilog 通过率是否提高。[分套结果和复核方法](experiments/lean_rtl/results/inkling_pair/README.md)
+
+## 11. 让 Python 做仿真，Lean 做等价证明
+
+在 VerilogEval V2 的 156 道题上，ChipMATE-V-9B 写 Verilog，ChipMATE-P-9B 独立生成 Python 行为模型。Goedel 或 Inkling 根据公开题面写 `Spec.lean`。工具把 RTL 转成 `Circuit.lean`，Lean 再检查两者对所有已建模输入和状态是否相等。两个模型分开跑，每题每版只交一份 RTL。全部锁定后才做黑盒评分。
+
+| 版本 | 功能通过率 | 已证明 | 两项都通过 |
+|---|---:|---:|---:|
+| Verilog 首答 | 87.82% | — | — |
+| Verilog + Python | 87.82% | — | — |
+| 加入 Goedel-Prover-V3，最终版 | 87.82% | 36.54% | 35.90% |
+| 加入 Inkling-2-Mini，最终版 | 87.18% | 44.87% | 42.95% |
+
+**本轮没有提升功能通过率。** Python 换了 8 份提交，新增和失去各 1 题。两组的反例反馈都只成功修正了 1 份 Lean 规格。Inkling 在这一步保留了 87.82% 的功能通过率，42.95% 的题有证明。为了让转换器接受更多 RTL，下一步又重写了 3 份设计，结果少过 1 题。
+
+**建议保留已通过检查的原设计，让 Lean 提供独立证据。** 出现回退的题去掉了上电初值。自建仿真显示首个时钟沿前输出不同，之后采样的两拍相同。现有定理从相同初态开始，覆盖不到这个差异。下一步优先建模初值、复位和隐藏状态，再考虑增加修复次数。
+
+[五版流程](experiments/lean_rtl/TRI_AGENT.md) · [完整数据与证明来源](experiments/lean_rtl/results/tri_ve/README.md)
