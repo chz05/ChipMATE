@@ -1,0 +1,24 @@
+{
+  "export": "f0bcb2c3c50e0c6935c3baef120db39447a8c133c36f1f3081bcb2d2e77b2171",
+  "inputs": {
+    "full": {
+      "frozen_sha256": "58ed645e9f2ad2af6a9c1333ed004145fd5f21fcdca59b3a500ff1c473b314b6",
+      "max_edits": 10,
+      "max_tokens": 8192,
+      "scores_sha256": "f9047fdaa1c93fea69fa1f65174fceca67f7a01700191f01eec8b0cfb52aefbc",
+      "scoring_sha256": "5d1d723b792fc6209693359472eb3c5ae96dbbdd4e5d11d1c7401981740f3b3c"
+    },
+    "pilot": {
+      "frozen_sha256": "ac7b17a249349281c4e24d53b78bd49b5ff84f33f9902ff9c0d61b3a0a4930d5",
+      "max_edits": 3,
+      "max_tokens": 4096,
+      "scores_sha256": "4809cc2e0ba280ff111c91674c838a335c767b5917108ca3d0e473ad68351f10",
+      "scoring_sha256": "7c78faee46c90794abc63a6ea97167338c0cd8ceed5aefb875d753b27e57b970"
+    }
+  },
+  "report": "c3740352ea975a49cae991cc58be504e33e08770e4f491885c903b83c45805df",
+  "sha256": {
+    "full.csv": "6404436ca6a20c7d38c7faf0da34e7b7d4fb0b4436afa3c38b4067059052f83c",
+    "pilot.csv": "09a260dbecdfd49f1b8594dfc0a25bfe4525d03074e66cabd47e34106f305e9b"
+  }
+}

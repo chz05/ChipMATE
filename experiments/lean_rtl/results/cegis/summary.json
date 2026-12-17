@@ -1,0 +1,717 @@
+{
+  "full": {
+    "all": {
+      "accepted": 2,
+      "all_prior_pass_cex": 0,
+      "attempts": 171,
+      "baseline": 196,
+      "baseline_rate": 0.6599326599326599,
+      "conflicts": 46,
+      "counterexamples": 200,
+      "end_status": {
+        "bounded|bounded": 4,
+        "counterexample|counterexample": 10,
+        "invalid": 1,
+        "proved": 1,
+        "proved|proved": 4,
+        "unknown|unknown": 3,
+        "unsupported": 1,
+        "unsupported|unsupported": 7
+      },
+      "failed_verdicts": {
+        "compile_fail": 13,
+        "mismatch": 83,
+        "tb_incompat": 2,
+        "timeout": 3
+      },
+      "final": 196,
+      "final_rate": 0.6599326599326599,
+      "first_partner": {
+        "other": 2,
+        "rtl": 14,
+        "spec": 13,
+        "unavailable": 2
+      },
+      "gained": 1,
+      "last_witness": {
+        "none": 21,
+        "recurring": 10
+      },
+      "length_stops": 1,
+      "longest_output": 8192,
+      "lost": 1,
+      "missing_other": 11,
+      "missing_python": 3,
+      "n": 297,
+      "novel": 21,
+      "prefixes": {
+        "10": {
+          "accepted": 2,
+          "attempts": 171,
+          "baseline": 196,
+          "baseline_rate": 0.6599326599326599,
+          "final": 196,
+          "final_rate": 0.6599326599326599,
+          "gained": 1,
+          "lost": 1,
+          "n": 297
+        },
+        "3": {
+          "accepted": 2,
+          "attempts": 74,
+          "baseline": 196,
+          "baseline_rate": 0.6599326599326599,
+          "final": 196,
+          "final_rate": 0.6599326599326599,
+          "gained": 1,
+          "lost": 1,
+          "n": 297
+        },
+        "5": {
+          "accepted": 2,
+          "attempts": 108,
+          "baseline": 196,
+          "baseline_rate": 0.6599326599326599,
+          "final": 196,
+          "final_rate": 0.6599326599326599,
+          "gained": 1,
+          "lost": 1,
+          "n": 297
+        }
+      },
+      "prior_replay_observed": 31,
+      "reason": {
+        "accepted": 2,
+        "budget": 10,
+        "inconclusive": 16,
+        "missing_second": 1,
+        "python_regression": 2
+      },
+      "recurring": 145,
+      "repeats": 46,
+      "targeted": 31,
+      "tokens": 135726
+    },
+    "chipbench": {
+      "accepted": 0,
+      "all_prior_pass_cex": 0,
+      "attempts": 33,
+      "baseline": 12,
+      "baseline_rate": 0.4,
+      "conflicts": 5,
+      "counterexamples": 35,
+      "end_status": {
+        "bounded|bounded": 1,
+        "counterexample|counterexample": 2,
+        "unsupported": 1,
+        "unsupported|unsupported": 2
+      },
+      "failed_verdicts": {
+        "compile_fail": 1,
+        "mismatch": 17
+      },
+      "final": 12,
+      "final_rate": 0.4,
+      "first_partner": {
+        "rtl": 4,
+        "spec": 2
+      },
+      "gained": 0,
+      "last_witness": {
+        "none": 4,
+        "recurring": 2
+      },
+      "length_stops": 0,
+      "longest_output": 2169,
+      "lost": 0,
+      "missing_other": 2,
+      "missing_python": 0,
+      "n": 30,
+      "novel": 3,
+      "prefixes": {
+        "10": {
+          "accepted": 0,
+          "attempts": 33,
+          "baseline": 12,
+          "baseline_rate": 0.4,
+          "final": 12,
+          "final_rate": 0.4,
+          "gained": 0,
+          "lost": 0,
+          "n": 30
+        },
+        "3": {
+          "accepted": 0,
+          "attempts": 16,
+          "baseline": 12,
+          "baseline_rate": 0.4,
+          "final": 12,
+          "final_rate": 0.4,
+          "gained": 0,
+          "lost": 0,
+          "n": 30
+        },
+        "5": {
+          "accepted": 0,
+          "attempts": 23,
+          "baseline": 12,
+          "baseline_rate": 0.4,
+          "final": 12,
+          "final_rate": 0.4,
+          "gained": 0,
+          "lost": 0,
+          "n": 30
+        }
+      },
+      "prior_replay_observed": 6,
+      "reason": {
+        "budget": 2,
+        "inconclusive": 4
+      },
+      "recurring": 26,
+      "repeats": 11,
+      "targeted": 6,
+      "tokens": 22985
+    },
+    "cvdp": {
+      "accepted": 0,
+      "all_prior_pass_cex": 0,
+      "attempts": 29,
+      "baseline": 29,
+      "baseline_rate": 0.3717948717948718,
+      "conflicts": 13,
+      "counterexamples": 34,
+      "end_status": {
+        "bounded|bounded": 1,
+        "counterexample|counterexample": 1,
+        "proved": 1,
+        "unsupported|unsupported": 1
+      },
+      "failed_verdicts": {
+        "compile_fail": 6,
+        "mismatch": 38,
+        "tb_incompat": 2,
+        "timeout": 3
+      },
+      "final": 29,
+      "final_rate": 0.3717948717948718,
+      "first_partner": {
+        "rtl": 1,
+        "spec": 3
+      },
+      "gained": 0,
+      "last_witness": {
+        "none": 3,
+        "recurring": 1
+      },
+      "length_stops": 0,
+      "longest_output": 4292,
+      "lost": 0,
+      "missing_other": 9,
+      "missing_python": 0,
+      "n": 78,
+      "novel": 2,
+      "prefixes": {
+        "10": {
+          "accepted": 0,
+          "attempts": 29,
+          "baseline": 29,
+          "baseline_rate": 0.3717948717948718,
+          "final": 29,
+          "final_rate": 0.3717948717948718,
+          "gained": 0,
+          "lost": 0,
+          "n": 78
+        },
+        "3": {
+          "accepted": 0,
+          "attempts": 10,
+          "baseline": 29,
+          "baseline_rate": 0.3717948717948718,
+          "final": 29,
+          "final_rate": 0.3717948717948718,
+          "gained": 0,
+          "lost": 0,
+          "n": 78
+        },
+        "5": {
+          "accepted": 0,
+          "attempts": 16,
+          "baseline": 29,
+          "baseline_rate": 0.3717948717948718,
+          "final": 29,
+          "final_rate": 0.3717948717948718,
+          "gained": 0,
+          "lost": 0,
+          "n": 78
+        }
+      },
+      "prior_replay_observed": 4,
+      "reason": {
+        "budget": 1,
+        "inconclusive": 2,
+        "missing_second": 1
+      },
+      "recurring": 27,
+      "repeats": 9,
+      "targeted": 4,
+      "tokens": 17861
+    },
+    "rtllm": {
+      "accepted": 0,
+      "all_prior_pass_cex": 0,
+      "attempts": 24,
+      "baseline": 26,
+      "baseline_rate": 0.7878787878787878,
+      "conflicts": 12,
+      "counterexamples": 33,
+      "end_status": {
+        "bounded|bounded": 1,
+        "counterexample|counterexample": 2
+      },
+      "failed_verdicts": {
+        "compile_fail": 2,
+        "mismatch": 5
+      },
+      "final": 26,
+      "final_rate": 0.7878787878787878,
+      "first_partner": {
+        "rtl": 1,
+        "spec": 2
+      },
+      "gained": 0,
+      "last_witness": {
+        "none": 1,
+        "recurring": 2
+      },
+      "length_stops": 0,
+      "longest_output": 1319,
+      "lost": 0,
+      "missing_other": 0,
+      "missing_python": 0,
+      "n": 33,
+      "novel": 3,
+      "prefixes": {
+        "10": {
+          "accepted": 0,
+          "attempts": 24,
+          "baseline": 26,
+          "baseline_rate": 0.7878787878787878,
+          "final": 26,
+          "final_rate": 0.7878787878787878,
+          "gained": 0,
+          "lost": 0,
+          "n": 33
+        },
+        "3": {
+          "accepted": 0,
+          "attempts": 9,
+          "baseline": 26,
+          "baseline_rate": 0.7878787878787878,
+          "final": 26,
+          "final_rate": 0.7878787878787878,
+          "gained": 0,
+          "lost": 0,
+          "n": 33
+        },
+        "5": {
+          "accepted": 0,
+          "attempts": 14,
+          "baseline": 26,
+          "baseline_rate": 0.7878787878787878,
+          "final": 26,
+          "final_rate": 0.7878787878787878,
+          "gained": 0,
+          "lost": 0,
+          "n": 33
+        }
+      },
+      "prior_replay_observed": 3,
+      "reason": {
+        "budget": 2,
+        "inconclusive": 1
+      },
+      "recurring": 26,
+      "repeats": 8,
+      "targeted": 3,
+      "tokens": 15794
+    },
+    "vev2": {
+      "accepted": 2,
+      "all_prior_pass_cex": 0,
+      "attempts": 85,
+      "baseline": 129,
+      "baseline_rate": 0.8269230769230769,
+      "conflicts": 16,
+      "counterexamples": 98,
+      "end_status": {
+        "bounded|bounded": 1,
+        "counterexample|counterexample": 5,
+        "invalid": 1,
+        "proved|proved": 4,
+        "unknown|unknown": 3,
+        "unsupported|unsupported": 4
+      },
+      "failed_verdicts": {
+        "compile_fail": 4,
+        "mismatch": 23
+      },
+      "final": 129,
+      "final_rate": 0.8269230769230769,
+      "first_partner": {
+        "other": 2,
+        "rtl": 8,
+        "spec": 6,
+        "unavailable": 2
+      },
+      "gained": 1,
+      "last_witness": {
+        "none": 13,
+        "recurring": 5
+      },
+      "length_stops": 1,
+      "longest_output": 8192,
+      "lost": 1,
+      "missing_other": 0,
+      "missing_python": 3,
+      "n": 156,
+      "novel": 13,
+      "prefixes": {
+        "10": {
+          "accepted": 2,
+          "attempts": 85,
+          "baseline": 129,
+          "baseline_rate": 0.8269230769230769,
+          "final": 129,
+          "final_rate": 0.8269230769230769,
+          "gained": 1,
+          "lost": 1,
+          "n": 156
+        },
+        "3": {
+          "accepted": 2,
+          "attempts": 39,
+          "baseline": 129,
+          "baseline_rate": 0.8269230769230769,
+          "final": 129,
+          "final_rate": 0.8269230769230769,
+          "gained": 1,
+          "lost": 1,
+          "n": 156
+        },
+        "5": {
+          "accepted": 2,
+          "attempts": 55,
+          "baseline": 129,
+          "baseline_rate": 0.8269230769230769,
+          "final": 129,
+          "final_rate": 0.8269230769230769,
+          "gained": 1,
+          "lost": 1,
+          "n": 156
+        }
+      },
+      "prior_replay_observed": 18,
+      "reason": {
+        "accepted": 2,
+        "budget": 5,
+        "inconclusive": 9,
+        "python_regression": 2
+      },
+      "recurring": 66,
+      "repeats": 18,
+      "targeted": 18,
+      "tokens": 79086
+    }
+  },
+  "pilot": {
+    "all": {
+      "accepted": 1,
+      "all_prior_pass_cex": 0,
+      "attempts": 19,
+      "baseline": 196,
+      "baseline_rate": 0.6599326599326599,
+      "conflicts": 8,
+      "counterexamples": 29,
+      "end_status": {
+        "bounded|bounded": 1,
+        "bounded|counterexample": 1,
+        "counterexample|counterexample": 3,
+        "counterexample|unreplayed": 1,
+        "proved|proved": 1,
+        "unsupported": 1
+      },
+      "failed_verdicts": {
+        "compile_fail": 13,
+        "mismatch": 82,
+        "tb_incompat": 2,
+        "timeout": 3
+      },
+      "final": 197,
+      "final_rate": 0.6632996632996633,
+      "first_partner": {
+        "rtl": 2,
+        "spec": 6
+      },
+      "gained": 1,
+      "last_witness": {
+        "none": 3,
+        "novel": 1,
+        "recurring": 4
+      },
+      "length_stops": 0,
+      "longest_output": 1173,
+      "lost": 0,
+      "missing_other": 2,
+      "missing_python": 0,
+      "n": 297,
+      "novel": 4,
+      "prefixes": {
+        "3": {
+          "accepted": 1,
+          "attempts": 19,
+          "baseline": 196,
+          "baseline_rate": 0.6599326599326599,
+          "final": 197,
+          "final_rate": 0.6632996632996633,
+          "gained": 1,
+          "lost": 0,
+          "n": 297
+        }
+      },
+      "prior_replay_observed": 0,
+      "reason": {
+        "accepted": 1,
+        "budget": 5,
+        "inconclusive": 2
+      },
+      "recurring": 15,
+      "repeats": 2,
+      "targeted": 8,
+      "tokens": 11014
+    },
+    "chipbench": {
+      "accepted": 0,
+      "all_prior_pass_cex": 0,
+      "attempts": 3,
+      "baseline": 12,
+      "baseline_rate": 0.4,
+      "conflicts": 4,
+      "counterexamples": 7,
+      "end_status": {
+        "bounded|counterexample": 1
+      },
+      "failed_verdicts": {
+        "compile_fail": 1,
+        "mismatch": 17
+      },
+      "final": 12,
+      "final_rate": 0.4,
+      "first_partner": {
+        "spec": 1
+      },
+      "gained": 0,
+      "last_witness": {
+        "recurring": 1
+      },
+      "length_stops": 0,
+      "longest_output": 868,
+      "lost": 0,
+      "missing_other": 0,
+      "missing_python": 0,
+      "n": 30,
+      "novel": 1,
+      "prefixes": {
+        "3": {
+          "accepted": 0,
+          "attempts": 3,
+          "baseline": 12,
+          "baseline_rate": 0.4,
+          "final": 12,
+          "final_rate": 0.4,
+          "gained": 0,
+          "lost": 0,
+          "n": 30
+        }
+      },
+      "prior_replay_observed": 0,
+      "reason": {
+        "budget": 1
+      },
+      "recurring": 4,
+      "repeats": 0,
+      "targeted": 1,
+      "tokens": 1737
+    },
+    "cvdp": {
+      "accepted": 0,
+      "all_prior_pass_cex": 0,
+      "attempts": 7,
+      "baseline": 29,
+      "baseline_rate": 0.3717948717948718,
+      "conflicts": 0,
+      "counterexamples": 9,
+      "end_status": {
+        "bounded|bounded": 1,
+        "counterexample|counterexample": 1,
+        "counterexample|unreplayed": 1
+      },
+      "failed_verdicts": {
+        "compile_fail": 6,
+        "mismatch": 38,
+        "tb_incompat": 2,
+        "timeout": 3
+      },
+      "final": 29,
+      "final_rate": 0.3717948717948718,
+      "first_partner": {
+        "rtl": 1,
+        "spec": 2
+      },
+      "gained": 0,
+      "last_witness": {
+        "none": 1,
+        "recurring": 2
+      },
+      "length_stops": 0,
+      "longest_output": 710,
+      "lost": 0,
+      "missing_other": 0,
+      "missing_python": 0,
+      "n": 78,
+      "novel": 1,
+      "prefixes": {
+        "3": {
+          "accepted": 0,
+          "attempts": 7,
+          "baseline": 29,
+          "baseline_rate": 0.3717948717948718,
+          "final": 29,
+          "final_rate": 0.3717948717948718,
+          "gained": 0,
+          "lost": 0,
+          "n": 78
+        }
+      },
+      "prior_replay_observed": 0,
+      "reason": {
+        "budget": 2,
+        "inconclusive": 1
+      },
+      "recurring": 5,
+      "repeats": 0,
+      "targeted": 3,
+      "tokens": 2076
+    },
+    "rtllm": {
+      "accepted": 0,
+      "all_prior_pass_cex": 0,
+      "attempts": 6,
+      "baseline": 26,
+      "baseline_rate": 0.7878787878787878,
+      "conflicts": 4,
+      "counterexamples": 10,
+      "end_status": {
+        "counterexample|counterexample": 2
+      },
+      "failed_verdicts": {
+        "compile_fail": 2,
+        "mismatch": 5
+      },
+      "final": 26,
+      "final_rate": 0.7878787878787878,
+      "first_partner": {
+        "rtl": 1,
+        "spec": 1
+      },
+      "gained": 0,
+      "last_witness": {
+        "novel": 1,
+        "recurring": 1
+      },
+      "length_stops": 0,
+      "longest_output": 1173,
+      "lost": 0,
+      "missing_other": 0,
+      "missing_python": 0,
+      "n": 33,
+      "novel": 2,
+      "prefixes": {
+        "3": {
+          "accepted": 0,
+          "attempts": 6,
+          "baseline": 26,
+          "baseline_rate": 0.7878787878787878,
+          "final": 26,
+          "final_rate": 0.7878787878787878,
+          "gained": 0,
+          "lost": 0,
+          "n": 33
+        }
+      },
+      "prior_replay_observed": 0,
+      "reason": {
+        "budget": 2
+      },
+      "recurring": 5,
+      "repeats": 2,
+      "targeted": 2,
+      "tokens": 4253
+    },
+    "vev2": {
+      "accepted": 1,
+      "all_prior_pass_cex": 0,
+      "attempts": 3,
+      "baseline": 129,
+      "baseline_rate": 0.8269230769230769,
+      "conflicts": 0,
+      "counterexamples": 3,
+      "end_status": {
+        "proved|proved": 1,
+        "unsupported": 1
+      },
+      "failed_verdicts": {
+        "compile_fail": 4,
+        "mismatch": 22
+      },
+      "final": 130,
+      "final_rate": 0.8333333333333334,
+      "first_partner": {
+        "spec": 2
+      },
+      "gained": 1,
+      "last_witness": {
+        "none": 2
+      },
+      "length_stops": 0,
+      "longest_output": 1087,
+      "lost": 0,
+      "missing_other": 2,
+      "missing_python": 0,
+      "n": 156,
+      "novel": 0,
+      "prefixes": {
+        "3": {
+          "accepted": 1,
+          "attempts": 3,
+          "baseline": 129,
+          "baseline_rate": 0.8269230769230769,
+          "final": 130,
+          "final_rate": 0.8333333333333334,
+          "gained": 1,
+          "lost": 0,
+          "n": 156
+        }
+      },
+      "prior_replay_observed": 0,
+      "reason": {
+        "accepted": 1,
+        "inconclusive": 1
+      },
+      "recurring": 1,
+      "repeats": 0,
+      "targeted": 2,
+      "tokens": 2948
+    }
+  }
+}

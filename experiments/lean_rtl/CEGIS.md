@@ -1,6 +1,8 @@
 # Repairing native RTL with Lean counterexamples
 
-This pilot extends the [frozen V+P benchmark](LOOP.md). It preserves the two ChipMATE checkpoints and their original algorithm. A separate stage can ask the same Verilog model for new RTL. The earlier [verification-only experiment](UPGRADE.md) could only choose existing RTL.
+This experiment extends the [frozen V+P benchmark](LOOP.md). It preserves the two ChipMATE checkpoints and their original algorithm. A separate stage can ask the same Verilog model for new RTL. The earlier [verification-only experiment](UPGRADE.md) could only choose existing RTL.
+
+The [four-suite follow-up](results/cegis/README.md) screens all 297 original decisions. It allows up to ten edits and uses 8,192 output tokens per Verilog call. The original pilot used a three-edit limit. [Conversion and proof failures](RTL_TO_LEAN_FAILURES.md) are documented separately.
 
 ## Repair loop
 
@@ -18,7 +20,7 @@ flowchart TD
   P -->|"Counterexample from either reading"| R{"Reproduced on native RTL?"}
   R -->|"Yes, budget remains"| X["Run its Python partner and the other spec on the same inputs"]
   X --> F["Give V the requirement, current RTL, actual and expected outputs, and prior counterexamples"]
-  F --> U["ChipMATE-V-9B revises RTL, up to three edits"]
+  F --> U["ChipMATE-V-9B revises RTL, up to ten edits"]
   U --> T
   P -->|"Two full proofs"| G{"Native replay passes old counterexamples and preserves V+P agreement?"}
   G -->|Yes| D["Keep proved native RTL"]
@@ -46,7 +48,7 @@ x = 15#4
 
 The assignment comes from the tactic. Two separate evaluations yield 0 for the circuit and 15 for the specification. After the edit, a new theorem establishes equivalence for every four-bit input. A solver timeout gives no such counterexample. For explicit state machines the runner can also discover a differing trace by execution, replay it on native RTL and certify the concrete discrepancy in Lean.
 
-## Scope and reproduction
+## Original eight-task pilot
 
 The pilot was selected **before** adding matched-partner replay. It covers the eight tasks flagged as suspected RTL errors by the [previous experiment](results/lean_upgrade/README.md). That screen required support from two of three first-round Python programs. This limits the study to a preselected subset. The new trigger within that subset needs no Python vote. The original control is the iterative V+P submission on every task, including those without a repair attempt. No golden design, testbench, benchmark score, Python implementation or Lean implementation appears in a repair prompt.
 

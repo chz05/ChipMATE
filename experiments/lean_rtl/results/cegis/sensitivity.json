@@ -1,0 +1,306 @@
+{
+  "audit": "42cc360ff28bc86de1387c1272d54a1ab4b10f39b8944df3067a2e1b423b8e32",
+  "changes": {
+    "main": {},
+    "no_veto": {
+      "vev2/Prob063_review2015_shiftcount": {
+        "baseline": "pass",
+        "final": "mismatch"
+      },
+      "vev2/Prob073_dff16e": {
+        "baseline": "pass",
+        "final": "mismatch"
+      }
+    },
+    "relation": {
+      "chipbench/self_contain_Prob002_extraneous_items_sequence_detect": {
+        "baseline": "mismatch",
+        "final": "pass"
+      }
+    },
+    "relation_no_veto": {
+      "chipbench/self_contain_Prob002_extraneous_items_sequence_detect": {
+        "baseline": "mismatch",
+        "final": "pass"
+      },
+      "cvdp/cvdp_copilot_convolutional_encoder_0001": {
+        "baseline": "mismatch",
+        "final": "pass"
+      },
+      "rtllm/accu": {
+        "baseline": "mismatch",
+        "final": "mismatch"
+      },
+      "vev2/Prob063_review2015_shiftcount": {
+        "baseline": "pass",
+        "final": "mismatch"
+      },
+      "vev2/Prob073_dff16e": {
+        "baseline": "pass",
+        "final": "mismatch"
+      },
+      "vev2/Prob089_ece241_2014_q5a": {
+        "baseline": "mismatch",
+        "final": "pass"
+      }
+    }
+  },
+  "evidence": {
+    "chipbench/self_contain_Prob002_extraneous_items_sequence_detect/A": {
+      "cbits": 15,
+      "certificate": "fcebfbc38229721739dae7aef625311cb83f4633da829dcce8d67664e2fda3aa",
+      "method": "bit_equalities",
+      "proved": true,
+      "sbits": 11,
+      "terms": 14
+    },
+    "chipbench/self_contain_Prob002_extraneous_items_sequence_detect/B": {
+      "cbits": 15,
+      "certificate": "14d395c3d6aecc2b935103c2a8216fe31217eef307acdd55570bf3ce0e197638",
+      "method": "bit_equalities",
+      "proved": true,
+      "sbits": 11,
+      "terms": 14
+    },
+    "cvdp/cvdp_copilot_convolutional_encoder_0001/A": {
+      "cbits": 4,
+      "certificate": "f92004869d757ad5545116b198b15a5e61731cc6b7cee67f3aa4924ee0774e79",
+      "method": "bit_equalities",
+      "proved": true,
+      "sbits": 4,
+      "terms": 4
+    },
+    "cvdp/cvdp_copilot_convolutional_encoder_0001/B": {
+      "cbits": 4,
+      "certificate": "3fcc2d799e8bcbd1f94457c637de62b4dd1170e1e6768d3304fa002bbe70e0e5",
+      "method": "bit_equalities",
+      "proved": true,
+      "sbits": 2,
+      "terms": 2
+    },
+    "rtllm/accu/A": {
+      "cbits": 23,
+      "certificate": "eeb5c39aee2540c13e69220a68e5a8a7c471caee8c7929926f65fce0bf1f38e6",
+      "method": "bit_equalities",
+      "proved": true,
+      "sbits": 23,
+      "terms": 23
+    },
+    "rtllm/accu/B": {
+      "cbits": 23,
+      "certificate": "2c682ced3cbc57e2a365622adaeb1e8fd06d0be8c1908a51c5d8409c9b1ed15a",
+      "method": "bit_equalities",
+      "proved": true,
+      "sbits": 23,
+      "terms": 23
+    },
+    "vev2/Prob089_ece241_2014_q5a/A": {
+      "cbits": 2,
+      "certificate": "140fddb7ac1915cec5af6fbaea03625e80b572eb5d218ad5c8ec9d15bd7d8a3e",
+      "method": "state_pairs",
+      "proved": true,
+      "sbits": 2,
+      "terms": 3
+    },
+    "vev2/Prob089_ece241_2014_q5a/B": {
+      "cbits": 2,
+      "certificate": "f247c092a13f93faa9746c9d5f390c97912f1c093887049942c6296b24842852",
+      "method": "state_pairs",
+      "proved": true,
+      "sbits": 1,
+      "terms": 3
+    }
+  },
+  "parent": "58ed645e9f2ad2af6a9c1333ed004145fd5f21fcdca59b3a500ff1c473b314b6",
+  "selection": "556bc9e029699ec3d2be0e1c35f6da2df1f147882ae238ba35a03f891b572e7d",
+  "summary": {
+    "main": {
+      "all": {
+        "baseline": 196,
+        "baseline_rate": 0.6599326599326599,
+        "final": 196,
+        "final_rate": 0.6599326599326599,
+        "gained": 1,
+        "lost": 1,
+        "n": 297
+      },
+      "chipbench": {
+        "baseline": 12,
+        "baseline_rate": 0.4,
+        "final": 12,
+        "final_rate": 0.4,
+        "gained": 0,
+        "lost": 0,
+        "n": 30
+      },
+      "cvdp": {
+        "baseline": 29,
+        "baseline_rate": 0.3717948717948718,
+        "final": 29,
+        "final_rate": 0.3717948717948718,
+        "gained": 0,
+        "lost": 0,
+        "n": 78
+      },
+      "rtllm": {
+        "baseline": 26,
+        "baseline_rate": 0.7878787878787878,
+        "final": 26,
+        "final_rate": 0.7878787878787878,
+        "gained": 0,
+        "lost": 0,
+        "n": 33
+      },
+      "vev2": {
+        "baseline": 129,
+        "baseline_rate": 0.8269230769230769,
+        "final": 129,
+        "final_rate": 0.8269230769230769,
+        "gained": 1,
+        "lost": 1,
+        "n": 156
+      }
+    },
+    "no_veto": {
+      "all": {
+        "baseline": 196,
+        "baseline_rate": 0.6599326599326599,
+        "final": 194,
+        "final_rate": 0.6531986531986532,
+        "gained": 1,
+        "lost": 3,
+        "n": 297
+      },
+      "chipbench": {
+        "baseline": 12,
+        "baseline_rate": 0.4,
+        "final": 12,
+        "final_rate": 0.4,
+        "gained": 0,
+        "lost": 0,
+        "n": 30
+      },
+      "cvdp": {
+        "baseline": 29,
+        "baseline_rate": 0.3717948717948718,
+        "final": 29,
+        "final_rate": 0.3717948717948718,
+        "gained": 0,
+        "lost": 0,
+        "n": 78
+      },
+      "rtllm": {
+        "baseline": 26,
+        "baseline_rate": 0.7878787878787878,
+        "final": 26,
+        "final_rate": 0.7878787878787878,
+        "gained": 0,
+        "lost": 0,
+        "n": 33
+      },
+      "vev2": {
+        "baseline": 129,
+        "baseline_rate": 0.8269230769230769,
+        "final": 127,
+        "final_rate": 0.8141025641025641,
+        "gained": 1,
+        "lost": 3,
+        "n": 156
+      }
+    },
+    "relation": {
+      "all": {
+        "baseline": 196,
+        "baseline_rate": 0.6599326599326599,
+        "final": 197,
+        "final_rate": 0.6632996632996633,
+        "gained": 2,
+        "lost": 1,
+        "n": 297
+      },
+      "chipbench": {
+        "baseline": 12,
+        "baseline_rate": 0.4,
+        "final": 13,
+        "final_rate": 0.43333333333333335,
+        "gained": 1,
+        "lost": 0,
+        "n": 30
+      },
+      "cvdp": {
+        "baseline": 29,
+        "baseline_rate": 0.3717948717948718,
+        "final": 29,
+        "final_rate": 0.3717948717948718,
+        "gained": 0,
+        "lost": 0,
+        "n": 78
+      },
+      "rtllm": {
+        "baseline": 26,
+        "baseline_rate": 0.7878787878787878,
+        "final": 26,
+        "final_rate": 0.7878787878787878,
+        "gained": 0,
+        "lost": 0,
+        "n": 33
+      },
+      "vev2": {
+        "baseline": 129,
+        "baseline_rate": 0.8269230769230769,
+        "final": 129,
+        "final_rate": 0.8269230769230769,
+        "gained": 1,
+        "lost": 1,
+        "n": 156
+      }
+    },
+    "relation_no_veto": {
+      "all": {
+        "baseline": 196,
+        "baseline_rate": 0.6599326599326599,
+        "final": 197,
+        "final_rate": 0.6632996632996633,
+        "gained": 4,
+        "lost": 3,
+        "n": 297
+      },
+      "chipbench": {
+        "baseline": 12,
+        "baseline_rate": 0.4,
+        "final": 13,
+        "final_rate": 0.43333333333333335,
+        "gained": 1,
+        "lost": 0,
+        "n": 30
+      },
+      "cvdp": {
+        "baseline": 29,
+        "baseline_rate": 0.3717948717948718,
+        "final": 30,
+        "final_rate": 0.38461538461538464,
+        "gained": 1,
+        "lost": 0,
+        "n": 78
+      },
+      "rtllm": {
+        "baseline": 26,
+        "baseline_rate": 0.7878787878787878,
+        "final": 26,
+        "final_rate": 0.7878787878787878,
+        "gained": 0,
+        "lost": 0,
+        "n": 33
+      },
+      "vev2": {
+        "baseline": 129,
+        "baseline_rate": 0.8269230769230769,
+        "final": 128,
+        "final_rate": 0.8205128205128205,
+        "gained": 2,
+        "lost": 3,
+        "n": 156
+      }
+    }
+  }
+}
