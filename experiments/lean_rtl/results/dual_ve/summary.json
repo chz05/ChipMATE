@@ -1,0 +1,198 @@
+{
+  "results": {
+    "all": {
+      "among_proved": {
+        "first": 27,
+        "previous": 27,
+        "verified": 27
+      },
+      "calls": 1613,
+      "checked_specs": 33,
+      "comparisons": {
+        "exhaustive": 22,
+        "sampled": 6
+      },
+      "counterexamples": 1,
+      "diagnoses": {
+        "AMBIGUOUS": 1
+      },
+      "gained": {
+        "first": 0,
+        "previous": 0
+      },
+      "importers": {
+        "livehd": 22,
+        "livehd_step": 5,
+        "sparkle": 1
+      },
+      "lost": {
+        "first": 106,
+        "previous": 106
+      },
+      "outcomes": {
+        "first": {
+          "compile_fail": 5,
+          "mismatch": 18,
+          "pass": 133
+        },
+        "previous": {
+          "compile_fail": 3,
+          "mismatch": 20,
+          "pass": 133
+        },
+        "verified": {
+          "mismatch": 1,
+          "no_submission": 128,
+          "pass": 27
+        }
+      },
+      "pass_rate": {
+        "first": 0.8525641025641025,
+        "previous": 0.8525641025641025,
+        "verified": 0.17307692307692307
+      },
+      "passed": {
+        "first": 133,
+        "previous": 133,
+        "verified": 27
+      },
+      "proof_fraction": 0.1794871794871795,
+      "proved": 28,
+      "statuses": {
+        "ambiguous": 1,
+        "neither_ready": 65,
+        "proved": 28,
+        "rtl_untranslated": 4,
+        "spec_unchecked": 58
+      },
+      "tasks": 156
+    },
+    "comb": {
+      "among_proved": {
+        "first": 22,
+        "previous": 22,
+        "verified": 22
+      },
+      "calls": 781,
+      "checked_specs": 24,
+      "comparisons": {
+        "exhaustive": 17,
+        "sampled": 6
+      },
+      "counterexamples": 0,
+      "diagnoses": {},
+      "gained": {
+        "first": 0,
+        "previous": 0
+      },
+      "importers": {
+        "livehd": 22,
+        "sparkle": 1
+      },
+      "lost": {
+        "first": 50,
+        "previous": 49
+      },
+      "outcomes": {
+        "first": {
+          "compile_fail": 1,
+          "mismatch": 9,
+          "pass": 72
+        },
+        "previous": {
+          "compile_fail": 1,
+          "mismatch": 10,
+          "pass": 71
+        },
+        "verified": {
+          "mismatch": 1,
+          "no_submission": 59,
+          "pass": 22
+        }
+      },
+      "pass_rate": {
+        "first": 0.8780487804878049,
+        "previous": 0.8658536585365854,
+        "verified": 0.2682926829268293
+      },
+      "passed": {
+        "first": 72,
+        "previous": 71,
+        "verified": 22
+      },
+      "proof_fraction": 0.2804878048780488,
+      "proved": 23,
+      "statuses": {
+        "neither_ready": 12,
+        "proved": 23,
+        "rtl_untranslated": 1,
+        "spec_unchecked": 46
+      },
+      "tasks": 82
+    },
+    "step": {
+      "among_proved": {
+        "first": 5,
+        "previous": 5,
+        "verified": 5
+      },
+      "calls": 832,
+      "checked_specs": 9,
+      "comparisons": {
+        "exhaustive": 5
+      },
+      "counterexamples": 1,
+      "diagnoses": {
+        "AMBIGUOUS": 1
+      },
+      "gained": {
+        "first": 0,
+        "previous": 0
+      },
+      "importers": {
+        "livehd_step": 5
+      },
+      "lost": {
+        "first": 56,
+        "previous": 57
+      },
+      "outcomes": {
+        "first": {
+          "compile_fail": 4,
+          "mismatch": 9,
+          "pass": 61
+        },
+        "previous": {
+          "compile_fail": 2,
+          "mismatch": 10,
+          "pass": 62
+        },
+        "verified": {
+          "no_submission": 69,
+          "pass": 5
+        }
+      },
+      "pass_rate": {
+        "first": 0.8243243243243243,
+        "previous": 0.8378378378378378,
+        "verified": 0.06756756756756757
+      },
+      "passed": {
+        "first": 61,
+        "previous": 62,
+        "verified": 5
+      },
+      "proof_fraction": 0.06756756756756757,
+      "proved": 5,
+      "statuses": {
+        "ambiguous": 1,
+        "neither_ready": 53,
+        "proved": 5,
+        "rtl_untranslated": 3,
+        "spec_unchecked": 12
+      },
+      "tasks": 74
+    }
+  },
+  "sha256": "8c9515d0bfdebed362a4a611f1b8acb8083e426e77ff72d76c24f5547fd51eea"
+}

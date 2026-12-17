@@ -1,0 +1,14 @@
+{
+  "boundary_format": 24,
+  "calls": 1613,
+  "changed_verified_rtl": 1,
+  "extra_fences_among_missing_expressions": 34,
+  "generation_limit": 147,
+  "identical_spec_and_law_among_proved": 16,
+  "last_spec_check_failed": 123,
+  "limit_among_last_spec_failures": 37,
+  "module_text_among_boundary_errors": 19,
+  "no_single_expression": 34,
+  "other_spec_error": 26,
+  "unsupported": 39
+}
