@@ -45,3 +45,9 @@ A failed tactic is inconclusive. Require a concrete disagreement reproduced on t
 ## Limits
 
 For combinational logic the goal covers every bit-vector input. For a supported synchronous circuit it covers one step for every input and every prior visible state. Hidden state, unsupported clocks and failed imports remain outside the proof claim. The import is cross-checked exhaustively up to eight total input and state bits and sampled above that. This is a proof about the imported function and generated specification. Translation fidelity and interpretation of the text are separate questions.
+
+### Attempt 4 · Request a design that the importer can represent
+
+**Decision before grading.** Only 7 of 156 initial pools contain more than one distinct importable design. Re-ranking alone has little room to act. If a typed specification exists but the selected RTL could not be imported, the Verilog agent may propose up to two alternative implementations of the same public requirement. It receives its previous RTL and an import diagnostic, without the specification source or another agent's code. Unsupported internal state must not be silently discarded.
+
+Re-import each alternative. Adopt it only with a new universal proof, two complete Python traces in support and no loss in the simulation score. Otherwise retain the prior choice. This arm measures the cost and benefit of obtaining an additional certificate. It cannot turn an unproved submission into a proof by changing its label.
