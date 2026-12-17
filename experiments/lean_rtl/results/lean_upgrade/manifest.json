@@ -1,0 +1,37 @@
+{
+  "agents": {
+    "P": [
+      "ChipMATE-P-9B",
+      "dc888404ec7f09239cf790576386841af0b972f1"
+    ],
+    "V": [
+      "ChipMATE-V-9B",
+      "3f3b66e96077801d8420058b407bccb6bf522eb8"
+    ]
+  },
+  "checked": 411,
+  "export": "b79ffae885eeb5397ba1fe79a65608a7efb11e06d1a28f894f0be2428e1d8571",
+  "freeze": "dc06384fbe4c7284783e46ee24d46cae9a15e613e23c73bf341184736e510a3f",
+  "lean": [
+    "Inkling-2-Mini",
+    "5703cc202c340ac1bfcaa761345d5fd4cfc1d21c"
+  ],
+  "pool": "f4d905c2651af4e69f0f3a4582875820acd29c05ee30976c60914c8ae91f5ba5",
+  "previous": "efa0816c383ba62aaaee6f6a25e980e5f450ea683eefe098ffca2cf071c953e8",
+  "prior": "6b8277936b67b49626474fcb584dd11683c5f5e4978fb52eb38e6277c6207ad5",
+  "sha256": {
+    "requests.csv": "f6f9748b2f348a3eabc707daa79e3200f73ecaf9865a2a0b968d55f5f858b41f",
+    "tasks.csv": "92f904c0d2465c2496934a0227987584a8d73c0bb9547bb12529b49fc6fd3292"
+  },
+  "sources": {
+    "cap": "25f52737b06ece5d6379677dd10d939a6b9cc15bba6d9a3267030eb4782165bf",
+    "decomp": "762ecd9c6c829987bd23cb9e09b7227232fc3969b1183b2e8688de7eee187407",
+    "decomp_checks": "e64487870954c0cd797e02e34091dbd827ba46e3fa68aab610132fecdce57521",
+    "layout": "077ffe87ade6c9863047b19e592ff9fdaef395924c8ba832ec3249f093eb02de",
+    "long": "9134c1d1e6700ce323352089dd9982c43d67bfb026522b701b6b29cacc00e914",
+    "long_checks": "3cab3dbc2df675090aa3408d431aad961dd176f68ea557854f4ffa886953efb6",
+    "repair": "aa4a0186c0ae04f2b1779dcb4aa5b419d7db19a06fe97680df3bf14a2a859cb8",
+    "routes": "01989a6836f04b7877ef315adf413a084e99a703ba03cfba4f29af06dc7828f6",
+    "split": "19b5380325061bb493bd873275a8a7fe74396f3deab248884dbc868f5aae8606"
+  }
+}

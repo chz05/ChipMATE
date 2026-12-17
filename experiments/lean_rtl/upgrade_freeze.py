@@ -10,7 +10,7 @@ import upgrade_policy as policy
 from upgrade_specs import ROOT, pair, check, require, validate, payload, open_run
 from upgrade_prove import u
 
-STAGES=('cap','long','long_checks','split','decomp','decomp_checks','routes','repair')
+STAGES=('cap','long','long_checks','split','decomp','decomp_checks','routes','repair','layout')
 
 
 def sources():
@@ -22,7 +22,7 @@ def certify():
     # Intermediate solver attempts can fail. Validate precisely the successful
     # certificates in the stage manifests, including bounded ones.
     files={}
-    for stage in ('long_checks','decomp_checks','routes','repair'):
+    for stage in ('long_checks','decomp_checks','routes','repair','layout'):
         rows=pair.read(ROOT/stage/'sealed.json')['tasks']
         for k,r in rows.items():
             dest=ROOT/stage/'all'/k
@@ -42,6 +42,8 @@ def certify():
                 collect(r)
             for file,digest in manifest.items():
                 path=dest/file
+                if stage=='layout' and path.name=='Proof.lean' and r.get('status')!='proved':
+                    continue
                 if path.name in ('Proof.lean','TraceRefutation.lean','Refutation.lean',
                                   'Agreement.lean','VisibleReset.lean','Initialized.lean',
                                   'Sequence.lean','Visible.lean') and path.parent.name not in (
@@ -86,7 +88,9 @@ def freeze():
     with (ROOT/'freeze.lock').open('a') as lock:
         fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
         open_run(ROOT)
+        import upgrade_layout as layout
         cfg=sources()
+        layout.load(pair.public())
         tasks=replay()
         n=certify()
         require(cfg==sources() and len(tasks)==297,'Configuration drift')

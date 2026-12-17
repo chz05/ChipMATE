@@ -1,0 +1,1034 @@
+{
+  "all": {
+    "additional": {
+      "decomp_agreed": 3,
+      "long_agreed": 34,
+      "recovered": 1,
+      "reset_proved": 3,
+      "route_attempt": 115,
+      "route_proved": 12,
+      "route_refuted": 2
+    },
+    "attribution": {
+      "ambiguous": 12,
+      "none": 267,
+      "suspect_rtl": 8,
+      "suspect_spec": 10
+    },
+    "baseline": {
+      "gained": 0,
+      "lost": 0,
+      "passed": 196,
+      "switches": 0
+    },
+    "gain_vs_baseline": 1,
+    "import": {
+      "agreement": 160,
+      "bounded": 4,
+      "gained": 0,
+      "lost": 0,
+      "passed": 197,
+      "proof_conflicts": 0,
+      "proved": 106,
+      "proved_baseline_pass": 104,
+      "proved_pass": 105,
+      "refuted": 29,
+      "spec": 243,
+      "switches": 0
+    },
+    "layout": {
+      "combined_proof": 110,
+      "combined_proof_pass": 109,
+      "layout_cex": 14,
+      "layout_checks": 24,
+      "layout_proved": 10,
+      "layout_selected": 4,
+      "layout_selected_cex": 0
+    },
+    "long": {
+      "agreement": 158,
+      "bounded": 3,
+      "gained": 0,
+      "lost": 0,
+      "passed": 197,
+      "proof_conflicts": 0,
+      "proved": 95,
+      "proved_baseline_pass": 93,
+      "proved_pass": 94,
+      "refuted": 25,
+      "spec": 230,
+      "switches": 0
+    },
+    "loss_vs_baseline": 0,
+    "n": 297,
+    "prior": {
+      "agreement": 124,
+      "bounded": 0,
+      "gained": 1,
+      "lost": 0,
+      "passed": 197,
+      "proof_conflicts": 0,
+      "proved": 84,
+      "proved_baseline_pass": 82,
+      "proved_pass": 83,
+      "refuted": 12,
+      "spec": 148,
+      "switches": 3
+    },
+    "repairs": {
+      "bounded": 1,
+      "counterexample": 2,
+      "no_agreement": 3,
+      "none": 287,
+      "reading_invalid": 1,
+      "reading_limit": 3
+    },
+    "split": {
+      "agreement": 160,
+      "bounded": 3,
+      "gained": 0,
+      "lost": 0,
+      "passed": 197,
+      "proof_conflicts": 0,
+      "proved": 95,
+      "proved_baseline_pass": 93,
+      "proved_pass": 94,
+      "refuted": 27,
+      "spec": 243,
+      "switches": 0
+    },
+    "witness": {
+      "agreement": 160,
+      "bounded": 4,
+      "gained": 0,
+      "lost": 0,
+      "passed": 197,
+      "proof_conflicts": 0,
+      "proved": 106,
+      "proved_baseline_pass": 104,
+      "proved_pass": 105,
+      "refuted": 30,
+      "spec": 243,
+      "switches": 0
+    }
+  },
+  "all_recoverable": {
+    "additional": {
+      "decomp_agreed": 1,
+      "long_agreed": 3,
+      "recovered": 0,
+      "reset_proved": 0,
+      "route_attempt": 8,
+      "route_proved": 0,
+      "route_refuted": 1
+    },
+    "attribution": {
+      "ambiguous": 4,
+      "none": 15,
+      "suspect_rtl": 1,
+      "suspect_spec": 3
+    },
+    "baseline": {
+      "gained": 0,
+      "lost": 0,
+      "passed": 0,
+      "switches": 0
+    },
+    "gain_vs_baseline": 1,
+    "import": {
+      "agreement": 8,
+      "bounded": 0,
+      "gained": 0,
+      "lost": 0,
+      "passed": 1,
+      "proof_conflicts": 0,
+      "proved": 2,
+      "proved_baseline_pass": 0,
+      "proved_pass": 1,
+      "refuted": 8,
+      "spec": 18,
+      "switches": 0
+    },
+    "layout": {
+      "combined_proof": 2,
+      "combined_proof_pass": 1,
+      "layout_cex": 0,
+      "layout_checks": 0,
+      "layout_proved": 0,
+      "layout_selected": 0,
+      "layout_selected_cex": 0
+    },
+    "long": {
+      "agreement": 8,
+      "bounded": 0,
+      "gained": 0,
+      "lost": 0,
+      "passed": 1,
+      "proof_conflicts": 0,
+      "proved": 2,
+      "proved_baseline_pass": 0,
+      "proved_pass": 1,
+      "refuted": 6,
+      "spec": 14,
+      "switches": 0
+    },
+    "loss_vs_baseline": 0,
+    "n": 23,
+    "prior": {
+      "agreement": 7,
+      "bounded": 0,
+      "gained": 1,
+      "lost": 0,
+      "passed": 1,
+      "proof_conflicts": 0,
+      "proved": 2,
+      "proved_baseline_pass": 0,
+      "proved_pass": 1,
+      "refuted": 4,
+      "spec": 8,
+      "switches": 1
+    },
+    "repairs": {
+      "no_agreement": 1,
+      "none": 20,
+      "reading_invalid": 1,
+      "reading_limit": 1
+    },
+    "split": {
+      "agreement": 8,
+      "bounded": 0,
+      "gained": 0,
+      "lost": 0,
+      "passed": 1,
+      "proof_conflicts": 0,
+      "proved": 2,
+      "proved_baseline_pass": 0,
+      "proved_pass": 1,
+      "refuted": 7,
+      "spec": 18,
+      "switches": 0
+    },
+    "witness": {
+      "agreement": 8,
+      "bounded": 0,
+      "gained": 0,
+      "lost": 0,
+      "passed": 1,
+      "proof_conflicts": 0,
+      "proved": 2,
+      "proved_baseline_pass": 0,
+      "proved_pass": 1,
+      "refuted": 8,
+      "spec": 18,
+      "switches": 0
+    }
+  },
+  "chipbench": {
+    "additional": {
+      "decomp_agreed": 0,
+      "long_agreed": 4,
+      "recovered": 0,
+      "reset_proved": 1,
+      "route_attempt": 14,
+      "route_proved": 0,
+      "route_refuted": 0
+    },
+    "attribution": {
+      "ambiguous": 2,
+      "none": 24,
+      "suspect_rtl": 1,
+      "suspect_spec": 3
+    },
+    "baseline": {
+      "gained": 0,
+      "lost": 0,
+      "passed": 12,
+      "switches": 0
+    },
+    "gain_vs_baseline": 0,
+    "import": {
+      "agreement": 8,
+      "bounded": 0,
+      "gained": 0,
+      "lost": 0,
+      "passed": 12,
+      "proof_conflicts": 0,
+      "proved": 5,
+      "proved_baseline_pass": 5,
+      "proved_pass": 5,
+      "refuted": 6,
+      "spec": 25,
+      "switches": 0
+    },
+    "layout": {
+      "combined_proof": 6,
+      "combined_proof_pass": 6,
+      "layout_cex": 4,
+      "layout_checks": 8,
+      "layout_proved": 4,
+      "layout_selected": 1,
+      "layout_selected_cex": 0
+    },
+    "long": {
+      "agreement": 8,
+      "bounded": 0,
+      "gained": 0,
+      "lost": 0,
+      "passed": 12,
+      "proof_conflicts": 0,
+      "proved": 5,
+      "proved_baseline_pass": 5,
+      "proved_pass": 5,
+      "refuted": 4,
+      "spec": 20,
+      "switches": 0
+    },
+    "loss_vs_baseline": 0,
+    "n": 30,
+    "prior": {
+      "agreement": 4,
+      "bounded": 0,
+      "gained": 0,
+      "lost": 0,
+      "passed": 12,
+      "proof_conflicts": 0,
+      "proved": 1,
+      "proved_baseline_pass": 1,
+      "proved_pass": 1,
+      "refuted": 1,
+      "spec": 7,
+      "switches": 0
+    },
+    "repairs": {
+      "bounded": 1,
+      "no_agreement": 1,
+      "none": 27,
+      "reading_limit": 1
+    },
+    "split": {
+      "agreement": 8,
+      "bounded": 0,
+      "gained": 0,
+      "lost": 0,
+      "passed": 12,
+      "proof_conflicts": 0,
+      "proved": 5,
+      "proved_baseline_pass": 5,
+      "proved_pass": 5,
+      "refuted": 6,
+      "spec": 25,
+      "switches": 0
+    },
+    "witness": {
+      "agreement": 8,
+      "bounded": 0,
+      "gained": 0,
+      "lost": 0,
+      "passed": 12,
+      "proof_conflicts": 0,
+      "proved": 5,
+      "proved_baseline_pass": 5,
+      "proved_pass": 5,
+      "refuted": 6,
+      "spec": 25,
+      "switches": 0
+    }
+  },
+  "clocked": {
+    "additional": {
+      "decomp_agreed": 3,
+      "long_agreed": 34,
+      "recovered": 0,
+      "reset_proved": 3,
+      "route_attempt": 90,
+      "route_proved": 5,
+      "route_refuted": 1
+    },
+    "attribution": {
+      "ambiguous": 7,
+      "none": 161,
+      "suspect_rtl": 7,
+      "suspect_spec": 8
+    },
+    "baseline": {
+      "gained": 0,
+      "lost": 0,
+      "passed": 99,
+      "switches": 0
+    },
+    "gain_vs_baseline": 0,
+    "import": {
+      "agreement": 66,
+      "bounded": 4,
+      "gained": 0,
+      "lost": 0,
+      "passed": 99,
+      "proof_conflicts": 0,
+      "proved": 32,
+      "proved_baseline_pass": 32,
+      "proved_pass": 32,
+      "refuted": 22,
+      "spec": 144,
+      "switches": 0
+    },
+    "layout": {
+      "combined_proof": 32,
+      "combined_proof_pass": 32,
+      "layout_cex": 0,
+      "layout_checks": 0,
+      "layout_proved": 0,
+      "layout_selected": 0,
+      "layout_selected_cex": 0
+    },
+    "long": {
+      "agreement": 64,
+      "bounded": 3,
+      "gained": 0,
+      "lost": 0,
+      "passed": 99,
+      "proof_conflicts": 0,
+      "proved": 28,
+      "proved_baseline_pass": 28,
+      "proved_pass": 28,
+      "refuted": 19,
+      "spec": 131,
+      "switches": 0
+    },
+    "loss_vs_baseline": 0,
+    "n": 183,
+    "prior": {
+      "agreement": 39,
+      "bounded": 0,
+      "gained": 0,
+      "lost": 0,
+      "passed": 99,
+      "proof_conflicts": 0,
+      "proved": 18,
+      "proved_baseline_pass": 18,
+      "proved_pass": 18,
+      "refuted": 6,
+      "spec": 57,
+      "switches": 2
+    },
+    "repairs": {
+      "bounded": 1,
+      "counterexample": 2,
+      "no_agreement": 1,
+      "none": 175,
+      "reading_invalid": 1,
+      "reading_limit": 3
+    },
+    "split": {
+      "agreement": 66,
+      "bounded": 3,
+      "gained": 0,
+      "lost": 0,
+      "passed": 99,
+      "proof_conflicts": 0,
+      "proved": 28,
+      "proved_baseline_pass": 28,
+      "proved_pass": 28,
+      "refuted": 21,
+      "spec": 144,
+      "switches": 0
+    },
+    "witness": {
+      "agreement": 66,
+      "bounded": 4,
+      "gained": 0,
+      "lost": 0,
+      "passed": 99,
+      "proof_conflicts": 0,
+      "proved": 32,
+      "proved_baseline_pass": 32,
+      "proved_pass": 32,
+      "refuted": 22,
+      "spec": 144,
+      "switches": 0
+    }
+  },
+  "cvdp": {
+    "additional": {
+      "decomp_agreed": 1,
+      "long_agreed": 7,
+      "recovered": 0,
+      "reset_proved": 0,
+      "route_attempt": 29,
+      "route_proved": 1,
+      "route_refuted": 0
+    },
+    "attribution": {
+      "ambiguous": 1,
+      "none": 74,
+      "suspect_rtl": 3
+    },
+    "baseline": {
+      "gained": 0,
+      "lost": 0,
+      "passed": 29,
+      "switches": 0
+    },
+    "gain_vs_baseline": 0,
+    "import": {
+      "agreement": 21,
+      "bounded": 1,
+      "gained": 0,
+      "lost": 0,
+      "passed": 29,
+      "proof_conflicts": 0,
+      "proved": 13,
+      "proved_baseline_pass": 13,
+      "proved_pass": 13,
+      "refuted": 4,
+      "spec": 46,
+      "switches": 0
+    },
+    "layout": {
+      "combined_proof": 13,
+      "combined_proof_pass": 13,
+      "layout_cex": 0,
+      "layout_checks": 0,
+      "layout_proved": 0,
+      "layout_selected": 0,
+      "layout_selected_cex": 0
+    },
+    "long": {
+      "agreement": 20,
+      "bounded": 1,
+      "gained": 0,
+      "lost": 0,
+      "passed": 29,
+      "proof_conflicts": 0,
+      "proved": 12,
+      "proved_baseline_pass": 12,
+      "proved_pass": 12,
+      "refuted": 4,
+      "spec": 44,
+      "switches": 0
+    },
+    "loss_vs_baseline": 0,
+    "n": 78,
+    "prior": {
+      "agreement": 11,
+      "bounded": 0,
+      "gained": 0,
+      "lost": 0,
+      "passed": 29,
+      "proof_conflicts": 0,
+      "proved": 9,
+      "proved_baseline_pass": 9,
+      "proved_pass": 9,
+      "refuted": 0,
+      "spec": 13,
+      "switches": 2
+    },
+    "repairs": {
+      "none": 78
+    },
+    "split": {
+      "agreement": 21,
+      "bounded": 1,
+      "gained": 0,
+      "lost": 0,
+      "passed": 29,
+      "proof_conflicts": 0,
+      "proved": 12,
+      "proved_baseline_pass": 12,
+      "proved_pass": 12,
+      "refuted": 4,
+      "spec": 46,
+      "switches": 0
+    },
+    "witness": {
+      "agreement": 21,
+      "bounded": 1,
+      "gained": 0,
+      "lost": 0,
+      "passed": 29,
+      "proof_conflicts": 0,
+      "proved": 13,
+      "proved_baseline_pass": 13,
+      "proved_pass": 13,
+      "refuted": 4,
+      "spec": 46,
+      "switches": 0
+    }
+  },
+  "other141": {
+    "additional": {
+      "decomp_agreed": 1,
+      "long_agreed": 13,
+      "recovered": 0,
+      "reset_proved": 1,
+      "route_attempt": 56,
+      "route_proved": 1,
+      "route_refuted": 0
+    },
+    "attribution": {
+      "ambiguous": 3,
+      "none": 128,
+      "suspect_rtl": 6,
+      "suspect_spec": 4
+    },
+    "baseline": {
+      "gained": 0,
+      "lost": 0,
+      "passed": 67,
+      "switches": 0
+    },
+    "gain_vs_baseline": 0,
+    "import": {
+      "agreement": 42,
+      "bounded": 3,
+      "gained": 0,
+      "lost": 0,
+      "passed": 67,
+      "proof_conflicts": 0,
+      "proved": 28,
+      "proved_baseline_pass": 28,
+      "proved_pass": 28,
+      "refuted": 13,
+      "spec": 96,
+      "switches": 0
+    },
+    "layout": {
+      "combined_proof": 29,
+      "combined_proof_pass": 29,
+      "layout_cex": 4,
+      "layout_checks": 8,
+      "layout_proved": 4,
+      "layout_selected": 1,
+      "layout_selected_cex": 0
+    },
+    "long": {
+      "agreement": 41,
+      "bounded": 3,
+      "gained": 0,
+      "lost": 0,
+      "passed": 67,
+      "proof_conflicts": 0,
+      "proved": 27,
+      "proved_baseline_pass": 27,
+      "proved_pass": 27,
+      "refuted": 11,
+      "spec": 88,
+      "switches": 0
+    },
+    "loss_vs_baseline": 0,
+    "n": 141,
+    "prior": {
+      "agreement": 25,
+      "bounded": 0,
+      "gained": 0,
+      "lost": 0,
+      "passed": 67,
+      "proof_conflicts": 0,
+      "proved": 18,
+      "proved_baseline_pass": 18,
+      "proved_pass": 18,
+      "refuted": 1,
+      "spec": 33,
+      "switches": 2
+    },
+    "repairs": {
+      "bounded": 1,
+      "no_agreement": 1,
+      "none": 137,
+      "reading_limit": 2
+    },
+    "split": {
+      "agreement": 42,
+      "bounded": 3,
+      "gained": 0,
+      "lost": 0,
+      "passed": 67,
+      "proof_conflicts": 0,
+      "proved": 27,
+      "proved_baseline_pass": 27,
+      "proved_pass": 27,
+      "refuted": 13,
+      "spec": 96,
+      "switches": 0
+    },
+    "witness": {
+      "agreement": 42,
+      "bounded": 3,
+      "gained": 0,
+      "lost": 0,
+      "passed": 67,
+      "proof_conflicts": 0,
+      "proved": 28,
+      "proved_baseline_pass": 28,
+      "proved_pass": 28,
+      "refuted": 13,
+      "spec": 96,
+      "switches": 0
+    }
+  },
+  "other141_recoverable": {
+    "additional": {
+      "decomp_agreed": 0,
+      "long_agreed": 0,
+      "recovered": 0,
+      "reset_proved": 0,
+      "route_attempt": 3,
+      "route_proved": 0,
+      "route_refuted": 0
+    },
+    "attribution": {
+      "none": 9,
+      "suspect_spec": 1
+    },
+    "baseline": {
+      "gained": 0,
+      "lost": 0,
+      "passed": 0,
+      "switches": 0
+    },
+    "gain_vs_baseline": 0,
+    "import": {
+      "agreement": 0,
+      "bounded": 0,
+      "gained": 0,
+      "lost": 0,
+      "passed": 0,
+      "proof_conflicts": 0,
+      "proved": 0,
+      "proved_baseline_pass": 0,
+      "proved_pass": 0,
+      "refuted": 1,
+      "spec": 5,
+      "switches": 0
+    },
+    "layout": {
+      "combined_proof": 0,
+      "combined_proof_pass": 0,
+      "layout_cex": 0,
+      "layout_checks": 0,
+      "layout_proved": 0,
+      "layout_selected": 0,
+      "layout_selected_cex": 0
+    },
+    "long": {
+      "agreement": 0,
+      "bounded": 0,
+      "gained": 0,
+      "lost": 0,
+      "passed": 0,
+      "proof_conflicts": 0,
+      "proved": 0,
+      "proved_baseline_pass": 0,
+      "proved_pass": 0,
+      "refuted": 0,
+      "spec": 2,
+      "switches": 0
+    },
+    "loss_vs_baseline": 0,
+    "n": 10,
+    "prior": {
+      "agreement": 0,
+      "bounded": 0,
+      "gained": 0,
+      "lost": 0,
+      "passed": 0,
+      "proof_conflicts": 0,
+      "proved": 0,
+      "proved_baseline_pass": 0,
+      "proved_pass": 0,
+      "refuted": 0,
+      "spec": 0,
+      "switches": 0
+    },
+    "repairs": {
+      "no_agreement": 1,
+      "none": 9
+    },
+    "split": {
+      "agreement": 0,
+      "bounded": 0,
+      "gained": 0,
+      "lost": 0,
+      "passed": 0,
+      "proof_conflicts": 0,
+      "proved": 0,
+      "proved_baseline_pass": 0,
+      "proved_pass": 0,
+      "refuted": 1,
+      "spec": 5,
+      "switches": 0
+    },
+    "witness": {
+      "agreement": 0,
+      "bounded": 0,
+      "gained": 0,
+      "lost": 0,
+      "passed": 0,
+      "proof_conflicts": 0,
+      "proved": 0,
+      "proved_baseline_pass": 0,
+      "proved_pass": 0,
+      "refuted": 1,
+      "spec": 5,
+      "switches": 0
+    }
+  },
+  "requests": {
+    "cap": {
+      "calls": 408,
+      "clipped": 126,
+      "results": {
+        "invalid": 19,
+        "limit": 126,
+        "typed": 205,
+        "unsupported": 58
+      },
+      "tasks": 179,
+      "tokens": 4257853
+    },
+    "repair": {
+      "calls": 17,
+      "clipped": 3,
+      "results": {
+        "bounded": 2,
+        "counterexample": 4,
+        "no_agreement": 6,
+        "reading_invalid": 2,
+        "reading_limit": 3
+      },
+      "tasks": 10,
+      "tokens": 113478
+    },
+    "split": {
+      "calls": 233,
+      "clipped": 57,
+      "results": {
+        "empty": 52,
+        "invalid": 32,
+        "typed": 135,
+        "unsupported": 14
+      },
+      "tasks": 58,
+      "tokens": 2004795
+    }
+  },
+  "rtllm": {
+    "additional": {
+      "decomp_agreed": 0,
+      "long_agreed": 2,
+      "recovered": 0,
+      "reset_proved": 0,
+      "route_attempt": 13,
+      "route_proved": 0,
+      "route_refuted": 0
+    },
+    "attribution": {
+      "none": 30,
+      "suspect_rtl": 2,
+      "suspect_spec": 1
+    },
+    "baseline": {
+      "gained": 0,
+      "lost": 0,
+      "passed": 26,
+      "switches": 0
+    },
+    "gain_vs_baseline": 0,
+    "import": {
+      "agreement": 13,
+      "bounded": 2,
+      "gained": 0,
+      "lost": 0,
+      "passed": 26,
+      "proof_conflicts": 0,
+      "proved": 10,
+      "proved_baseline_pass": 10,
+      "proved_pass": 10,
+      "refuted": 3,
+      "spec": 25,
+      "switches": 0
+    },
+    "layout": {
+      "combined_proof": 10,
+      "combined_proof_pass": 10,
+      "layout_cex": 0,
+      "layout_checks": 0,
+      "layout_proved": 0,
+      "layout_selected": 0,
+      "layout_selected_cex": 0
+    },
+    "long": {
+      "agreement": 13,
+      "bounded": 2,
+      "gained": 0,
+      "lost": 0,
+      "passed": 26,
+      "proof_conflicts": 0,
+      "proved": 10,
+      "proved_baseline_pass": 10,
+      "proved_pass": 10,
+      "refuted": 3,
+      "spec": 24,
+      "switches": 0
+    },
+    "loss_vs_baseline": 0,
+    "n": 33,
+    "prior": {
+      "agreement": 10,
+      "bounded": 0,
+      "gained": 0,
+      "lost": 0,
+      "passed": 26,
+      "proof_conflicts": 0,
+      "proved": 8,
+      "proved_baseline_pass": 8,
+      "proved_pass": 8,
+      "refuted": 0,
+      "spec": 13,
+      "switches": 0
+    },
+    "repairs": {
+      "none": 32,
+      "reading_limit": 1
+    },
+    "split": {
+      "agreement": 13,
+      "bounded": 2,
+      "gained": 0,
+      "lost": 0,
+      "passed": 26,
+      "proof_conflicts": 0,
+      "proved": 10,
+      "proved_baseline_pass": 10,
+      "proved_pass": 10,
+      "refuted": 3,
+      "spec": 25,
+      "switches": 0
+    },
+    "witness": {
+      "agreement": 13,
+      "bounded": 2,
+      "gained": 0,
+      "lost": 0,
+      "passed": 26,
+      "proof_conflicts": 0,
+      "proved": 10,
+      "proved_baseline_pass": 10,
+      "proved_pass": 10,
+      "refuted": 3,
+      "spec": 25,
+      "switches": 0
+    }
+  },
+  "vev2": {
+    "additional": {
+      "decomp_agreed": 2,
+      "long_agreed": 21,
+      "recovered": 1,
+      "reset_proved": 2,
+      "route_attempt": 59,
+      "route_proved": 11,
+      "route_refuted": 2
+    },
+    "attribution": {
+      "ambiguous": 9,
+      "none": 139,
+      "suspect_rtl": 2,
+      "suspect_spec": 6
+    },
+    "baseline": {
+      "gained": 0,
+      "lost": 0,
+      "passed": 129,
+      "switches": 0
+    },
+    "gain_vs_baseline": 1,
+    "import": {
+      "agreement": 118,
+      "bounded": 1,
+      "gained": 0,
+      "lost": 0,
+      "passed": 130,
+      "proof_conflicts": 0,
+      "proved": 78,
+      "proved_baseline_pass": 76,
+      "proved_pass": 77,
+      "refuted": 16,
+      "spec": 147,
+      "switches": 0
+    },
+    "layout": {
+      "combined_proof": 81,
+      "combined_proof_pass": 80,
+      "layout_cex": 10,
+      "layout_checks": 16,
+      "layout_proved": 6,
+      "layout_selected": 3,
+      "layout_selected_cex": 0
+    },
+    "long": {
+      "agreement": 117,
+      "bounded": 0,
+      "gained": 0,
+      "lost": 0,
+      "passed": 130,
+      "proof_conflicts": 0,
+      "proved": 68,
+      "proved_baseline_pass": 66,
+      "proved_pass": 67,
+      "refuted": 14,
+      "spec": 142,
+      "switches": 0
+    },
+    "loss_vs_baseline": 0,
+    "n": 156,
+    "prior": {
+      "agreement": 99,
+      "bounded": 0,
+      "gained": 1,
+      "lost": 0,
+      "passed": 130,
+      "proof_conflicts": 0,
+      "proved": 66,
+      "proved_baseline_pass": 64,
+      "proved_pass": 65,
+      "refuted": 11,
+      "spec": 115,
+      "switches": 1
+    },
+    "repairs": {
+      "counterexample": 2,
+      "no_agreement": 2,
+      "none": 150,
+      "reading_invalid": 1,
+      "reading_limit": 1
+    },
+    "split": {
+      "agreement": 118,
+      "bounded": 0,
+      "gained": 0,
+      "lost": 0,
+      "passed": 130,
+      "proof_conflicts": 0,
+      "proved": 68,
+      "proved_baseline_pass": 66,
+      "proved_pass": 67,
+      "refuted": 14,
+      "spec": 147,
+      "switches": 0
+    },
+    "witness": {
+      "agreement": 118,
+      "bounded": 1,
+      "gained": 0,
+      "lost": 0,
+      "passed": 130,
+      "proof_conflicts": 0,
+      "proved": 78,
+      "proved_baseline_pass": 76,
+      "proved_pass": 77,
+      "refuted": 17,
+      "spec": 147,
+      "switches": 0
+    }
+  }
+}

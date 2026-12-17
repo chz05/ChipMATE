@@ -49,6 +49,10 @@ The API baseline rows in Table 1 (GPT/Claude/DeepSeek/CodeV-R1) are **single-pas
 
 ## Lean results
 
+### Extending Lean verification on fixed RTL
+
+Longer specification retries, decomposed state transitions, additional import routes and a multiline replay fix raised full proof coverage from **28.28% to 37.04%**. The functional pass rate stayed at **66.33%** against **65.99%** for the original iterative V+P control. Lean and at least two Python references implicated the current RTL on eight tasks. The selector could only choose existing designs and found no eligible replacement. [Verification flow](experiments/lean_rtl/UPGRADE.md) · [Four-suite results](experiments/lean_rtl/results/lean_upgrade/README.md)
+
 ### Independent examples and explicit state in Lean
 
 We kept ChipMATE-V-9B and ChipMATE-P-9B fixed across all 297 tasks. Inkling-2-Mini formalized public requirements in Lean. Replacing the original demonstration with three independent examples per prompt and then adding explicit state raised full proof coverage from **25.59% to 28.28%**. The functional pass rate stayed at **66.33%**. All eight additional proofs covered designs the original V+P loop already got right.

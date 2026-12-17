@@ -52,3 +52,7 @@ The first loop is historical. All later stages add evidence to the fixed selecti
 Decisions are cumulative. Each new decision needs a replayed refutation of the incumbent, corroborating readings, independent support from two Python references on the witness, and an unbounded Lean certificate for the replacement on that same obligation. Never trade away a fully proved choice. Do not promote a design based on tests alone. The candidate and specification remain separate trust boundaries. A proof covers equivalence of the two mathematical functions under the stated assumptions. Translation, reset semantics outside the sampled edges and interpretation of the prose remain limitations.
 
 No scoring or benchmark feedback is available to generation or to the selection loop. Freeze the four stages before matching identical Verilog hashes to archived official black-box outcomes. Report each stage, including negative findings. Record total and incremental specifications, proofs, candidate switches, gains and losses. Increasing the output budget is an adaptive retry experiment and the later stages spend additional calls.
+
+## What changed after verification
+
+One final [layout check](upgrade_layout.py) preserved relative indentation in multiline Lean expressions during replay. The theorem used the original definitions verbatim. This recovered four more proofs on selected designs without changing any decision. [Results, limits and reproduction](results/lean_upgrade/README.md)
