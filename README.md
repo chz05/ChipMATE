@@ -49,6 +49,8 @@ The API baseline rows in Table 1 (GPT/Claude/DeepSeek/CodeV-R1) are **single-pas
 
 ## Lean results
 
+[Counterexample-driven RTL repair loop](experiments/lean_rtl/CEGIS.md) · [Runnable Lean counterexample](experiments/lean_rtl/CounterexampleDemo.lean)
+
 ### Extending Lean verification on fixed RTL
 
 Longer specification retries, decomposed state transitions, additional import routes and a multiline replay fix raised full proof coverage from **28.28% to 37.04%**. The functional pass rate stayed at **66.33%** against **65.99%** for the original iterative V+P control. Lean and at least two Python references implicated the current RTL on eight tasks. The selector could only choose existing designs and found no eligible replacement. [Verification flow](experiments/lean_rtl/UPGRADE.md) · [Four-suite results](experiments/lean_rtl/results/lean_upgrade/README.md)
