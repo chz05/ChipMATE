@@ -1,0 +1,41 @@
+{
+  "candidates": {
+    "P": [
+      "ChipMATE-P-9B",
+      "dc888404ec7f09239cf790576386841af0b972f1"
+    ],
+    "V": [
+      "ChipMATE-V-9B",
+      "3f3b66e96077801d8420058b407bccb6bf522eb8"
+    ]
+  },
+  "csv_sha256": "6b8277936b67b49626474fcb584dd11683c5f5e4978fb52eb38e6277c6207ad5",
+  "details_sha256": "4de34617a0971984708a24bed64594814894eec5d06faeb685881326fe8b7922",
+  "export_sha256": "2c9cea26e75aa3ed955d708682f29f335bb97fc1026bf2a12e30101ecda108c2",
+  "freeze_sha256": "efa0816c383ba62aaaee6f6a25e980e5f450ea683eefe098ffca2cf071c953e8",
+  "limit_sha256": "992ba6467c476416316795c3b74cfbd742092ff08cc1fad65b2f4101528aef4a",
+  "model": [
+    "Inkling-2-Mini",
+    "5703cc202c340ac1bfcaa761345d5fd4cfc1d21c"
+  ],
+  "old_table_sha256": "f4d905c2651af4e69f0f3a4582875820acd29c05ee30976c60914c8ae91f5ba5",
+  "sources": {
+    "baseline": "4c69005b5cf59786b3153d734cf1d535faa198d9a71e6bb94039362b2ca08b26",
+    "previous": "b0d171ed9f4e5cb1156acbaea2c7ff827878b2342fe622a175fe23e94572c36c",
+    "script": "08349b36bd893e5351b50170ed03fb425b30cb304275e880ff044a16efb93808",
+    "stages": {
+      "A": {
+        "checks": "929e11aef91d1cf61b995d0d0f6e90890d73a7027935ba324930830f76fa8279",
+        "specs": "ba9d9b04883ae64435f5877bba71c9540c718c9096edec853b882b5249da0750"
+      },
+      "B": {
+        "checks": "4c915c103c68c5deeda65fb3120b8c0d5e65470fc9ebdf5140094b2245587747",
+        "specs": "d977be572b4e69593aedfa870985974ee34edb0fc0f1842705438380d730e857"
+      },
+      "C": {
+        "checks": "e9597eee2e12e7cf59264c7eff5715f0cc5d8b08359ef8f0d0777d2ddc3fbc37",
+        "specs": "c21f712df7eb414e7239c0e052c257b328f4d9e8b4df8c091cf003a40ca8dc20"
+      }
+    }
+  }
+}

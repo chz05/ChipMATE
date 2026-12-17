@@ -1,0 +1,528 @@
+{
+  "chipbench": {
+    "clocked": 27,
+    "diagnostics": {
+      "A": {
+        "agreement": 2,
+        "bounded": 0,
+        "bounded_and_pass": 0,
+        "changed": 0,
+        "proof": 2,
+        "proof_and_pass": 2,
+        "spec": 4
+      },
+      "B": {
+        "agreement": 4,
+        "bounded": 0,
+        "bounded_and_pass": 0,
+        "changed": 0,
+        "proof": 1,
+        "proof_and_pass": 1,
+        "spec": 6
+      },
+      "C": {
+        "agreement": 4,
+        "bounded": 0,
+        "bounded_and_pass": 0,
+        "changed": 0,
+        "proof": 1,
+        "proof_and_pass": 1,
+        "spec": 7
+      }
+    },
+    "first": {
+      "A": 12,
+      "B": 12,
+      "C": 12,
+      "baseline": 12,
+      "original": 12
+    },
+    "native": {
+      "A": 12,
+      "B": 12,
+      "C": 12,
+      "baseline": 12,
+      "original": 12
+    },
+    "pairs": {
+      "B_vs_A": {
+        "gained": 0,
+        "lost": 0
+      },
+      "C_vs_B": {
+        "gained": 0,
+        "lost": 0
+      },
+      "C_vs_baseline": {
+        "gained": 0,
+        "lost": 0
+      }
+    },
+    "pairs_first": {
+      "B_vs_A": {
+        "gained": 0,
+        "lost": 0
+      },
+      "C_vs_B": {
+        "gained": 0,
+        "lost": 0
+      },
+      "C_vs_baseline": {
+        "gained": 0,
+        "lost": 0
+      }
+    },
+    "tasks": 30
+  },
+  "clocked109": {
+    "clocked": 109,
+    "diagnostics": {
+      "A": {
+        "agreement": 8,
+        "bounded": 0,
+        "bounded_and_pass": 0,
+        "changed": 2,
+        "proof": 0,
+        "proof_and_pass": 0,
+        "spec": 10
+      },
+      "B": {
+        "agreement": 10,
+        "bounded": 0,
+        "bounded_and_pass": 0,
+        "changed": 2,
+        "proof": 0,
+        "proof_and_pass": 0,
+        "spec": 13
+      },
+      "C": {
+        "agreement": 10,
+        "bounded": 0,
+        "bounded_and_pass": 0,
+        "changed": 2,
+        "proof": 5,
+        "proof_and_pass": 5,
+        "spec": 15
+      }
+    },
+    "first": {
+      "A": 39,
+      "B": 39,
+      "C": 39,
+      "baseline": 39,
+      "original": 39
+    },
+    "native": {
+      "A": 41,
+      "B": 41,
+      "C": 41,
+      "baseline": 41,
+      "original": 41
+    },
+    "pairs": {
+      "B_vs_A": {
+        "gained": 0,
+        "lost": 0
+      },
+      "C_vs_B": {
+        "gained": 0,
+        "lost": 0
+      },
+      "C_vs_baseline": {
+        "gained": 0,
+        "lost": 0
+      }
+    },
+    "pairs_first": {
+      "B_vs_A": {
+        "gained": 0,
+        "lost": 0
+      },
+      "C_vs_B": {
+        "gained": 0,
+        "lost": 0
+      },
+      "C_vs_baseline": {
+        "gained": 0,
+        "lost": 0
+      }
+    },
+    "tasks": 109
+  },
+  "combined": {
+    "clocked": 183,
+    "diagnostics": {
+      "A": {
+        "agreement": 120,
+        "bounded": 0,
+        "bounded_and_pass": 0,
+        "changed": 3,
+        "proof": 76,
+        "proof_and_pass": 75,
+        "spec": 131
+      },
+      "B": {
+        "agreement": 122,
+        "bounded": 0,
+        "bounded_and_pass": 0,
+        "changed": 3,
+        "proof": 76,
+        "proof_and_pass": 75,
+        "spec": 136
+      },
+      "C": {
+        "agreement": 124,
+        "bounded": 0,
+        "bounded_and_pass": 0,
+        "changed": 3,
+        "proof": 84,
+        "proof_and_pass": 83,
+        "spec": 148
+      }
+    },
+    "first": {
+      "A": 199,
+      "B": 199,
+      "C": 199,
+      "baseline": 199,
+      "original": 199
+    },
+    "native": {
+      "A": 197,
+      "B": 197,
+      "C": 197,
+      "baseline": 196,
+      "original": 197
+    },
+    "pairs": {
+      "B_vs_A": {
+        "gained": 0,
+        "lost": 0
+      },
+      "C_vs_B": {
+        "gained": 0,
+        "lost": 0
+      },
+      "C_vs_baseline": {
+        "gained": 1,
+        "lost": 0
+      }
+    },
+    "pairs_first": {
+      "B_vs_A": {
+        "gained": 0,
+        "lost": 0
+      },
+      "C_vs_B": {
+        "gained": 0,
+        "lost": 0
+      },
+      "C_vs_baseline": {
+        "gained": 0,
+        "lost": 0
+      }
+    },
+    "tasks": 297
+  },
+  "csv_sha256": "6b8277936b67b49626474fcb584dd11683c5f5e4978fb52eb38e6277c6207ad5",
+  "cvdp": {
+    "clocked": 60,
+    "diagnostics": {
+      "A": {
+        "agreement": 8,
+        "bounded": 0,
+        "bounded_and_pass": 0,
+        "changed": 2,
+        "proof": 6,
+        "proof_and_pass": 6,
+        "spec": 10
+      },
+      "B": {
+        "agreement": 11,
+        "bounded": 0,
+        "bounded_and_pass": 0,
+        "changed": 2,
+        "proof": 8,
+        "proof_and_pass": 8,
+        "spec": 13
+      },
+      "C": {
+        "agreement": 11,
+        "bounded": 0,
+        "bounded_and_pass": 0,
+        "changed": 2,
+        "proof": 9,
+        "proof_and_pass": 9,
+        "spec": 13
+      }
+    },
+    "first": {
+      "A": 24,
+      "B": 24,
+      "C": 24,
+      "baseline": 24,
+      "original": 24
+    },
+    "native": {
+      "A": 29,
+      "B": 29,
+      "C": 29,
+      "baseline": 29,
+      "original": 29
+    },
+    "pairs": {
+      "B_vs_A": {
+        "gained": 0,
+        "lost": 0
+      },
+      "C_vs_B": {
+        "gained": 0,
+        "lost": 0
+      },
+      "C_vs_baseline": {
+        "gained": 0,
+        "lost": 0
+      }
+    },
+    "pairs_first": {
+      "B_vs_A": {
+        "gained": 0,
+        "lost": 0
+      },
+      "C_vs_B": {
+        "gained": 0,
+        "lost": 0
+      },
+      "C_vs_baseline": {
+        "gained": 0,
+        "lost": 0
+      }
+    },
+    "tasks": 78
+  },
+  "other141": {
+    "clocked": 109,
+    "diagnostics": {
+      "A": {
+        "agreement": 20,
+        "bounded": 0,
+        "bounded_and_pass": 0,
+        "changed": 2,
+        "proof": 11,
+        "proof_and_pass": 11,
+        "spec": 26
+      },
+      "B": {
+        "agreement": 25,
+        "bounded": 0,
+        "bounded_and_pass": 0,
+        "changed": 2,
+        "proof": 13,
+        "proof_and_pass": 13,
+        "spec": 31
+      },
+      "C": {
+        "agreement": 25,
+        "bounded": 0,
+        "bounded_and_pass": 0,
+        "changed": 2,
+        "proof": 18,
+        "proof_and_pass": 18,
+        "spec": 33
+      }
+    },
+    "first": {
+      "A": 62,
+      "B": 62,
+      "C": 62,
+      "baseline": 62,
+      "original": 62
+    },
+    "native": {
+      "A": 67,
+      "B": 67,
+      "C": 67,
+      "baseline": 67,
+      "original": 67
+    },
+    "pairs": {
+      "B_vs_A": {
+        "gained": 0,
+        "lost": 0
+      },
+      "C_vs_B": {
+        "gained": 0,
+        "lost": 0
+      },
+      "C_vs_baseline": {
+        "gained": 0,
+        "lost": 0
+      }
+    },
+    "pairs_first": {
+      "B_vs_A": {
+        "gained": 0,
+        "lost": 0
+      },
+      "C_vs_B": {
+        "gained": 0,
+        "lost": 0
+      },
+      "C_vs_baseline": {
+        "gained": 0,
+        "lost": 0
+      }
+    },
+    "tasks": 141
+  },
+  "rtllm": {
+    "clocked": 22,
+    "diagnostics": {
+      "A": {
+        "agreement": 10,
+        "bounded": 0,
+        "bounded_and_pass": 0,
+        "changed": 0,
+        "proof": 3,
+        "proof_and_pass": 3,
+        "spec": 12
+      },
+      "B": {
+        "agreement": 10,
+        "bounded": 0,
+        "bounded_and_pass": 0,
+        "changed": 0,
+        "proof": 4,
+        "proof_and_pass": 4,
+        "spec": 12
+      },
+      "C": {
+        "agreement": 10,
+        "bounded": 0,
+        "bounded_and_pass": 0,
+        "changed": 0,
+        "proof": 8,
+        "proof_and_pass": 8,
+        "spec": 13
+      }
+    },
+    "first": {
+      "A": 26,
+      "B": 26,
+      "C": 26,
+      "baseline": 26,
+      "original": 26
+    },
+    "native": {
+      "A": 26,
+      "B": 26,
+      "C": 26,
+      "baseline": 26,
+      "original": 26
+    },
+    "pairs": {
+      "B_vs_A": {
+        "gained": 0,
+        "lost": 0
+      },
+      "C_vs_B": {
+        "gained": 0,
+        "lost": 0
+      },
+      "C_vs_baseline": {
+        "gained": 0,
+        "lost": 0
+      }
+    },
+    "pairs_first": {
+      "B_vs_A": {
+        "gained": 0,
+        "lost": 0
+      },
+      "C_vs_B": {
+        "gained": 0,
+        "lost": 0
+      },
+      "C_vs_baseline": {
+        "gained": 0,
+        "lost": 0
+      }
+    },
+    "tasks": 33
+  },
+  "vev2": {
+    "clocked": 74,
+    "diagnostics": {
+      "A": {
+        "agreement": 100,
+        "bounded": 0,
+        "bounded_and_pass": 0,
+        "changed": 1,
+        "proof": 65,
+        "proof_and_pass": 64,
+        "spec": 105
+      },
+      "B": {
+        "agreement": 97,
+        "bounded": 0,
+        "bounded_and_pass": 0,
+        "changed": 1,
+        "proof": 63,
+        "proof_and_pass": 62,
+        "spec": 105
+      },
+      "C": {
+        "agreement": 99,
+        "bounded": 0,
+        "bounded_and_pass": 0,
+        "changed": 1,
+        "proof": 66,
+        "proof_and_pass": 65,
+        "spec": 115
+      }
+    },
+    "first": {
+      "A": 137,
+      "B": 137,
+      "C": 137,
+      "baseline": 137,
+      "original": 137
+    },
+    "native": {
+      "A": 130,
+      "B": 130,
+      "C": 130,
+      "baseline": 129,
+      "original": 130
+    },
+    "pairs": {
+      "B_vs_A": {
+        "gained": 0,
+        "lost": 0
+      },
+      "C_vs_B": {
+        "gained": 0,
+        "lost": 0
+      },
+      "C_vs_baseline": {
+        "gained": 1,
+        "lost": 0
+      }
+    },
+    "pairs_first": {
+      "B_vs_A": {
+        "gained": 0,
+        "lost": 0
+      },
+      "C_vs_B": {
+        "gained": 0,
+        "lost": 0
+      },
+      "C_vs_baseline": {
+        "gained": 0,
+        "lost": 0
+      }
+    },
+    "tasks": 156
+  }
+}

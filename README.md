@@ -49,6 +49,19 @@ The API baseline rows in Table 1 (GPT/Claude/DeepSeek/CodeV-R1) are **single-pas
 
 ## Lean results
 
+### Independent examples and explicit state in Lean
+
+We kept ChipMATE-V-9B and ChipMATE-P-9B fixed across all 297 tasks. Inkling-2-Mini formalized public requirements in Lean. Replacing the original demonstration with three independent examples per prompt and then adding explicit state raised full proof coverage from **25.59% to 28.28%**. The functional pass rate stayed at **66.33%**. All eight additional proofs covered designs the original V+P loop already got right.
+
+| Iterative selection | Functional pass | Usable specification | Full proof |
+|---|---:|---:|---:|
+| V+P | 65.99% | — | — |
+| V+P with Lean, original demonstration | 66.33% | 44.11% | 25.59% |
+| V+P with Lean, independent examples | 66.33% | 45.79% | 25.59% |
+| V+P with Lean, examples and explicit state | 66.33% | 49.83% | 28.28% |
+
+The first-three selection stayed at **67.00%** in all conditions. All choices were frozen before joining unchanged Verilog designs to their archived black-box grades. [Protocol](experiments/lean_rtl/EXAMPLES.md) · [Four-suite results and output-limit check](experiments/lean_rtl/results/lean_examples/README.md) · [Chinese report](report.md)
+
 ### Formal verification with frozen Verilog and Python agents
 
 ChipMATE-V-9B generates RTL and ChipMATE-P-9B predicts behavior. Only the Lean verifier can change the selection within each pair. The initial comparison uses the same first three designs. The iterative comparison uses all candidates from the original loop of up to three rounds. All percentages are functional pass rates for one frozen submission per task.
