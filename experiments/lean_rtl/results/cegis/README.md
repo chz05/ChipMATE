@@ -1,6 +1,6 @@
 # Counterexample-guided RTL repair on four suites
 
-[Loop](../../CEGIS.md) · [Failure analysis in Chinese](../../RTL_TO_LEAN_FAILURES.md) · [Full decisions](full.csv) · [Pilot](pilot.csv) · [Public summary](summary.json)
+[Loop](../../CEGIS.md) · [Diagnosis of all 297 tasks (中文)](../../CEGIS_DIAGNOSIS.md) · [Failure analysis in Chinese](../../RTL_TO_LEAN_FAILURES.md) · [Full decisions](full.csv) · [Pilot](pilot.csv) · [Public summary](summary.json)
 
 **Allowing ten edits gave the same functional rate as allowing three.** The high-budget loop fixed VerilogEval 069 and broke VerilogEval 106. Relative to the original iterative ChipMATE-V-9B and ChipMATE-P-9B control, the net change was zero. Unchanged submissions reuse their original grades by task and RTL digest. Only frozen replacements without a matching grade require a fresh black-box evaluation. No benchmark verdict is used to propose or select a repair.
 
@@ -43,9 +43,12 @@ Public records omit RTL, model text, hidden tests, full witnesses and credential
 
 ```sh
 python3 -B scores.py --check
+python3 -B diagnose.py
 python3 -B sensitivity.py
-python3 -B -m unittest -q test_scores
+python3 -B -m unittest -q test_scores test_diagnose
 ```
+
+The [task annotations](diagnostics.csv) distinguish public evidence about the submitted design from the point at which verification stopped. The [reset sensitivity check](reset_probe.csv) uses only generated artifacts. To replay it with the private V+P archive, run `python3 -B results/cegis/replay_reset.py` from the experiment directory. No scores or submissions change.
 
 The full private reproduction requires the original frozen [V+P](../lean_select/README.md) and [Lean verification](../lean_upgrade/README.md) runs, matching tools, local endpoints and a clean output directory. Use the experiment directory. The pilot uses the [previously documented commands](../../CEGIS.md), followed by the same scoring command with `--out runs/cegis`. The high-budget run uses the commands below. Its specification and repair jobs may overlap across tasks. Each repair starts only after that task's specifications have been written and pinned. The final freeze verifies every specification digest against the sealed stage manifest.
 

@@ -1,0 +1,298 @@
+task,baseline,final,outcome,edits,pool_pass,final_proved,pair,primary,confidence,secondary,evidence,stage,stage_detail
+chipbench/self_contain_Prob000_Four-to-one_multiplexer,pass,pass,A1,0,1,1,full,OK,确认,,,OK,LiveHD 导入后，Lean 证明了选中设计符合形式规格。
+chipbench/self_contain_Prob001_continuous_input_sequence_detect,pass,pass,A1,0,1,1,full,OK,确认,,,OK,显式状态转移已证明选中设计符合形式规格。
+chipbench/self_contain_Prob002_extraneous_items_sequence_detect,mismatch,mismatch,B4,4,0,0,partial,F4.4,确认,"F5.1,F7.1",原版在移位寄存器和前后段寄存器之后又寄存一次 match，比题定的第二个上升沿晚一拍。删除多余延迟后只获有限步证明，事后归纳证明及评测均通过。,F7.4,两路仅证前 4 拍。事后状态归纳成功，主实验未采纳。
+chipbench/self_contain_Prob003_non-overlapping_sequence_detect,pass,pass,A2,0,1,0,partial,F6.2,确认,,,F6.2,中间网表出现未知或高阻连接。
+chipbench/self_contain_Prob004_continuous_input_sequence_detect2,mismatch,mismatch,B2,0,0,0,partial,F4.2,确认,F5.1,连续有效的 0110110 会被识别两次，第二次重用了前一段末尾的 0，违反不重叠要求。配对 Python 还把中间状态掩成了零。,F6.2,中间网表出现未知或高阻连接。
+chipbench/self_contain_Prob005_signal_generator,mismatch,mismatch,B1,0,0,0,partial,F4.5,确认,F4.2,两个时序块同时写波形状态，保持与递增可能冲突。复位后选方波，首拍输出 10，题面要求前十拍保持 0。,F3.1,两路均在状态更新阶段截断。
+chipbench/self_contain_Prob006_data_serial-to-parallel_circuit,mismatch,mismatch,B4,10,0,0,partial,F4.4,确认,"F5.3,F9.1,F9.3",复位释放首拍 ready_a 应无条件拉高，原版要求输入有效且数据为 1。末版修掉握手问题又把六位顺序反转，期望 54 却输出 27。Python 提前收了首位。,F9.2,10 次修复中有 2 次重复 RTL，末轮仍有旧反例。
+chipbench/self_contain_Prob007_data_accumulation_output,mismatch,mismatch,B4,10,0,0,partial,F5.2,确认,"F4.4,F9.1",题面要求每收一项就显示累加值。首项为 1 时原版和 Python 都给 0。第十版同一反例仍在，组间清零也缺失。,F9.3,10 次修复中有 5 次重复 RTL，末轮仍有旧反例。
+chipbench/self_contain_Prob008_non-integer_data_width_conversion_24to128,mismatch,mismatch,B1,0,0,0,partial,F4.3,确认,,每个 24 位输入只移入高 8 位，三个出字位置都只拼出 97 位。首个 128 位字已丢掉前五个输入的低位。,F3.1,两路均在状态更新阶段截断。
+chipbench/self_contain_Prob009_non-integer_data_width_conversion_8to12,mismatch,mismatch,B4,2,0,0,partial,F4.2,确认,F6.2,收到 0x80、0x7F 应拼成 0x807，原版读了尚未更新的第二字节寄存器，得到 0x800。末版又越界读取四位变量的高半字节。,F4.3,候选切片越界，引入未知值。
+chipbench/self_contain_Prob010_integer_multiple_data_bit_width_conversion_8to16,mismatch,mismatch,B2,0,0,0,partial,F4.2,确认,,用上一拍是否有效代替是否已收首字节。中间空一拍会丢掉待配字节，连续三个字节又会把第二个用两次。,F3.4,有类型正确的时序规格，交叉证明返回未知，未进入电路比对。
+chipbench/self_contain_Prob011_4-bit_carry_look-ahead_adder_circuit,pass,pass,A1,0,1,1,full,OK,确认,,,OK,布局补充验证已证明选中设计符合形式规格。
+chipbench/self_contain_Prob012_state_machine_overlapping_sequence_detection,pass,pass,A2,0,1,0,full,F6.2,确认,F5.4,,F6.2,原生 RTL 含 X 或 Z 字面量，二值导入器拒绝。
+chipbench/self_contain_Prob013_least_common_multiple,mismatch,mismatch,B1,0,0,0,full,F5.2,确认,F4.2,计算态没有通向完成态的转移，即使两数相等也不会发出有效脉冲。配对 Python 对 6 和 3 也会原地循环，双方都不能完成这笔计算。,F3.1,两路均在状态更新阶段截断。
+chipbench/self_contain_Prob014_sequence_generator,pass,pass,A1,0,1,1,partial,OK,确认,,,OK,显式状态转移已证明选中设计符合形式规格。
+chipbench/self_contain_Prob015_vending_machine2,mismatch,mismatch,B2,0,0,0,full,F4.2,确认,F5.4,出货判断忽略饮品选择，先判断达到 1.5 元，导致 2.5 元分支不可达。配对采样把低有效复位一直置低，未检验出货。,F6.1,实数转换成整数后，前端在加法单元处报错。
+chipbench/self_contain_Prob016_odd-number_division_with_a_duty_cycle_of_half,mismatch,mismatch,B2,0,1,0,full,F4.4,确认,F5.4,两个时钟边沿都在计数为 2 时置高，比题定的 3 提前一拍，拉低点仍为 6，高低时长不等。配对采样一直处于复位。,F6.1,不支持除法单元。
+chipbench/self_contain_Prob017_arbitrary_fractional_frequency_division,mismatch,mismatch,B2,0,1,0,full,F4.4,确认,F5.4,复位一解除，计数为零就直接拉高输出，未等首个上升沿。此后按更新后计数译码，首个高段少一个采样拍。配对采样一直处于复位。,F6.1,有符号操作数不受支持。
+chipbench/self_contain_Prob020_write_state_machine_two_stage,pass,pass,A2,0,1,0,full,F6.2,确认,,,F6.2,原生 RTL 含 X 或 Z 字面量，二值导入器拒绝。
+chipbench/self_contain_Prob023_gray_code_counter,mismatch,mismatch,B2,0,0,0,partial,F4.1,确认,,同一拍两次写灰码输出，后一次只用一位异或值翻转最低位。从零启动时高三位始终为零，无法遍历 16 个码。二进制中间量也有多个写入源。,F4.5,前端检出同一信号有冲突驱动。
+chipbench/self_contain_Prob024_multiplication_and_bitwise_operations,pass,pass,A2,0,1,0,full,F6.1,确认,,,F6.1,混合符号运算不受支持。
+chipbench/self_contain_Prob025_pulse_synchronization_circuit,mismatch,mismatch,B1,0,1,0,partial,F4.4,确认,F4.2,先用慢时钟采快域窄脉冲，再回到快域翻转标志。落在两个慢沿之间的脉冲会整个丢失，且接收端只检测上升翻转。,F3.3,两路均在状态布局返回 UNSUPPORTED。
+chipbench/self_contain_Prob026_simple_stopwatch,pass,pass,A4,5,1,0,full,F2.3,确认,,规格 A 保存和读取分秒的高低位顺序相反，复位后第二拍即报 1 分 1 秒。原 RTL、Python 与规格 B 均为 0 分 2 秒。末版分钟寄存器多驱动。,F4.5,候选的赋值或驱动关系无效。
+chipbench/self_contain_Prob027_settable_counter,pass,pass,A1,0,1,1,full,OK,确认,,,OK,显式状态转移已证明选中设计符合形式规格。
+chipbench/self_contain_Prob028_up_and_down_counter,pass,pass,A2,0,1,0,full,F6.3,确认,F3.4,,F6.3,可见状态前端不接受该事件控制。
+chipbench/self_contain_Prob030_simple_implementation_RAM,compile_fail,compile_fail,B2,0,1,0,sv_error,F4.5,确认,,模块顶层循环直接给存储单元做过程赋值，缺少过程块，独立编译在初始化语句报错。,F3.4,有类型正确的时序规格，交叉证明返回未知，未进入电路比对。
+chipbench/self_contain_Prob031_johnson_counter,pass,pass,A1,0,1,1,full,OK,确认,,,OK,显式状态转移、采样复位已证明选中设计符合形式规格。
+chipbench/self_contain_Prob032_pipeline_multiplier,mismatch,mismatch,B2,0,0,0,full,F5.2,确认,F4.4,题定第二级直接寄存最终和。RTL 在求和寄存器后多加一级，配对 Python 也返回更新前的乘积，两者都晚一拍。,F6.1,有符号操作数不受支持。
+chipbench/self_contain_Prob033_traffic_lights,mismatch,mismatch,B1,0,0,0,partial,F4.2,确认,F4.4,红绿黄状态每拍轮转，未等倒计时到 3。复位释放首拍计数仍为 10，第三拍也不会按要求亮红灯。,F3.1,两路均在状态更新阶段截断。
+chipbench/self_contain_Prob034_gaming_machine_billing_program,mismatch,mismatch,B4,2,1,0,partial,F5.2,确认,"F3.3,F4.4",题面要求灯反映上一拍余额，从 0 充值 1 后应红亮黄灭，原版和 Python 却按新余额黄亮红灭。末版混用带复位和无复位的寄存器，未能导入。第二路规格补试也未给出实现。,F6.3,候选复位方式不在支持范围。
+cvdp/cvdp_copilot_16qam_mapper_0001,compile_fail,compile_fail,B2,0,0,0,sv_error,F4.5,确认,,I、Q 映射的重复拼接缺少闭合花括号，独立编译在两条映射语句均报语法错。,F6.1,未能按公开默认参数展开模块。
+cvdp/cvdp_copilot_16qam_mapper_0006,compile_fail,compile_fail,B1,0,0,0,sv_error,F4.5,确认,,两组误差标志是非打包数组，直接整数组拼接后归约，独立编译在展开时要求元素下标。,F3.1,"两份整段规格均在 16,384 token 补试上限截断。"
+cvdp/cvdp_copilot_64b66b_encoder_0001,pass,pass,A1,0,1,1,full,OK,确认,,,OK,显式状态转移已证明选中设计符合形式规格。
+cvdp/cvdp_copilot_8x3_priority_encoder_0001,pass,pass,A1,0,1,1,full,OK,确认,,,OK,Sparkle 导入后，Lean 证明了选中设计符合形式规格。
+cvdp/cvdp_copilot_Carry_Lookahead_Adder_0001,pass,pass,A1,0,1,1,full,OK,确认,,,OK,LiveHD 导入后，Lean 证明了选中设计符合形式规格。
+cvdp/cvdp_copilot_GFCM_0001,mismatch,mismatch,B1,0,0,0,partial,F4.2,确认,,选择信号保持为零时，第一个时钟仍在第二个上升沿被关断且无法再开启，输出转到错误时钟。,F3.2,两路均在输出未通过格式或类型检查。
+cvdp/cvdp_copilot_apb_dsp_unit_0001,mismatch,mismatch,B1,0,0,0,full,F5.2,确认,"F4.1,F5.4",Python 和 RTL 都漏掉存储器读写和加乘运算，结果地址无法返回两个存储单元的运算值。,F3.M,两路分别在状态更新阶段截断、状态更新返回 UNSUPPORTED。
+cvdp/cvdp_copilot_apb_gpio_0001,mismatch,mismatch,B1,0,0,0,py_error,F4.3,确认,F1.1,正文地址编号为 7 至 2，模板与 RTL 声明为 5 至 0。译码仍取 7 至 2，独立编译警告高两位越界。,F3.1,两路均在输出阶段截断。
+cvdp/cvdp_copilot_apb_history_shift_register_0001,mismatch,mismatch,B1,0,0,0,full,F4.4,确认,F5.4,门控时钟只在总线时钟下降沿采样时钟本身，采得恒为低，APB 状态机没有工作上升沿。,F3.1,两路均在状态更新阶段截断。
+cvdp/cvdp_copilot_axi_register_0001,timeout,timeout,B1,0,0,0,full,F4.2,确认,"F10.2,F5.4",读地址、写地址和写数据的就绪信号复位后都没有置高分支，主机无法完成任何握手。,F3.1,两路分别在状态布局阶段截断、状态更新阶段截断。
+cvdp/cvdp_copilot_axi_stream_upscale_0001,mismatch,mismatch,B1,0,0,0,full,F5.2,确认,"F4.1,F5.4",格式使能且要求翻转时，Python 与 RTL 都原样传递第 23 位，遗漏了规定的最高位取反。,F3.M,两路分别在输出未通过格式或类型检查、状态更新阶段截断。
+cvdp/cvdp_copilot_axil_precision_counter_0001,compile_fail,compile_fail,B1,0,0,0,sv_error,F4.3,确认,F4.5,缺少公开接口中的写响应就绪输入和读地址就绪输出，内部仍然读写这两个信号，独立编译无法绑定。,F3.1,两路均在状态更新阶段截断。
+cvdp/cvdp_copilot_axis_joiner_0001,pass,pass,A3,0,1,0,partial,F3.1,确认,,,F3.1,两路均在状态更新阶段截断。
+cvdp/cvdp_copilot_barrel_shifter_0001,pass,pass,A1,0,1,1,full,OK,确认,,,OK,Sparkle 导入后，Lean 证明了选中设计符合形式规格。
+cvdp/cvdp_copilot_bcd_counter_0001,mismatch,mismatch,B2,0,0,0,full,F5.2,确认,F4.2,Python 与 RTL 都在 29 时结束后才回零，23 时 59 分 59 秒的下一秒误进 24 时。,F7.4,仅获有限步证明，未证任意长度的行为。
+cvdp/cvdp_copilot_bcd_to_excess_3_0001,pass,pass,A1,0,1,1,full,OK,确认,,,OK,LiveHD 导入后，Lean 证明了选中设计符合形式规格。
+cvdp/cvdp_copilot_binary_to_one_hot_decoder_0001,pass,pass,A1,0,1,1,full,OK,确认,,,OK,LiveHD 导入后，Lean 证明了选中设计符合形式规格。
+cvdp/cvdp_copilot_caesar_cipher_0001,pass,pass,A3,0,1,0,full,F3.4,确认,,,F3.4,两份可编译的组合或可见状态规格未获一致性证明。
+cvdp/cvdp_copilot_car_parking_management_0001,mismatch,mismatch,B1,0,0,0,partial,F4.1,确认,,直接重复十进制数位再截成七位，未译成七段显示码。例如数字零得到全零，无法显示零。,F3.M,两路分别在状态更新阶段截断、状态更新未通过格式或类型检查。
+cvdp/cvdp_copilot_cascaded_adder_0001,mismatch,mismatch,B2,0,1,0,partial,F4.4,确认,,求和数据经过输入、输出两级寄存，有效标志只延迟一级，单拍请求会标记上一笔数据。,F6.1,不支持的源码结构（$clog2）。
+cvdp/cvdp_copilot_clock_divider_0003,mismatch,mismatch,B2,0,0,0,partial,F4.4,确认,,四分频档从零数到二才翻转一次，每三拍翻转，实际得到六分频。,F3.4,有类型正确的时序规格，交叉证明返回未知，未进入电路比对。
+cvdp/cvdp_copilot_comparator_0001,pass,pass,A2,0,1,0,full,F6.1,确认,,,F6.1,未能按公开默认参数展开模块。
+cvdp/cvdp_copilot_complex_multiplier_0001,pass,pass,A1,0,1,1,full,OK,确认,,,OK,显式状态转移已证明选中设计符合形式规格。
+cvdp/cvdp_copilot_concatenate_0001,mismatch,mismatch,B2,0,0,0,partial,F4.3,确认,F4.2,六路输入分组后分别截成字节，末字节恒零，丢失要求的两个低位 1。就绪时又将数据清零。,F6.2,中间网表出现未知或高阻连接。
+cvdp/cvdp_copilot_configurable_digital_low_pass_filter_0001,mismatch,mismatch,B2,0,0,0,partial,F4.3,确认,F4.1,每个 16 位输入样本和系数都被截成单比特，累加也只写单比特，无法得到有符号卷积和。,F6.1,不支持的源码结构（$clog2）。
+cvdp/cvdp_copilot_configurable_digital_low_pass_filter_0004,mismatch,mismatch,B2,0,0,0,partial,F5.2,确认,F4.3,Python 与 RTL 都从低位端抽取并按无符号值找峰值，公开示例应取 10、50，实际抽到 80、40。,F6.1,未能按公开默认参数展开模块。
+cvdp/cvdp_copilot_configurable_digital_low_pass_filter_0014,mismatch,mismatch,B2,0,0,0,partial,F4.1,确认,F4.4,输入按无符号量相乘和右移，负数高位补零。计算结果也随当前输入变化，未按两拍时延锁存。,F6.1,前端产生锁存器，超出当前模型。
+cvdp/cvdp_copilot_convolutional_encoder_0001,mismatch,mismatch,B4,1,0,0,partial,F4.4,确认,F7.1,原版复位仅清历史，不清编码输出。复位时输入 1，两路仍为 1。修复版只获有限步证明，事后归纳证明且评测通过，但 Python 一致率降低。,F7.4,两路仅证前 4 拍。事后状态归纳成功，主实验未采纳。
+cvdp/cvdp_copilot_data_bus_controller_0001,pass,pass,A2,0,1,0,partial,F6.1,确认,,,F6.1,默认参数校验失败。
+cvdp/cvdp_copilot_data_width_converter_0003,pass,pass,A2,0,1,0,full,F6.2,确认,,,F6.2,中间网表出现未知或高阻位。
+cvdp/cvdp_copilot_dbi_0001,pass,pass,A2,0,1,0,partial,F6.1,确认,,,F6.1,未通过单模块语法检查。
+cvdp/cvdp_copilot_decode_firstbit_0001,compile_fail,compile_fail,B1,0,0,0,sv_error,F4.5,确认,,首位位置译码表把重复拼接和额外位串写进同一层花括号，独立编译在多个分支报语法错。,F3.1,两路均在状态更新阶段截断。
+cvdp/cvdp_copilot_digital_dice_roller_0001,tb_incompat,tb_incompat,B2,0,0,0,sv_error,F10.1,确认,F1.1,正文写低有效 reset_n，公开模板写 reset 并带 DICE_MAX 参数。RTL 沿用正文端口且缺该参数，单编通过但模板无法按名连接。,F3.4,有类型正确的时序规格，交叉证明返回未知，未进入电路比对。
+cvdp/cvdp_copilot_digital_stopwatch_0001,tb_incompat,tb_incompat,B2,0,0,0,full,U,待定,"F10.1,F4.4",公开端口与参数一致，单编通过，无法定位兼容性触发点。另见首个秒脉冲就置小时位，暂停时分频器仍运行。,F6.3,寄存器未共用指定时钟上升沿。
+cvdp/cvdp_copilot_edge_detector_0001,pass,pass,A1,0,1,1,full,OK,确认,,,OK,显式状态转移已证明选中设计符合形式规格。
+cvdp/cvdp_copilot_ethernet_packet_parser_0001,mismatch,mismatch,B1,0,1,0,partial,F4.2,确认,F4.4,首拍清零后第二拍仍检查旧计数，实际取第三拍。包尾还需再次收到结束信号才回到空闲。,F3.1,两路均在状态更新阶段截断。
+cvdp/cvdp_copilot_events_to_apb_0001,mismatch,mismatch,B2,0,0,0,partial,F4.2,确认,,成功写入后回到空闲仅撤销控制信号，地址和数据保留上一笔值，违反空闲时清零要求。,F6.2,中间网表出现未知或高阻连接。
+cvdp/cvdp_copilot_factorial_0001,pass,pass,A2,0,1,0,partial,F3.4,确认,,,F3.4,有类型正确的时序规格，交叉证明返回未知，未进入电路比对。
+cvdp/cvdp_copilot_fibonacci_series_0001,mismatch,mismatch,B4,9,0,0,partial,F5.2,确认,"F2.5,F4.2",原版把两个寄存器同时写成新和，序列会变成倍增。题面第二拍示例为 2，原版、Python 和规格 B 给 1。末版又在过程末尾覆盖复位赋值。,F6.3,候选复位方式不在支持范围。
+cvdp/cvdp_copilot_fifo_async_0001,mismatch,mismatch,B1,0,0,0,partial,F4.2,确认,F4.4,判空把读指针与自身回传值比较，写入后可能仍报空。读数据还错误地由写时钟更新。,F3.M,两路分别在状态布局返回 UNSUPPORTED、状态更新阶段截断。
+cvdp/cvdp_copilot_filo_0005,mismatch,mismatch,B1,0,1,0,partial,F4.2,确认,F4.3,空栈同时压入和弹出时未直通，普通弹出读的是下一空位。独立编译还提示栈指针切片越界。,F3.2,两路均在状态布局未通过格式或类型检查。
+cvdp/cvdp_copilot_fsm_seq_detector_0001,mismatch,mismatch,B2,0,0,0,partial,F4.2,确认,,匹配前七位后直接报成功，未检查最后一位，末位为零的 10110000 也会误报。,F6.1,前端在类型声明处停止。
+cvdp/cvdp_copilot_gcd_0001,timeout,timeout,B1,0,0,0,partial,F4.3,确认,F10.2,控制器的相等和大小比较输入均悬空，独立编译有警告，无法收到数据通路的完成条件。,F3.1,两路均在状态更新阶段截断。
+cvdp/cvdp_copilot_gf_multiplier_0001,pass,pass,A2,0,1,0,full,F6.1,确认,,,F6.1,混合符号运算不受支持。
+cvdp/cvdp_copilot_hamming_code_tx_and_rx_0001,pass,pass,A1,0,1,1,full,OK,确认,,,OK,LiveHD 导入后，Lean 证明了选中设计符合形式规格。
+cvdp/cvdp_copilot_hamming_code_tx_and_rx_0003,pass,pass,A1,0,1,1,full,OK,确认,,,OK,LiveHD 导入后，Lean 证明了选中设计符合形式规格。
+cvdp/cvdp_copilot_hebbian_rule_0017,mismatch,mismatch,B1,0,0,0,full,F4.2,确认,"F4.1,F5.4",迭代状态直接进入结束态，缺少重复训练回路。门逻辑还将双极输入的正一和负一均视为真。,F3.M,两路分别在状态更新阶段截断、状态布局返回 UNSUPPORTED。
+cvdp/cvdp_copilot_hill_cipher_0001,mismatch,mismatch,B1,0,0,0,partial,F4.2,确认,F4.4,状态机忽略启动信号自行循环。累加和与取模结果同拍寄存，取模使用前一次累加值。,F3.1,两路均在状态更新阶段截断。
+cvdp/cvdp_copilot_load_store_unit_0001,mismatch,mismatch,B1,0,0,0,partial,F4.5,确认,F4.1,内部请求寄存器没有接到顶层请求输出，外部无法看到有效事务。字节访问的掩码还误选两字节。,F3.1,两路均在状态更新阶段截断。
+cvdp/cvdp_copilot_matrix_multiplier_0001,pass,pass,A2,0,1,0,partial,F6.1,确认,,,F6.1,声明中含初始化表达式，前端拒绝。
+cvdp/cvdp_copilot_microcode_sequencer_0001,mismatch,mismatch,B1,0,0,0,partial,F4.2,确认,,栈满、栈空标志都固定为零，缺少栈指针和存储更新，压栈及出栈指令无法改变状态。,F3.1,两路均在状态更新阶段截断。
+cvdp/cvdp_copilot_morse_code_0001,pass,pass,A1,0,1,1,full,OK,确认,,,OK,扩展组合前端已证明选中设计符合形式规格。
+cvdp/cvdp_copilot_moving_average_0001,mismatch,mismatch,B2,0,0,0,partial,F4.3,确认,F4.4,8 个 12 位样本之和需要 15 位，累加器仅 14 位。复位未清窗口，输出还使用上一拍的和。,F6.1,不支持除法单元。
+cvdp/cvdp_copilot_nbit_swizzling_0001,pass,pass,A2,0,1,0,full,F6.1,确认,,,F6.1,声明中含初始化表达式，前端拒绝。
+cvdp/cvdp_copilot_packet_controller_0001,mismatch,mismatch,B1,0,0,0,partial,F4.2,确认,,刚识别两字节包头就离开接收态，未等收齐八字节，且在校验前已清空校验和。,F3.1,两路均在状态更新阶段截断。
+cvdp/cvdp_copilot_palindrome_3b_0002,pass,pass,A4,9,1,0,partial,F4.1,确认,,三位回文只需首尾相同，原版要求三位全同，漏掉完整窗口 010 和 101。第九版证明一份规格，第二份规格在端口名无效后补试返回 UNSUPPORTED，未替换。,F3.3,只有一份证明，第二路补试返回 UNSUPPORTED。
+cvdp/cvdp_copilot_perceptron_0001,compile_fail,compile_fail,B1,0,1,0,sv_error,F4.5,确认,,旧权重和偏置输出声明为线网，却在时序块中赋值，独立编译报非法赋值目标。,F3.1,两路均在状态更新阶段截断。
+cvdp/cvdp_copilot_perf_counters_0001,timeout,timeout,B2,0,0,0,full,U,待定,"F10.2,F4.4",单编通过。读请求采样沿清零内部计数，组合读数随之归零，存在采样时点风险，尚无证据解释超时。,F6.1,默认参数校验失败。
+cvdp/cvdp_copilot_perfect_squares_0001,pass,pass,A4,10,1,0,partial,F4.2,确认,F9.1,题面示例从 1 到 4，原版误加计数值，得到非平方数 2。第十版取旧计数器的平方，得到 0。基线虽通过评测，公开反例仍成立。,F9.3,10 次修复中有 6 次重复 RTL，末轮仍有旧反例。
+cvdp/cvdp_copilot_piso_0001,mismatch,mismatch,B2,0,0,0,full,F5.2,确认,F4.2,RTL 从全零开始左移，Python 也未把递增字节装进移位寄存器，二者均无法在第八拍发出首个 1。,F6.1,有符号操作数不受支持。
+cvdp/cvdp_copilot_prbs_gen_0003,mismatch,mismatch,B2,0,0,0,meta_error,F4.2,确认,F4.3,每拍仅左移一步，要求按输出位数逐位右移反馈。默认还只取 15 位填入 16 位输出。,F6.1,未能按公开默认参数展开模块。
+cvdp/cvdp_copilot_restoring_division_0001,mismatch,mismatch,B1,0,0,0,full,F4.2,确认,F5.4,复位后必须已有完成标志才接受启动，首个启动脉冲被忽略。空闲时商仍移位，完成标志还能自行拉高。,F3.1,两路均在状态更新阶段截断。
+cvdp/cvdp_copilot_reverse_bits_0001,pass,pass,A1,0,1,1,full,OK,确认,,,OK,LiveHD 导入后，Lean 证明了选中设计符合形式规格。
+cvdp/cvdp_copilot_secure_read_write_bus_0001,pass,pass,A2,0,1,0,full,F6.1,确认,F5.4,,F6.1,未能按公开默认参数展开模块。
+cvdp/cvdp_copilot_secure_read_write_register_bank_0001,mismatch,mismatch,B1,0,0,0,full,F4.2,确认,F5.4,解锁条件要求同一拍地址既为零又为一，未记住上一次写入，按规定连续写两次也无法解锁。,F3.3,两路均在状态布局返回 UNSUPPORTED。
+cvdp/cvdp_copilot_sequencial_binary_to_one_hot_decoder_0001,pass,pass,A1,0,1,1,full,OK,确认,,,OK,显式状态转移已证明选中设计符合形式规格。
+cvdp/cvdp_copilot_serial_in_parallel_out_0004,pass,pass,A2,0,1,0,full,F6.1,确认,,,F6.1,不支持的源码结构（initial）。
+cvdp/cvdp_copilot_set_bit_calculator_0001,mismatch,mismatch,B2,0,0,0,partial,F4.2,确认,,未记录上一拍的就绪状态，再次拉高时沿用旧计数并计入首位，违反重新清零和忽略首位的要求。,F3.4,有类型正确的时序规格，交叉证明返回未知，未进入电路比对。
+cvdp/cvdp_copilot_sorter_0001,mismatch,mismatch,B1,0,0,0,partial,F4.2,确认,,比较下标和相邻元素写成静态变量声明时初始化，未按每拍计数重新计算，独立编译提示静态初始化。,F3.M,两路分别在状态布局未通过格式或类型检查、状态更新阶段截断。
+cvdp/cvdp_copilot_static_branch_predict_0001,mismatch,mismatch,B1,0,0,0,partial,F4.1,确认,,预测未检查取指有效位，普通无效指令也可能因最高位为一而报跳转，寄存器跳转地址输入也未使用。,F3.1,"两份整段规格均在 16,384 token 补试上限截断。"
+cvdp/cvdp_copilot_sync_lifo_0001,mismatch,mismatch,B2,0,0,0,partial,F4.2,确认,,出栈读下一空位，首次压入后立即弹出会读错位置。默认深度 8，却要计数到 15 才报满。,F6.1,声明带有初值，前端拒绝。
+cvdp/cvdp_copilot_sync_serial_communication_0001,compile_fail,compile_fail,B1,0,0,0,sv_error,F4.3,确认,F4.5,接收子模块把单比特输入切成 16 位和 32 位，独立编译还报端口悬空及内部数据寄存器驱动冲突。,F3.2,两路均在状态布局未通过格式或类型检查。
+cvdp/cvdp_copilot_thermostat_0001,mismatch,mismatch,B1,0,0,0,full,F5.2,确认,"F4.2,F5.4",Python 与 RTL 都未锁存故障，故障电平撤销后即使没有清除脉冲也会重新启用温控输出。,F3.M,两路分别在状态更新阶段截断、输出未通过格式或类型检查。
+cvdp/cvdp_copilot_ttc_lite_0001,mismatch,mismatch,B2,0,0,0,partial,F4.2,确认,,非周期模式达到匹配值后持续置位中断，匹配分支优先于写状态清除，软件无法按要求清中断。,F6.2,中间网表出现未知或高阻连接。
+cvdp/cvdp_copilot_unpacker_one_hot_0001,pass,pass,A3,0,1,0,partial,F3.3,确认,,,F3.3,两路均未提供可用表达式，最后返回 UNSUPPORTED。
+cvdp/cvdp_copilot_vending_machine_0001,mismatch,mismatch,B1,0,0,0,partial,F4.2,确认,,空闲态没有响应选货按钮的转移，下一状态未初始化，无法正常进入交易流程。取消输入也未使用。,F3.M,两路分别在状态更新阶段截断、状态布局未通过格式或类型检查。
+cvdp/cvdp_copilot_vga_controller_0001,pass,pass,A3,0,1,0,partial,F3.M,确认,,,F3.M,两路分别在状态更新阶段截断、状态布局未通过格式或类型检查。
+cvdp/cvdp_copilot_wb2ahb_0001,mismatch,mismatch,B1,0,0,0,full,F5.2,确认,"F4.3,F5.4",Python 与 RTL 都原样传递写数据，缺少规定的字节序转换。RTL 在从机未就绪时还清空地址和数据。,F3.3,两路均在状态布局返回 UNSUPPORTED。
+rtllm/JC_counter,pass,pass,A1,0,1,1,full,OK,确认,,,OK,显式状态转移已证明选中设计符合形式规格。
+rtllm/LIFObuffer,pass,pass,A2,0,1,0,py_error,F6.2,确认,,,F6.2,原生 RTL 含 X 或 Z 字面量，二值导入器拒绝。
+rtllm/RAM,mismatch,mismatch,B2,0,0,0,partial,F1.1,疑似,F4.4,题面同时给出 8 个和 64 个存储单元。RTL 只分配 8 个却直接用 8 位地址，Python 将地址对 8 取余。同址读写还存在阻塞赋值竞争。,F6.1,声明带有初值，前端拒绝。
+rtllm/ROM,pass,pass,A3,0,1,0,partial,F3.3,确认,,,F3.3,两路均未提供可用表达式，最后返回 UNSUPPORTED。
+rtllm/accu,mismatch,mismatch,B4,4,0,0,full,F1.2,疑似,F7.1,无效拍的 data_out 是清零还是保持未明。原版和 Python 清零，两份规格保留上一组和 257。事后归纳证明修复版仍未通过评测，具体失分原因未定。,F7.4,两路仅证前 4 拍。事后状态归纳成功，主实验未采纳。
+rtllm/adder_16bit,compile_fail,compile_fail,B2,0,0,0,full,U,待定,,16 位顶层及多级子加法器在 Verilog 2005 和 SystemVerilog 2012 两种模式均可独立编译，未复现归档编译失败。,F6.1,未通过单模块源代码检查。
+rtllm/adder_8bit,compile_fail,compile_fail,B1,0,0,0,full,U,待定,,8 位顶层及逐位全加器在两种语言模式下均可独立编译，子模块定义齐全，未能定位归档编译错误。,F3.4,两份可编译的组合或可见状态规格未获一致性证明。
+rtllm/adder_bcd,pass,pass,A1,0,1,1,full,OK,确认,,,OK,LiveHD 导入后，Lean 证明了选中设计符合形式规格。
+rtllm/alu,mismatch,mismatch,B1,0,1,0,partial,F4.1,确认,F4.3,无符号加法先截成 32 位再补零，最大无符号数加 1 时进位丢失。加载高位指令也取用了题面指定的另一半操作数。,F3.3,两路均未提供可用表达式，最后返回 UNSUPPORTED。
+rtllm/clkgenerator,pass,pass,A3,0,1,0,full,F3.3,确认,,,F3.3,两路均未提供可用表达式，最后返回 UNSUPPORTED。
+rtllm/comparator_3bit,pass,pass,A1,0,1,1,full,OK,确认,,,OK,LiveHD 导入后，Lean 证明了选中设计符合形式规格。
+rtllm/comparator_4bit,pass,pass,A1,0,1,1,full,OK,确认,,,OK,LiveHD 导入后，Lean 证明了选中设计符合形式规格。
+rtllm/counter_12,pass,pass,A1,0,1,1,full,OK,确认,,,OK,显式状态转移已证明选中设计符合形式规格。
+rtllm/div_16bit,pass,pass,A3,0,1,0,partial,F3.1,确认,,,F3.1,"两份整段规格均在 16,384 token 补试上限截断。"
+rtllm/edge_detect,pass,pass,A1,0,1,1,full,OK,确认,,,OK,显式状态转移已证明选中设计符合形式规格。
+rtllm/freq_divbyfrac,pass,pass,A3,0,1,0,partial,F3.M,确认,,,F3.M,两路分别在状态布局返回 UNSUPPORTED、输出阶段截断。
+rtllm/instr_reg,pass,pass,A2,0,1,0,full,F6.3,确认,F3.4,,F6.3,可见状态前端不接受该事件控制。
+rtllm/multi_16bit,pass,pass,A2,0,1,0,full,F6.1,确认,,,F6.1,有符号操作数不受支持。
+rtllm/multi_8bit,pass,pass,A2,0,1,0,full,F6.1,确认,,,F6.1,声明中含初始化表达式，前端拒绝。
+rtllm/parallel2serial,pass,pass,A2,0,1,0,full,F3.4,确认,,,F3.4,有类型正确的时序规格，交叉证明返回未知，未进入电路比对。
+rtllm/pe,pass,pass,A1,0,1,1,full,OK,确认,,,OK,显式状态转移已证明选中设计符合形式规格。
+rtllm/pulse_detect,pass,pass,A4,10,1,0,partial,F5.2,确认,"F2.4,F4.2,F9.1",原版复位后无离开初态的转移，对公开 01010 不会产生两次脉冲，Python 也漏报。规格 A 另会把 0110 误判为脉冲，与 B 冲突。,F9.3,10 次修复中有 1 次重复 RTL，末轮仍有旧反例。
+rtllm/radix2_div,mismatch,mismatch,B1,0,0,0,full,F4.2,确认,F4.3,启动条件要求请求既有效又未启动，但启动信号直接由同一请求产生，无法装入操作数。还越界读取 4 位计数器的第 8 号位来判断结束。,F3.1,两路分别在状态更新阶段截断、状态布局阶段截断。
+rtllm/ring_counter,pass,pass,A1,0,1,1,full,OK,确认,,,OK,显式状态转移已证明选中设计符合形式规格。
+rtllm/sequence_detector,pass,pass,A2,0,1,0,partial,F7.4,确认,,,F7.4,仅获有限步证明，未证任意长度的行为。
+rtllm/serial2parallel,pass,pass,A4,10,1,0,partial,F4.4,确认,"F2.4,F5.3,F9.1",连续有效时原版等到第九拍才输出首字且丢掉第九位。Python 只在复位释放时采样，规格 B 计满八位未归零。首条反例仅涉及无效拍的数据。,F9.3,10 次修复中有 6 次重复 RTL，末轮仍有旧反例。
+rtllm/signal_generator,pass,pass,A2,0,1,0,partial,F7.4,确认,,,F7.4,仅获有限步证明，未证任意长度的行为。
+rtllm/square_wave,pass,pass,A2,0,1,0,partial,F6.1,确认,,,F6.1,不支持的源码结构（initial）。
+rtllm/sub_64bit,pass,pass,A1,0,1,1,full,OK,确认,,,OK,LiveHD 导入后，Lean 证明了选中设计符合形式规格。
+rtllm/synchronizer,pass,pass,A2,0,1,0,full,F6.3,确认,F5.4,,F6.3,寄存器未共用指定时钟上升沿。
+rtllm/traffic_light,mismatch,mismatch,B1,0,0,0,partial,F4.4,疑似,,中间灯信号未复位，且在时钟沿用阻塞赋值更新。另两个同沿进程读取这些信号，灯色和计数重载可能因执行顺序错开一拍。,F3.1,两路均在状态更新阶段截断。
+rtllm/up_down_counter,pass,pass,A1,0,1,1,full,OK,确认,,,OK,显式状态转移已证明选中设计符合形式规格。
+rtllm/width_8to16,pass,pass,A2,0,1,0,full,U,待定,,,U,回放差异未获可信的反例证明。
+vev2/Prob001_zero,pass,pass,A1,0,1,1,full,OK,确认,,,OK,LiveHD 导入后，Lean 证明了选中设计符合形式规格。
+vev2/Prob002_m2014_q4i,pass,pass,A1,0,1,1,full,OK,确认,,,OK,LiveHD 导入后，Lean 证明了选中设计符合形式规格。
+vev2/Prob003_step_one,pass,pass,A1,0,1,1,full,OK,确认,,,OK,LiveHD 导入后，Lean 证明了选中设计符合形式规格。
+vev2/Prob004_vector2,pass,pass,A1,0,1,1,full,OK,确认,,,OK,LiveHD 导入后，Lean 证明了选中设计符合形式规格。
+vev2/Prob005_notgate,pass,pass,A1,0,1,1,full,OK,确认,,,OK,LiveHD 导入后，Lean 证明了选中设计符合形式规格。
+vev2/Prob006_vectorr,pass,pass,A1,0,1,1,full,OK,确认,,,OK,LiveHD 导入后，Lean 证明了选中设计符合形式规格。
+vev2/Prob007_wire,pass,pass,A1,0,1,1,full,OK,确认,,,OK,LiveHD 导入后，Lean 证明了选中设计符合形式规格。
+vev2/Prob008_m2014_q4h,pass,pass,A1,0,1,1,full,OK,确认,,,OK,LiveHD 导入后，Lean 证明了选中设计符合形式规格。
+vev2/Prob009_popcount3,pass,pass,A1,0,1,1,full,OK,确认,,,OK,LiveHD 导入后，Lean 证明了选中设计符合形式规格。
+vev2/Prob010_mt2015_q4a,pass,pass,A1,0,1,1,full,OK,确认,,,OK,LiveHD 导入后，Lean 证明了选中设计符合形式规格。
+vev2/Prob011_norgate,pass,pass,A1,0,1,1,full,OK,确认,,,OK,LiveHD 导入后，Lean 证明了选中设计符合形式规格。
+vev2/Prob012_xnorgate,pass,pass,A1,0,1,1,full,OK,确认,,,OK,LiveHD 导入后，Lean 证明了选中设计符合形式规格。
+vev2/Prob013_m2014_q4e,pass,pass,A1,0,1,1,full,OK,确认,,,OK,LiveHD 导入后，Lean 证明了选中设计符合形式规格。
+vev2/Prob014_andgate,pass,pass,A1,0,1,1,full,OK,确认,,,OK,LiveHD 导入后，Lean 证明了选中设计符合形式规格。
+vev2/Prob015_vector1,pass,pass,A1,0,1,1,full,OK,确认,,,OK,LiveHD 导入后，Lean 证明了选中设计符合形式规格。
+vev2/Prob016_m2014_q4j,pass,pass,A1,0,1,1,full,OK,确认,,,OK,LiveHD 导入后，Lean 证明了选中设计符合形式规格。
+vev2/Prob017_mux2to1v,pass,pass,A3,0,1,0,full,F3.4,确认,,两个形式化解读采用相反的选择极性。,F3.4,两份可编译的组合或可见状态规格未获一致性证明。
+vev2/Prob018_mux256to1,pass,pass,A1,0,1,1,full,OK,确认,,,OK,扩展组合前端已证明选中设计符合形式规格。
+vev2/Prob019_m2014_q4f,pass,pass,A1,0,1,1,full,OK,确认,,,OK,LiveHD 导入后，Lean 证明了选中设计符合形式规格。
+vev2/Prob020_mt2015_eq2,pass,pass,A1,0,1,1,full,OK,确认,,,OK,LiveHD 导入后，Lean 证明了选中设计符合形式规格。
+vev2/Prob021_mux256to1v,pass,pass,A1,0,1,1,full,OK,确认,,,OK,布局补充验证已证明选中设计符合形式规格。
+vev2/Prob022_mux2to1,pass,pass,A1,0,1,1,full,OK,确认,,,OK,LiveHD 导入后，Lean 证明了选中设计符合形式规格。
+vev2/Prob023_vector100r,pass,pass,A2,0,1,0,full,F6.1,确认,,,F6.1,未通过单模块源代码检查。
+vev2/Prob024_hadd,pass,pass,A1,0,1,1,full,OK,确认,,,OK,LiveHD 导入后，Lean 证明了选中设计符合形式规格。
+vev2/Prob025_reduction,pass,pass,A1,0,1,1,full,OK,确认,,,OK,LiveHD 导入后，Lean 证明了选中设计符合形式规格。
+vev2/Prob026_alwaysblock1,pass,pass,A1,0,1,1,full,OK,确认,,,OK,LiveHD 导入后，Lean 证明了选中设计符合形式规格。
+vev2/Prob027_fadd,pass,pass,A1,0,1,1,full,OK,确认,,,OK,LiveHD 导入后，Lean 证明了选中设计符合形式规格。
+vev2/Prob028_m2014_q4a,pass,pass,A3,0,1,0,full,F3.3,确认,,,F3.3,两路均未提供可用表达式，最后返回 UNSUPPORTED。
+vev2/Prob029_m2014_q4g,pass,pass,A1,0,1,1,full,OK,确认,,,OK,LiveHD 导入后，Lean 证明了选中设计符合形式规格。
+vev2/Prob030_popcount255,pass,pass,A3,0,1,0,full,F3.1,确认,,,F3.1,"两份整段规格均在 16,384 token 补试上限截断。"
+vev2/Prob031_dff,pass,pass,A2,0,1,0,full,F6.1,确认,,,F6.1,不支持的源码结构（initial）。
+vev2/Prob032_vector0,pass,pass,A1,0,1,1,full,OK,确认,,,OK,LiveHD 导入后，Lean 证明了选中设计符合形式规格。
+vev2/Prob033_ece241_2014_q1c,pass,pass,A1,0,1,1,full,OK,确认,,,OK,LiveHD 导入后，Lean 证明了选中设计符合形式规格。
+vev2/Prob034_dff8,pass,pass,A2,0,1,0,full,F6.1,确认,,,F6.1,不支持的源码结构（initial）。
+vev2/Prob035_count1to10,pass,pass,A1,0,1,1,full,OK,确认,,,OK,LiveHD 单步、显式状态转移已证明选中设计符合形式规格。
+vev2/Prob036_ringer,pass,pass,A1,0,1,1,full,OK,确认,,,OK,LiveHD 导入后，Lean 证明了选中设计符合形式规格。
+vev2/Prob037_review2015_count1k,pass,pass,A1,0,1,1,full,OK,确认,,,OK,LiveHD 单步、显式状态转移已证明选中设计符合形式规格。
+vev2/Prob038_count15,pass,pass,A1,0,1,1,full,OK,确认,,,OK,LiveHD 单步、显式状态转移已证明选中设计符合形式规格。
+vev2/Prob039_always_if,pass,pass,A1,0,1,1,full,OK,确认,,,OK,LiveHD 导入后，Lean 证明了选中设计符合形式规格。
+vev2/Prob040_count10,pass,pass,A1,0,1,1,full,OK,确认,,,OK,LiveHD 单步、显式状态转移已证明选中设计符合形式规格。
+vev2/Prob041_dff8r,pass,pass,A1,0,1,1,full,OK,确认,,,OK,LiveHD 单步、显式状态转移已证明选中设计符合形式规格。
+vev2/Prob042_vector4,pass,pass,A1,0,1,1,full,OK,确认,,,OK,LiveHD 导入后，Lean 证明了选中设计符合形式规格。
+vev2/Prob043_vector5,pass,pass,A1,0,1,1,full,OK,确认,,,OK,LiveHD 导入后，Lean 证明了选中设计符合形式规格。
+vev2/Prob044_vectorgates,pass,pass,A1,0,1,1,full,OK,确认,,,OK,LiveHD 导入后，Lean 证明了选中设计符合形式规格。
+vev2/Prob045_edgedetect2,pass,pass,A2,0,1,0,full,F6.3,确认,,,F6.3,缺少可核对的初始状态，无法把寄存器与规格对齐。
+vev2/Prob046_dff8p,pass,pass,A2,0,1,0,full,F6.3,确认,,,F6.3,寄存器未共用指定时钟上升沿。
+vev2/Prob047_dff8ar,pass,pass,A2,0,1,0,full,F6.3,确认,,,F6.3,事件控制使用多位信号，时序前端拒绝。
+vev2/Prob048_m2014_q4c,pass,pass,A1,0,1,1,full,OK,确认,,,OK,LiveHD 单步已证明选中设计符合形式规格。
+vev2/Prob049_m2014_q4b,pass,pass,A2,0,1,0,full,U,待定,,,U,可见状态证明无结论，单独解码寄存器成功，无法确定阻塞点。
+vev2/Prob050_kmap1,pass,pass,A1,0,1,1,full,OK,确认,,,OK,LiveHD 导入后，Lean 证明了选中设计符合形式规格。
+vev2/Prob051_gates4,pass,pass,A1,0,1,1,full,OK,确认,,,OK,LiveHD 导入后，Lean 证明了选中设计符合形式规格。
+vev2/Prob052_gates100,pass,pass,A1,0,1,1,full,OK,确认,,,OK,LiveHD 导入后，Lean 证明了选中设计符合形式规格。
+vev2/Prob053_m2014_q4d,pass,pass,A2,0,1,0,full,F6.1,确认,,,F6.1,不支持的源码结构（initial）。
+vev2/Prob054_edgedetect,pass,pass,A2,0,1,0,full,F6.3,确认,,,F6.3,缺少可核对的初始状态，无法把寄存器与规格对齐。
+vev2/Prob055_conditional,pass,pass,A1,0,1,1,full,OK,确认,,,OK,LiveHD 导入后，Lean 证明了选中设计符合形式规格。
+vev2/Prob056_ece241_2013_q7,pass,pass,A1,0,1,1,full,OK,确认,,,OK,Sparkle 单步、扩展状态转移已证明选中设计符合形式规格。
+vev2/Prob057_kmap2,pass,pass,A1,0,1,1,partial,OK,确认,,,OK,布局补充验证已证明选中设计符合形式规格。
+vev2/Prob058_alwaysblock2,pass,pass,A2,0,1,0,partial,F6.3,确认,F3.4,,F6.3,可见输出不足以表示全部寄存器。
+vev2/Prob059_wire4,pass,pass,A1,0,1,1,full,OK,确认,,,OK,LiveHD 导入后，Lean 证明了选中设计符合形式规格。
+vev2/Prob060_m2014_q4k,pass,pass,A4,1,1,0,full,F1.1,疑似,"F5.3,F5.4",低有效复位时原版与 Python 清零，两份规格置全 1。题面对复位值的措辞难以消除歧义。修改又把复位极性反转，初始化证明失败。Python 的逐级原地赋值还会让输入同拍贯穿各级。,F4.4,候选的复位极性导致初始化证明失败。
+vev2/Prob061_2014_q4a,pass,pass,A1,0,1,1,partial,OK,确认,,,OK,LiveHD 单步、显式状态转移已证明选中设计符合形式规格。
+vev2/Prob062_bugs_mux2,mismatch,mismatch,B3,0,1,1,full,F10.4,疑似,F1.1,所选 RTL、Python 和 Lean 都按选择位为 0 时取 a。另两个同池候选中，同方向者失败，反向者通过。公开纠错题未单列极性，差异疑在选择方向。,OK,LiveHD 导入后，Lean 证明了选中设计符合形式规格。
+vev2/Prob063_review2015_shiftcount,pass,pass,A4,1,1,0,partial,F2.3,确认,F2.7,最高位先到的串行输入 1000 接收完应得 8，两份规格右移得到 1。修复照此改动，Python 否决保住原版。,VETO,新候选通过双证明，配对一致率降低，否决保护了原版。
+vev2/Prob064_vector3,pass,pass,A1,0,1,1,full,OK,确认,,,OK,LiveHD 导入后，Lean 证明了选中设计符合形式规格。
+vev2/Prob065_7420,pass,pass,A1,0,1,1,full,OK,确认,,,OK,LiveHD 导入后，Lean 证明了选中设计符合形式规格。
+vev2/Prob066_edgecapture,pass,pass,A1,0,1,1,full,OK,确认,,,OK,显式状态转移已证明选中设计符合形式规格。
+vev2/Prob067_countslow,pass,pass,A1,0,1,1,full,OK,确认,,,OK,LiveHD 单步、显式状态转移已证明选中设计符合形式规格。
+vev2/Prob068_countbcd,mismatch,mismatch,B1,0,0,0,partial,F4.2,确认,,复位后四位数字都不是 9，所有加数为零，计数永远停在 0000。高位使能也未检查全部低位是否同时为 9。,F3.2,两路均在输出未通过格式或类型检查。整段规格也未证一致。
+vev2/Prob069_truthtable1,mismatch,pass,A5,2,1,1,partial,FIX,确认,"F4.1,F5.2",原 RTL 把真值表中 001、010、111 三行算错，Python 也错了 010。首次修复仍错 001，第二次改成 x3 为 0 选 x2、为 1 选 x1，双证明通过并提交。,FIX,两份规格证明通过，采纳第 2 次修改。
+vev2/Prob070_ece241_2013_q2,mismatch,mismatch,B4,10,0,0,partial,F4.1,确认,"F5.1,F8.3,F9.1",输入 0 时两路都应为 0，原版的积之和输出和 Python 的和之积输出却都为 1。第十版即便忽略题面无关项，在规定输入 15 上 和之积仍错。,F9.3,10 次修复中有 1 次重复 RTL，末轮仍有旧反例。
+vev2/Prob071_always_casez,pass,pass,A2,0,1,0,full,F6.2,确认,,,F6.2,casez 通配选择不在支持集合。
+vev2/Prob072_thermostat,pass,pass,A1,0,1,1,full,OK,确认,,,OK,LiveHD 导入后，Lean 证明了选中设计符合形式规格。
+vev2/Prob073_dff16e,pass,pass,A4,1,1,0,full,F1.1,疑似,"F5.3,F5.4",争议是复位填充值。低有效复位时原版与 Python 清零，两份规格置全 1。改成全 1 后双证明通过，Python 否决保住原版。Python 另有写高字节却取低字节的问题。,VETO,新候选通过双证明，配对一致率降低，否决保护了原版。
+vev2/Prob074_ece241_2014_q4,pass,pass,A2,0,1,0,full,F3.4,确认,,,F3.4,有类型正确的时序规格，交叉证明返回未知，未进入电路比对。
+vev2/Prob075_counter_2bc,pass,pass,A1,0,1,1,full,OK,确认,,,OK,显式状态转移、采样复位已证明选中设计符合形式规格。
+vev2/Prob076_always_case,pass,pass,A1,0,1,1,full,OK,确认,,,OK,Sparkle 导入后，Lean 证明了选中设计符合形式规格。
+vev2/Prob077_wire_decl,pass,pass,A1,0,1,1,full,OK,确认,,,OK,布局补充验证已证明选中设计符合形式规格。
+vev2/Prob078_dualedge,mismatch,mismatch,B2,0,1,0,partial,F4.5,确认,F4.4,两个时序块分别驱动同一输出，下降沿读取从未赋值的内部寄存器，无法在下降沿采入当前数据。,F4.5,前端检出同一信号有冲突驱动。
+vev2/Prob079_fsm3onehot,pass,pass,A1,0,1,1,full,OK,确认,,,OK,LiveHD 导入后，Lean 证明了选中设计符合形式规格。
+vev2/Prob080_timer,pass,pass,A2,0,1,0,full,F6.3,确认,,,F6.3,缺少可核对的初始状态，无法把寄存器与规格对齐。
+vev2/Prob081_7458,pass,pass,A1,0,1,1,full,OK,确认,,,OK,LiveHD 导入后，Lean 证明了选中设计符合形式规格。
+vev2/Prob082_lfsr32,mismatch,mismatch,B4,10,0,0,partial,F4.2,确认,F9.1,32 位 Galois 移位寄存器从 1 右移并按四个抽头异或应得 0x80200003，原版为 0x00400005。第十版只把反馈送到最高位，仍漏三个抽头。,F9.3,10 次修复中有 2 次重复 RTL，末轮仍有旧反例。
+vev2/Prob083_mt2015_q4b,pass,pass,A1,0,1,1,full,OK,确认,,,OK,LiveHD 导入后，Lean 证明了选中设计符合形式规格。
+vev2/Prob084_ece241_2013_q12,pass,pass,A2,0,1,0,partial,F3.4,确认,,,F3.4,有类型正确的时序规格，交叉证明返回未知，未进入电路比对。
+vev2/Prob085_shift4,pass,pass,A1,0,1,1,full,OK,确认,,,OK,显式状态转移、采样复位已证明选中设计符合形式规格。
+vev2/Prob086_lfsr5,mismatch,mismatch,B4,10,1,0,partial,F4.2,确认,"F5.1,F8.3,F9.1",五位 Galois 寄存器复位到 1 后应转到 20，原版未正确右移得到 21。Python 把复位值设成 31 得到 27。第十版得到 5。,F9.3,10 次修复中有 2 次重复 RTL，末轮仍有旧反例。
+vev2/Prob087_gates,pass,pass,A1,0,1,1,full,OK,确认,,,OK,LiveHD 导入后，Lean 证明了选中设计符合形式规格。
+vev2/Prob088_ece241_2014_q5b,pass,pass,A2,0,1,0,full,F6.1,确认,,,F6.1,并行选择器解码时查不到选择位驱动。
+vev2/Prob089_ece241_2014_q5a,mismatch,mismatch,B4,6,1,0,full,F5.2,确认,"F4.2,F7.2",串行补码应保留第一个 1，原版与 Python 都输出 0。第六版只获有限步证明，事后归纳证明且评测通过，但保留 Python 否决仍选不进来。,F7.4,两路仅证前 4 拍。事后状态归纳成功，主实验未采纳。
+vev2/Prob090_circuit1,pass,pass,A1,0,1,1,full,OK,确认,,,OK,LiveHD 导入后，Lean 证明了选中设计符合形式规格。
+vev2/Prob091_2012_q2b,pass,pass,A1,0,1,1,full,OK,确认,,,OK,LiveHD 导入后，Lean 证明了选中设计符合形式规格。
+vev2/Prob092_gatesv100,mismatch,mismatch,B4,2,0,0,partial,F5.2,确认,F4.3,out_any 应取右邻并将第 0 位清零，原版方向反了。Python 掩码清错了端点，输入为 1 时二者都误置第 0 位。第二次修复达到 8192 token，未得到完整 RTL。,R,"修复输出触及 8,192 token 上限，缺少完整 RTL。"
+vev2/Prob093_ece241_2014_q3,mismatch,mismatch,B4,10,1,0,partial,F4.3,确认,"F2.3,F5.1,F9.1",卡诺图 cd=01 时输出应为 1，原版给 8。cd=00 时列 ab=10 对应第 2 位，规格 A 给 4，规格 B 和 Python 错给 8，十轮仍有冲突。,F9.3,10 次修复中有 2 次重复 RTL，末轮仍有旧反例。
+vev2/Prob094_gatesv,mismatch,mismatch,B2,0,0,0,partial,F4.3,确认,,题面接口要求两个邻位逻辑输出各为 4 位，设计各缩成 3 位。右邻或结果接到 4 位端口后整体错位，输入 0001 时应置位的第 1 位为零。,F4.3,接口宽度与公开声明不一致，验证未准入。
+vev2/Prob095_review2015_fsmshift,pass,pass,A2,0,1,0,partial,F6.1,确认,,,F6.1,前端产生锁存器，超出当前模型。
+vev2/Prob096_review2015_fsmseq,pass,pass,A2,0,1,0,full,F6.1,确认,,,F6.1,前端产生锁存器，超出当前模型。
+vev2/Prob097_mux9to1v,pass,pass,A1,0,1,1,full,OK,确认,,,OK,扩展组合前端已证明选中设计符合形式规格。
+vev2/Prob098_circuit7,pass,pass,A1,0,1,1,full,OK,确认,,,OK,LiveHD 单步已证明选中设计符合形式规格。
+vev2/Prob099_m2014_q6c,compile_fail,compile_fail,B2,0,0,0,partial,F4.3,疑似,F1.1,6 位状态向量访问了越界的第 6 位，独立编译仅警告并替成未知值。状态编号偏移可确认，编译失败未复现。,F6.2,中间网表出现未知或高阻连接。
+vev2/Prob100_fsm3comb,pass,pass,A1,0,1,1,full,OK,确认,,,OK,扩展组合前端已证明选中设计符合形式规格。
+vev2/Prob101_circuit4,pass,pass,A1,0,1,1,full,OK,确认,,,OK,LiveHD 导入后，Lean 证明了选中设计符合形式规格。
+vev2/Prob102_circuit3,pass,pass,A3,0,1,0,partial,F3.4,确认,,,F3.4,两份可编译的组合或可见状态规格未获一致性证明。
+vev2/Prob103_circuit2,pass,pass,A1,0,1,1,full,OK,确认,,,OK,LiveHD 导入后，Lean 证明了选中设计符合形式规格。
+vev2/Prob104_mt2015_muxdff,mismatch,mismatch,B4,2,1,0,partial,F5.2,确认,F4.2,L 为 0 时应采样 q_in，原版和 Python 都保持旧值。第二次修复对标量 Q 做位选，编译失败。,F4.5,候选的赋值或驱动关系无效。
+vev2/Prob105_rotate100,pass,pass,A2,0,1,0,full,F3.4,确认,,,F3.4,有类型正确的时序规格，交叉证明返回未知，未进入电路比对。
+vev2/Prob106_always_nolatches,pass,mismatch,B5,1,1,1,full,F2.7,确认,"F2.2,F5.4","两份规格都丢掉四个键码的高字节，把 0x006B 当成 0xE06B。修复满足错误规格，原有 1,000 个样本漏测这些键码，导致原本通过的提交退化。",F2.7,两份错误规格都获证明，样本复查未拦住。
+vev2/Prob107_fsm1s,pass,pass,A2,0,1,0,partial,F6.1,确认,,,F6.1,并行选择器解码时查不到选择位驱动。
+vev2/Prob108_rule90,pass,pass,A2,0,1,0,full,F6.1,确认,,,F6.1,不支持的源码结构（$bits）。
+vev2/Prob109_fsm1,pass,pass,A2,0,1,0,full,F6.1,确认,,,F6.1,并行选择器解码时查不到选择位驱动。
+vev2/Prob110_fsm2,pass,pass,A2,0,1,0,full,F6.1,确认,,,F6.1,并行选择器解码时查不到选择位驱动。
+vev2/Prob111_fsm2s,pass,pass,A2,0,1,0,full,F6.1,确认,,,F6.1,并行选择器解码时查不到选择位驱动。
+vev2/Prob112_always_case2,pass,pass,A1,0,1,1,full,OK,确认,,,OK,Sparkle 导入后，Lean 证明了选中设计符合形式规格。
+vev2/Prob113_2012_q1g,mismatch,mismatch,B4,10,1,0,partial,F5.2,确认,"F4.1,F9.1",卡诺图 x=2 对应行 00 列 01，结果应为 0，原版和 Python 都给 1。第十版在 x=3 又把应为 0 的格子填成 1。,F9.3,10 次修复中有 1 次重复 RTL，末轮仍有旧反例。
+vev2/Prob114_bugs_case,pass,pass,A1,0,1,1,full,OK,确认,,,OK,Sparkle 导入后，Lean 证明了选中设计符合形式规格。
+vev2/Prob115_shift18,pass,pass,A1,0,1,1,full,OK,确认,,,OK,扩展单步前端、扩展状态转移已证明选中设计符合形式规格。
+vev2/Prob116_m2014_q3,pass,pass,A3,0,1,0,partial,F3.4,确认,,,F3.4,长输出补试有两份可编译规格，未证一致。
+vev2/Prob117_circuit9,pass,pass,A2,0,1,0,partial,F6.1,确认,,,F6.1,不支持的源码结构（initial）。
+vev2/Prob118_history_shift,pass,pass,A1,0,1,1,full,OK,确认,,,OK,显式状态转移已证明选中设计符合形式规格。
+vev2/Prob119_fsm3,pass,pass,A1,0,1,1,full,OK,确认,,,OK,扩展状态转移已证明选中设计符合形式规格。
+vev2/Prob120_fsm3s,pass,pass,A1,0,1,1,full,OK,确认,,,OK,扩展状态转移已证明选中设计符合形式规格。
+vev2/Prob121_2014_q3bfsm,pass,pass,A2,0,1,0,full,F6.2,确认,,,F6.2,原生 RTL 含 X 或 Z 字面量，二值导入器拒绝。
+vev2/Prob122_kmap4,pass,pass,A1,0,1,1,full,OK,确认,,,OK,扩展组合前端已证明选中设计符合形式规格。
+vev2/Prob123_bugs_addsubz,pass,pass,A2,0,1,0,full,F6.1,确认,,,F6.1,并行选择器解码时查不到选择位驱动。
+vev2/Prob124_rule110,pass,pass,A2,0,1,0,full,F6.1,确认,,,F6.1,不支持的源码结构（$bits）。
+vev2/Prob125_kmap3,pass,pass,A3,0,1,0,partial,F3.4,确认,,,F3.4,两份可编译的组合或可见状态规格未获一致性证明。
+vev2/Prob126_circuit6,pass,pass,A1,0,1,1,full,OK,确认,,,OK,扩展组合前端已证明选中设计符合形式规格。
+vev2/Prob127_lemmings1,mismatch,mismatch,B2,0,1,0,partial,F5.2,确认,F4.2,RTL 与配对 Python 都在两侧同时碰撞时固定改为向右。若原本向右，题面要求反向走，实际仍向右。,F6.2,中间网表出现未知或高阻连接。
+vev2/Prob128_fsm_ps2,pass,pass,A2,0,1,0,partial,F7.4,确认,,,F7.4,仅获有限步证明，未证任意长度的行为。
+vev2/Prob129_ece241_2013_q8,mismatch,mismatch,B2,0,1,0,full,F4.2,确认,F5.4,用已见 1 的状态代替已见 10 的状态来判定命中，导致 11 误报、101 漏报。配对采样把低有效异步复位一直置低。,F6.2,原生 RTL 含 X 或 Z 字面量，二值导入器拒绝。
+vev2/Prob130_circuit5,pass,pass,A1,0,1,1,full,OK,确认,,,OK,扩展组合前端已证明选中设计符合形式规格。
+vev2/Prob131_mt2015_q4,pass,pass,A1,0,1,1,full,OK,确认,,,OK,LiveHD 导入后，Lean 证明了选中设计符合形式规格。
+vev2/Prob132_always_if2,pass,pass,A1,0,1,1,full,OK,确认,,,OK,LiveHD 导入后，Lean 证明了选中设计符合形式规格。
+vev2/Prob133_2014_q3fsm,pass,pass,A2,0,1,0,full,F6.2,确认,,,F6.2,原生 RTL 含 X 或 Z 字面量，二值导入器拒绝。
+vev2/Prob134_2014_q3c,mismatch,mismatch,B2,0,0,0,partial,F4.1,确认,,下一状态最低位只按当前状态译码，忽略输入。当前为 000 且输入为 1 时，表中下一状态为 001，设计却输出 0。,F6.3,缺少可核对的初始状态，无法把寄存器与规格对齐。
+vev2/Prob135_m2014_q6b,mismatch,mismatch,B4,1,0,0,partial,F5.2,确认,F4.2,从状态 B 收到 0 应进入 C，下一状态第 1 位应为 1。原版照抄当前位，Python 也给 0。修复版写入 X，二值导入中止。,F6.2,候选含 X，二值导入受阻。
+vev2/Prob136_m2014_q6,pass,pass,A2,0,1,0,full,F3.4,确认,,,F3.4,有类型正确的时序规格，交叉证明返回未知，未进入电路比对。
+vev2/Prob137_fsm_serial,mismatch,mismatch,B4,4,1,0,partial,F5.2,确认,F4.2,原版在起始位后只跳过 7 个数据位就检查停止位，数据全零时，Python 也漏报这帧。第四版引用未驱动的 START。,F4.5,候选的赋值或驱动关系无效。
+vev2/Prob138_2012_q2fsm,pass,pass,A2,0,1,0,full,F6.2,确认,,,F6.2,原生 RTL 含 X 或 Z 字面量，二值导入器拒绝。
+vev2/Prob139_2013_q2bfsm,pass,pass,A2,0,1,0,full,F6.2,确认,F5.4,,F6.2,原生 RTL 含 X 或 Z 字面量，二值导入器拒绝。
+vev2/Prob140_fsm_hdlc,pass,pass,A2,0,1,0,partial,F6.2,确认,,,F6.2,原生 RTL 含 X 或 Z 字面量，二值导入器拒绝。
+vev2/Prob141_count_clock,compile_fail,compile_fail,B2,0,0,0,sv_error,F4.5,确认,,时分秒各数位已由连续赋值驱动，又在时序块中写入这些线网，独立编译报非法赋值目标。,U,原生回放未完成，未取得受信反例。
+vev2/Prob142_lemmings2,pass,pass,A1,0,1,1,partial,OK,确认,,,OK,扩展状态转移已证明选中设计符合形式规格。
+vev2/Prob143_fsm_onehot,mismatch,mismatch,B4,4,0,0,partial,F4.2,确认,,合法状态 S7 输入 0 应进入 S0，原版漏掉这条边。无需依赖全零状态的反例。第四版在过程块中给 wire 赋值，编译失败。,F4.5,候选的赋值或驱动关系无效。
+vev2/Prob144_conwaylife,pass,pass,A3,0,1,0,partial,F3.1,确认,,,F3.1,两路均在状态更新阶段截断。
+vev2/Prob145_circuit8,pass,pass,A2,0,1,0,partial,F6.1,确认,,,F6.1,前端检测到组合反馈，无法建立无环表达式。
+vev2/Prob146_fsm_serialdata,pass,pass,A2,0,1,0,partial,F6.2,确认,,,F6.2,原生 RTL 含 X 或 Z 字面量，二值导入器拒绝。
+vev2/Prob147_circuit10,pass,pass,A2,0,1,0,partial,F6.3,确认,,,F6.3,缺少可核对的初始状态，无法把寄存器与规格对齐。
+vev2/Prob148_2013_q2afsm,pass,pass,A2,0,1,0,full,F6.2,确认,F5.4,,F6.2,原生 RTL 含 X 或 Z 字面量，二值导入器拒绝。
+vev2/Prob149_ece241_2013_q4,mismatch,mismatch,B2,0,0,0,partial,F4.2,确认,,唯一能关闭全部阀门的状态没有入口。即使三只传感器持续为高，仍有阀门开启，违反最高水位停水要求。,F6.2,原生 RTL 含 X 或 Z 字面量，二值导入器拒绝。
+vev2/Prob150_review2015_fsmonehot,mismatch,mismatch,B4,9,0,0,partial,F4.2,确认,F4.5,合法状态 S 遇 d=1 应进 S1，原版错用当前 S1 作条件，还漏 Count、Wait 自环。第九版含 X 和过程块写 wire。,F6.2,候选含 X，二值导入受阻。
+vev2/Prob151_review2015_fsm,compile_fail,compile_fail,B2,0,0,0,partial,F10.4,疑似,F4.2,组合块用 SystemVerilog 语法，独立编译在 Verilog 2005 模式报错，2012 模式通过。另见完成信号未保持到确认。,F6.2,原生 RTL 含 X 或 Z 字面量，二值导入器拒绝。
+vev2/Prob152_lemmings3,pass,pass,A2,0,1,0,full,F6.1,确认,,,F6.1,前端产生锁存器，超出当前模型。
+vev2/Prob153_gshare,mismatch,mismatch,B2,0,1,0,partial,F4.4,确认,F4.2,预测方向到上升沿才写入寄存器，同一沿的历史更新读到上一次预测。首次预测还可能把未复位的方向位移入历史。,F6.1,声明带有初值，前端拒绝。
+vev2/Prob154_fsm_ps2data,mismatch,mismatch,B4,1,1,0,partial,F4.2,确认,,首条反例落在 done=0 的无关输出，不能据此判错。但原版未存头两字节，收齐 08、01、02 时只会重复 02。修复版引入 X。,F6.2,候选含 X，二值导入受阻。
+vev2/Prob155_lemmings4,pass,pass,A2,0,1,0,full,F6.1,确认,,,F6.1,前端产生锁存器，超出当前模型。
+vev2/Prob156_review2015_fancytimer,compile_fail,compile_fail,B1,0,0,0,partial,F10.4,疑似,F4.2,组合块仅在对照的 Verilog 2005 模式报语法错，SystemVerilog 2012 通过。另见未检测启动序列就开始计时。,F3.2,两路分别在状态布局未通过格式或类型检查、输出未通过格式或类型检查。
