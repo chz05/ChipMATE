@@ -49,6 +49,8 @@ The API baseline rows in Table 1 (GPT/Claude/DeepSeek/CodeV-R1) are **single-pas
 
 ## Lean results
 
+[Three-agent workflow and experiment log](experiments/lean_rtl/TRI_AGENT.md) · ChipMATE-V writes RTL, ChipMATE-P simulates the specification, and Lean checks equivalence.
+
 Each BF16 model generated Lean from the hardware specification using [Sparkle 0.2.2](https://github.com/Verilean/sparkle/tree/b50e1bbdd64a9a04795e3b9975c0ee7985616fa5). Sparkle exported SystemVerilog for functional simulation. The following experiments use the same four suites and the original functional tests.
 
 ### Mathematical specifications and independent Lean checks

@@ -1,0 +1,47 @@
+# Three agents for RTL design and verification
+
+We separate three questions. What does the text require? Does the submitted design satisfy that mathematical interpretation? Does the design work in an independent simulation?
+
+```mermaid
+flowchart TD
+    T[Public text and ports] --> V[ChipMATE-V-9B · Verilog]
+    T --> P[ChipMATE-P-9B · Python model]
+    T --> L[Lean prover · Spec.lean]
+    V --> S[Simulation with Python]
+    P --> S
+    V --> C[RTL importer · Circuit.lean]
+    C --> K[Lean checks Proof.lean]
+    L --> K
+    S --> R[Rank native RTL candidates]
+    K -->|Proved or unknown| R
+    K -->|Replayed counterexample| A[Revisit the text and replay in Python]
+    A -->|RTL fault| V
+    A -->|Specification fault| L
+    A -->|Unclear| R
+    R --> F[Freeze all submissions and proof status]
+    F --> E[Independent black-box scoring]
+```
+
+## Protocol recorded before the first measurement
+
+Start with the full VerilogEval V2 suite of 156 public descriptions. Use Goedel-Prover-V3 BF16 and Inkling-2-Mini in **separate** Lean arms with the same Verilog and Python candidates. Keep proof coverage, functional pass rate and the fraction passing both checks separate. An unproved design can enter the functional comparison but never counts as verified. Each policy submits at most one native design per task. Missing submissions stay in the denominator.
+
+Only the public description and interface enter initial generation. No agent has tools, a benchmark testbench, reference RTL or grading feedback. Finish all policy decisions before invoking the separate evaluator. Never use its verdicts to change a submission. Preserve each revision and its decision rule.
+
+### Attempt 1 · Verilog and Python control
+
+Generate three Verilog implementations and three independent Python models per task. Reuse the exact ChipMATE-V-9B first responses from the earlier experiment after checking their requests. Compare every pair on the same 1,000 input rows after warmup. Count a row only when every output agrees. The most matches win, with earlier candidates breaking ties. Record the first Verilog candidate separately.
+
+### Attempt 2 · Prove and select
+
+Formalize the public text as a fixed-width Lean function before exposing any candidate to the prover. Retry malformed specifications with syntax or type diagnostics only. Import each distinct candidate with LiveHD or the Sparkle fallback. Replay the import against the original RTL. Ask the Lean agent for a proof of a fixed theorem quantifying **all** inputs. Check it with Lean and allow deterministic proof tactics as a fallback. A theorem cannot be edited by the model.
+
+Keep the control choice when it is proved. Otherwise prefer a proved candidate supported by at least two complete Python traces. Rank eligible candidates by the control score. If none qualifies, retain the control and its actual proof status.
+
+### Attempt 3 · Repair on evidence
+
+A failed tactic is inconclusive. Require a concrete disagreement reproduced on the native RTL. Replay the witness in Python and ask the agents to derive the output again from the public text. Abstain on insufficient or conflicting evidence. Revisit the responsible artifact only. A revised RTL must satisfy the frozen specification and pass the simulation checks before replacement. A corrected specification gets a new version and does not count as fixing the RTL. Bound retries and preserve the previous selection on failure.
+
+## Limits
+
+For combinational logic the goal covers every bit-vector input. For a supported synchronous circuit it covers one step for every input and every prior visible state. Hidden state, unsupported clocks and failed imports remain outside the proof claim. The import is cross-checked exhaustively up to eight total input and state bits and sampled above that. This is a proof about the imported function and generated specification. Translation fidelity and interpretation of the text are separate questions.
