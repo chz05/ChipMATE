@@ -51,3 +51,17 @@ For combinational logic the goal covers every bit-vector input. For a supported 
 **Decision before grading.** Only 7 of 156 initial pools contain more than one distinct importable design. Re-ranking alone has little room to act. If a typed specification exists but the selected RTL could not be imported, the Verilog agent may propose up to two alternative implementations of the same public requirement. It receives its previous RTL and an import diagnostic, without the specification source or another agent's code. Unsupported internal state must not be silently discarded.
 
 Re-import each alternative. Adopt it only with a new universal proof, two complete Python traces in support and no loss in the simulation score. Otherwise retain the prior choice. This arm measures the cost and benefit of obtaining an additional certificate. It cannot turn an unproved submission into a proof by changing its label.
+
+### Attempt 5 · Let Python diagnose disagreements outside the proof coverage
+
+**Decision before grading.** In the Inkling arm, 18 unproved, low-support selections have a disagreement with two Python models that agree throughout the first trace. A formal counterexample requires a successful import and a typed specification, so an import failure can leave the agents without any repair signal. Try a separate dynamic fallback in both arms.
+
+Keep every proved RTL and abstain on unresolved Lean counterexamples. For the other unproved choices, if two valid Python models agree on the entire trace and disagree with the chosen RTL, show the Verilog agent the first mismatch and a short input history. Allow two attempts. Require the same two models to agree with the replacement on every output in the original 1,000 rows **and** a second 1,000-row trace generated with seed 4242. Reject a new Lean counterexample. If the original typed specification exists and import works, try the fixed theorem again. A dynamic repair without a proof stays unproved.
+
+This is an exploratory policy. The decision used coverage and agreement statistics, without any benchmark verdicts. Report all policies, including unchanged selections.
+
+### Attribution and safeguards
+
+In attempt 3 both the Verilog and Lean agents must independently give the same diagnosis, a derivation and an expected value consistent with the witness. At least two executable Python models must agree with that value. For clocked circuits, use only observed transitions with matching prior outputs. Disagreement, missing evidence or an unobserved state leads to abstention. Try at most two revisions of the responsible artifact. An RTL replacement needs a proof, two complete Python matches and a nondecreasing total simulation score. A spec revision must reproduce the independently supported witness value, prove equality to the unchanged RTL and have two complete Python matches. Record its dependency on feedback.
+
+For all attempts, a proof requires a Lean check of the original quantified goal. Agreement among simulations, diagnosis by a model and sampled replay alone cannot establish that claim.
