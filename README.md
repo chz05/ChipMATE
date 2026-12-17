@@ -49,6 +49,10 @@ The API baseline rows in Table 1 (GPT/Claude/DeepSeek/CodeV-R1) are **single-pas
 
 ## Lean results
 
+### Arbitration with archived repairs
+
+[Rechecking earlier RTL repairs](experiments/lean_rtl/results/arb_replay/README.md) recovered two VerilogEval tasks. The previous combined system passed **68.01%**. Accepting any replayed counterexample with a complete proof passed **68.35%**. An exploratory rule that requires stronger evidence for a supplied register state reached **68.69%**. Both gains came from archived repairs. Reranking the original V+P pool alone stayed at **67.34%**. The other three suites did not improve over the previous combined system.
+
 ### Lean counterexamples can override Python disagreement
 
 [Counterexample and proof selection](experiments/lean_rtl/results/proof_priority/README.md) reached **67.34%** on the original V+P pool and **68.01%** with earlier repairs retained. On the same 297 development tasks, both comparisons gained two passes over the previous arbitration rule and lost none. Python ranks proved alternatives. A lower Python match rate no longer blocks a candidate that corrects a reproduced counterexample and passes full Lean verification. [Frozen choices](experiments/lean_rtl/results/proof_priority/choices.csv)

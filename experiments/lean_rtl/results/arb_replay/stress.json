@@ -1,0 +1,37 @@
+{
+  "script": "9d2375f3a351158079b80c593498aad07f4dcc3edc53b4a5da656d722bb47598",
+  "freeze": "434bda8b607be3cd9901c47dd54a057eac09aaaf68e678d1c74691386e46b1f0",
+  "checks": [
+    {
+      "task": "vev2/Prob063_review2015_shiftcount",
+      "digest": "9cb2f9b22d79301889177042e34f053b42ca8bb5a39292ce504bbb79d0e6e72d",
+      "edges": 20,
+      "partner": "rtl",
+      "votes": [
+        "rtl",
+        "rtl",
+        "rtl"
+      ]
+    },
+    {
+      "task": "vev2/Prob104_mt2015_muxdff",
+      "digest": "3b573c2a22d831239b33d050a6e5b80495df3d04e4f90905a6c173cfbaa6a9fa",
+      "edges": 3,
+      "partner": "rtl",
+      "votes": [
+        "rtl",
+        "spec"
+      ]
+    },
+    {
+      "task": "vev2/Prob104_mt2015_muxdff",
+      "digest": "416abfa7f33738b9e31fcb4d9a0788eee5a4ee2559ca1c226448fbc9afe1d7bc",
+      "edges": 3,
+      "partner": "rtl",
+      "votes": [
+        "rtl",
+        "spec"
+      ]
+    }
+  ]
+}

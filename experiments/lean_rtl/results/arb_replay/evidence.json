@@ -1,0 +1,1833 @@
+{
+  "config": {
+    "parent": "97aaa38a447bc830a7969ecc07af341f621350409a334f0f99ef2e787a5dc415",
+    "audit": "f400602f8b89cae3ea4c99f6831cadc1edce527073b0ff1e3ac9e83ac1160219",
+    "selector": "35892fac2081069dcc0b17ed8eb727034c882ceae07152a099412e1687a27dce",
+    "archives": {
+      "cegis": "ac7b17a249349281c4e24d53b78bd49b5ff84f33f9902ff9c0d61b3a0a4930d5",
+      "cegis_all": "58ed645e9f2ad2af6a9c1333ed004145fd5f21fcdca59b3a500ff1c473b314b6",
+      "guarded_final": "e0d706adf721dd44599760f96e8578e581cf829ba544b143be070185c4dba06c",
+      "specfirst": "b0253651998f4b6e971b0039dadd08e791af9dcc604acf8b7b2752280b8d0872"
+    },
+    "study": "b58e83b17b25681766f0bec7e75e69845e21397e23a9d5b28b461bd0f82669a3",
+    "control": "4c69005b5cf59786b3153d734cf1d535faa198d9a71e6bb94039362b2ca08b26"
+  },
+  "tasks": {
+    "chipbench/self_contain_Prob002_extraneous_items_sequence_detect": {
+      "witness": "trace",
+      "law": "partial",
+      "before": 0.978,
+      "baseline": "93a4d83594f2fbeaad4cccb5c4a41f4d30228b05050b9c13dd606458ca8ff570",
+      "inherited": "13f06064e07a4cdbdd553bbb4ccb80538eaa54a1c33ddd94eb3df3ffa3dac17c",
+      "candidates": [
+        {
+          "source": "pool",
+          "slot": "0",
+          "digest": "f0bcd89f1aafb738911c210a7d26a9eac335c7bd698e6bbb78944b728c6930eb",
+          "status": "counterexample"
+        },
+        {
+          "source": "pool",
+          "slot": "2",
+          "digest": "dedb99855a152d342bbb8eadb9e9d8e39e60f096cbcc3b51a6d1349bd0787290",
+          "status": "counterexample"
+        },
+        {
+          "source": "pool",
+          "slot": "3",
+          "digest": "c1777e763aa370f5004eeffc23f2b81b48f24b4d714e7d44b70d3341bc0d5b14",
+          "status": "counterexample"
+        },
+        {
+          "source": "cegis_all",
+          "slot": "rtl_1",
+          "digest": "c570f5a7860f58fcd9ac1784253e19fe9a626a159c5ddb11140f56853d8e36b8",
+          "status": "counterexample"
+        },
+        {
+          "source": "cegis_all",
+          "slot": "rtl_3",
+          "digest": "4a01315ebd399193c461cb40b505364ee217b4daa98f74671a7274520682461f",
+          "status": "counterexample"
+        },
+        {
+          "source": "cegis_all",
+          "slot": "rtl_4",
+          "digest": "13f06064e07a4cdbdd553bbb4ccb80538eaa54a1c33ddd94eb3df3ffa3dac17c",
+          "status": "proved",
+          "replayed": true,
+          "certificate": "fcebfbc38229721739dae7aef625311cb83f4633da829dcce8d67664e2fda3aa",
+          "method": "induction",
+          "after": 0.978,
+          "prefix": null,
+          "partner": "rtl",
+          "votes": [
+            "rtl",
+            "rtl",
+            "rtl"
+          ]
+        }
+      ],
+      "partner": "rtl",
+      "votes": [
+        "rtl",
+        "rtl",
+        "rtl"
+      ],
+      "covered": false
+    },
+    "chipbench/self_contain_Prob007_data_accumulation_output": {
+      "witness": "trace",
+      "law": "partial",
+      "before": 0.626,
+      "baseline": "7a81629a9752f02f2de3e257726b6b4552b1be788a1fcfc806e2d806bdf7757a",
+      "inherited": "7a81629a9752f02f2de3e257726b6b4552b1be788a1fcfc806e2d806bdf7757a",
+      "candidates": [
+        {
+          "source": "pool",
+          "slot": "0",
+          "digest": "7004a24278eeeb2dccf4b0077b61f3f23028590e3a6baa109728ce2a4f96d13b",
+          "status": "counterexample"
+        },
+        {
+          "source": "pool",
+          "slot": "1",
+          "digest": "1ddea99452a3b704adf1b93f3df4f95d6e25637df6976c778ee4109127d46700",
+          "status": "counterexample"
+        },
+        {
+          "source": "pool",
+          "slot": "2",
+          "digest": "00f3654da313470217e66c4ae14dac52d4b6dd9db8fd854f3c2d107307178a7c",
+          "status": "counterexample"
+        },
+        {
+          "source": "cegis_all",
+          "slot": "rtl_1",
+          "digest": "77ba9dec41a220f08a6e06c7f3ed8ebb1ab07d23c217e40434183950baacce42",
+          "status": "counterexample"
+        },
+        {
+          "source": "cegis_all",
+          "slot": "rtl_10",
+          "digest": "6d839abd099550d84fc771026ca57aa562e2db67de3a9708920605e6ff8546e4",
+          "status": "counterexample"
+        },
+        {
+          "source": "cegis_all",
+          "slot": "rtl_3",
+          "digest": "ee82cf2c84e4c24ebdaf0e77e93f3bd1347582caaa7ede3fcce030cea89ba37a",
+          "status": "counterexample"
+        },
+        {
+          "source": "cegis_all",
+          "slot": "rtl_5",
+          "digest": "5dfae8e5aedb06955e91678ae4382ffe5b45e526111c3d907cf52cae82c4a8da",
+          "status": "counterexample"
+        },
+        {
+          "source": "cegis_all",
+          "slot": "rtl_9",
+          "digest": "eb8a3aa5e86cfb0ee2aac70d6e364a4ade60e70e877d2fccd13d36119f688aaf",
+          "status": "counterexample"
+        },
+        {
+          "source": "guarded_final",
+          "slot": "new_0",
+          "digest": "21d3bdc7d6bf34ab42006bbd2f09c9761a7441814cba8ac18cd633508e9a19eb",
+          "status": "counterexample"
+        },
+        {
+          "source": "specfirst",
+          "slot": "new_1",
+          "digest": "3e4938a7012a2f38035a11fda4b24ce5fe6983a70cd1e07bb9cae9e3e0fef095",
+          "status": "counterexample"
+        },
+        {
+          "source": "specfirst",
+          "slot": "new_2",
+          "digest": "f8000087fd0ae6c2088e48d626ca81bf1e5151485bc038f902d8ee5113209113",
+          "status": "counterexample"
+        }
+      ],
+      "partner": "rtl",
+      "votes": [
+        "rtl",
+        "rtl",
+        "spec"
+      ],
+      "covered": false
+    },
+    "chipbench/self_contain_Prob009_non-integer_data_width_conversion_8to12": {
+      "witness": "trace",
+      "law": "partial",
+      "before": 0.40249999999999997,
+      "baseline": "cc249d00ed7e96989223b83f98a93d5de1f249f4ef4d1ac777b39e7cd33b7e25",
+      "inherited": "cc249d00ed7e96989223b83f98a93d5de1f249f4ef4d1ac777b39e7cd33b7e25",
+      "candidates": [
+        {
+          "source": "pool",
+          "slot": "0",
+          "digest": "50a898f504b9c111ddac5a5ffd56f3a98247e964159a258ce89dbcce31a15684",
+          "status": "counterexample"
+        },
+        {
+          "source": "pool",
+          "slot": "1",
+          "digest": "30d70b528ab5594c9329be6d64c75e678b7b9d7f84b137123e8308953e725022",
+          "status": "unsupported"
+        },
+        {
+          "source": "pool",
+          "slot": "2",
+          "digest": "2895cbafb117fb14cb2b822e8a558e37a4bad98cda013b417cd5a32ac6f3b4f9",
+          "status": "counterexample"
+        },
+        {
+          "source": "pool",
+          "slot": "3",
+          "digest": "a0a4b47488105cccec39a10ee2ba742e068efe2b5165fb7cdab5c32ee5bcfae6",
+          "status": "counterexample"
+        },
+        {
+          "source": "pool",
+          "slot": "4",
+          "digest": "ddc0de64096615589d879a56579c35ed3d34e51522e7e895090280560c03c491",
+          "status": "counterexample"
+        },
+        {
+          "source": "cegis_all",
+          "slot": "rtl_2",
+          "digest": "3f62f301ee5756d6d23c9fa6eb1e19afa15e777864f733bace84723c6e028660",
+          "status": "unsupported"
+        },
+        {
+          "source": "guarded_final",
+          "slot": "new_0",
+          "digest": "706a3d6b6d78cfb9687381cb9b1ff605e978d20964d388d5277e9819dfa62b5d",
+          "status": "counterexample"
+        },
+        {
+          "source": "guarded_final",
+          "slot": "new_2",
+          "digest": "c9f5499e65df903c122d65cabe701c7a6186852390f11d513dfe6170d38c8736",
+          "status": "counterexample"
+        },
+        {
+          "source": "specfirst",
+          "slot": "new_0",
+          "digest": "391fedfd12ac0b3402c7daa2bd4afc0424e240dbb87a4e4dc73110a48284af05",
+          "status": "counterexample"
+        },
+        {
+          "source": "specfirst",
+          "slot": "new_1",
+          "digest": "b6bde116efb4623e9ec9817351d22083c4aa5a90b892345f656a6753428ff915",
+          "status": "unsupported"
+        },
+        {
+          "source": "specfirst",
+          "slot": "new_2",
+          "digest": "f6f9fc78704f4061c18e5e429c115a0f56294a7b42f35f344c17d31718c20475",
+          "status": "counterexample"
+        }
+      ],
+      "partner": "spec",
+      "votes": [
+        "other",
+        "spec",
+        "other"
+      ],
+      "covered": false
+    },
+    "chipbench/self_contain_Prob028_up_and_down_counter": {
+      "witness": "trace",
+      "law": "partial",
+      "before": 1.0,
+      "baseline": "9477f1af40254365475cbd3ce853bceb10cbb8965071962e805e644f6d4c7986",
+      "inherited": "9477f1af40254365475cbd3ce853bceb10cbb8965071962e805e644f6d4c7986",
+      "candidates": [
+        {
+          "source": "pool",
+          "slot": "1",
+          "digest": "9625ac339052c6c1c88393d73170bffc59d854daac674c745b3debabd191337b",
+          "status": "counterexample"
+        },
+        {
+          "source": "pool",
+          "slot": "2",
+          "digest": "c13e4350339ef2a9115ddc3187e5c1eef48213181084ebd34447070652389064",
+          "status": "counterexample"
+        },
+        {
+          "source": "specfirst",
+          "slot": "new_0",
+          "digest": "51693f3a844b449a4cea60133cf85ec978cfb7270ff27f99336ec7f867cbe5e1",
+          "status": "counterexample"
+        },
+        {
+          "source": "specfirst",
+          "slot": "new_1",
+          "digest": "fa4e53e1c0c4cdf659fe3b8b800fc8036a4f5a058ba452aaf6123c14a99ebe6b",
+          "status": "counterexample"
+        },
+        {
+          "source": "specfirst",
+          "slot": "new_2",
+          "digest": "0bf5fd2b767ef1569a02cdc726a273fd8a2101579cabe284cf3006ce0c56de41",
+          "status": "unsupported"
+        }
+      ],
+      "partner": "rtl",
+      "votes": [
+        "rtl",
+        "rtl",
+        "rtl"
+      ],
+      "covered": false
+    },
+    "chipbench/self_contain_Prob034_gaming_machine_billing_program": {
+      "witness": "trace",
+      "law": "partial",
+      "before": 0.9986666666666667,
+      "baseline": "6384d1af78b80171eecc3dc8d8b849aa99eaaa2471df2c09382c3be3c28c2a44",
+      "inherited": "6384d1af78b80171eecc3dc8d8b849aa99eaaa2471df2c09382c3be3c28c2a44",
+      "candidates": [
+        {
+          "source": "pool",
+          "slot": "0",
+          "digest": "c87fe17af015f5c4a3170e9690171eb9ea7551a9c7cbbc87c8df4a7da48451ea",
+          "status": "proved",
+          "replayed": true,
+          "certificate": "3ecea890b81487ae098435aaf5c7d478eaa2d829ca6abd6e07cbaf5977303687",
+          "method": "direct",
+          "after": 0.995,
+          "prefix": null,
+          "partner": "rtl",
+          "votes": [
+            "other",
+            "rtl",
+            "rtl"
+          ]
+        },
+        {
+          "source": "pool",
+          "slot": "2",
+          "digest": "1842a2ca111f3db17f1fabdea503cce3c50aed03846e202eb361be049c0beeb3",
+          "status": "proved",
+          "replayed": true,
+          "certificate": "34083c39aaf1edcaccf1d47c4430b4823bbe9bd47b79406db243ec2ce75afe67",
+          "method": "direct",
+          "after": 0.995,
+          "prefix": null,
+          "partner": "rtl",
+          "votes": [
+            "other",
+            "rtl",
+            "rtl"
+          ]
+        },
+        {
+          "source": "pool",
+          "slot": "3",
+          "digest": "303aa5a27ef9a3f6996ceda323233ccded5a020405617df6ad29b6cdf5399a61",
+          "status": "counterexample"
+        },
+        {
+          "source": "pool",
+          "slot": "4",
+          "digest": "98d78fde6d99e94432211563213311d4ba041f800e17a7e27426448aeecb98f2",
+          "status": "counterexample"
+        },
+        {
+          "source": "pool",
+          "slot": "8",
+          "digest": "f89450a830d7c43492d53e298c5d6649ea6cb31f26e6eac2bc5d53ca7c859870",
+          "status": "unknown"
+        },
+        {
+          "source": "cegis_all",
+          "slot": "rtl_1",
+          "digest": "079afc5a362d72a9c5d044b43387b81da7c8d4cc53ab46249aeba9f6f2722c0b",
+          "status": "counterexample"
+        },
+        {
+          "source": "cegis_all",
+          "slot": "rtl_2",
+          "digest": "e842c5caf09a656fc0903ee2815325f97ec6b736dc9083d7bd0163b898f68d54",
+          "status": "unsupported"
+        }
+      ],
+      "partner": "rtl",
+      "votes": [
+        "other",
+        "rtl",
+        "rtl"
+      ],
+      "covered": false
+    },
+    "cvdp/cvdp_copilot_convolutional_encoder_0001": {
+      "witness": "trace",
+      "law": "partial",
+      "before": 0.759,
+      "baseline": "5e6744ee812a4ffab586477e57e6a1f5ff2115bc4acd201b4486cdc3d089299d",
+      "inherited": "106ca7403ab234e043cf48857a1bd2e0fe33177e57e73ce63d1c531ca05b7cfc",
+      "candidates": [
+        {
+          "source": "pool",
+          "slot": "0",
+          "digest": "1d0fa317a3e7dcb0425df0e139d99fa9e6ccb3a4d244baeaab994cf9f93074f3",
+          "status": "counterexample"
+        },
+        {
+          "source": "pool",
+          "slot": "1",
+          "digest": "55b6b606c8dfa83937593d3296d725c8bdbe53433bd25d4d4f216a1dd12dedfa",
+          "status": "counterexample"
+        },
+        {
+          "source": "pool",
+          "slot": "3",
+          "digest": "524fd5d9a0cfe7bd3ba360d362bad67c89ebb08f0699a7b533546dba5d133ae6",
+          "status": "counterexample"
+        },
+        {
+          "source": "cegis",
+          "slot": "rtl_1",
+          "digest": "106ca7403ab234e043cf48857a1bd2e0fe33177e57e73ce63d1c531ca05b7cfc",
+          "status": "proved",
+          "replayed": true,
+          "certificate": "f92004869d757ad5545116b198b15a5e61731cc6b7cee67f3aa4924ee0774e79",
+          "method": "induction",
+          "after": 0.743,
+          "prefix": null,
+          "partner": "spec",
+          "votes": [
+            "spec",
+            "spec"
+          ]
+        }
+      ],
+      "partner": "spec",
+      "votes": [
+        "spec",
+        "spec"
+      ],
+      "covered": false
+    },
+    "cvdp/cvdp_copilot_palindrome_3b_0002": {
+      "witness": "trace",
+      "law": "conflict",
+      "before": 0.764,
+      "baseline": "c5b848d81dc7f0f783aad78d662db30143b0fdaa12c67b1ee47a9cb3ad21fb55",
+      "inherited": "831ebe3645787fb732ed5bc1c09de46f6046d6442ec47b3fbc0fd500c15c7a49",
+      "candidates": [
+        {
+          "source": "pool",
+          "slot": "0",
+          "digest": "89c607d910e72014209f0b63cbcb6e05611f77efdecb0d76fde8d712f4ba8b4a",
+          "status": "unsupported"
+        },
+        {
+          "source": "pool",
+          "slot": "2",
+          "digest": "dceda4b3e05f43940beeef6738bbe2672439ad0483f993ac3993961a675371cd",
+          "status": "unsupported"
+        },
+        {
+          "source": "pool",
+          "slot": "6",
+          "digest": "d155e19a612235ad5f22c6a1b0ac3f5beaa3779f8c1a772da9eccbe74ec9c46e",
+          "status": "unsupported"
+        },
+        {
+          "source": "pool",
+          "slot": "7",
+          "digest": "8ea9f806efd77256555a80ef13ed60099def2c61aae840637605a8b389faf211",
+          "status": "counterexample"
+        },
+        {
+          "source": "cegis",
+          "slot": "rtl_1",
+          "digest": "3ba5f7a9ff1ce1616eae0c76d34bf45f4f82c152d664b79a105e69de2e829c8a",
+          "status": "counterexample"
+        },
+        {
+          "source": "cegis",
+          "slot": "rtl_2",
+          "digest": "5e2d991605f9129ee587eac1bc45cb0e8bfb0291a69ba3d185c867e2dd613d38",
+          "status": "counterexample"
+        },
+        {
+          "source": "cegis",
+          "slot": "rtl_3",
+          "digest": "239718263ae9e15110abe74dc6953108de7f40dab2334c9b4c70b811887b26c9",
+          "status": "counterexample"
+        },
+        {
+          "source": "cegis_all",
+          "slot": "rtl_1",
+          "digest": "a109514761fb86d13bc935d45e2236e77ee6ee1b70f1254b0004644f74e82e62",
+          "status": "counterexample"
+        },
+        {
+          "source": "cegis_all",
+          "slot": "rtl_2",
+          "digest": "de78ba5b356347333749e064b59699f6622178ef69f8cceab2bac80354b1530e",
+          "status": "counterexample"
+        },
+        {
+          "source": "cegis_all",
+          "slot": "rtl_3",
+          "digest": "d1263975d64198920b236e7cc4e099608527470aff7bbbe5f68263c89947364a",
+          "status": "counterexample"
+        },
+        {
+          "source": "cegis_all",
+          "slot": "rtl_4",
+          "digest": "9d10e43aadd177b6fd2c23d152c71257b00ad00f4cd3bab739255ad4cd3cc99e",
+          "status": "counterexample"
+        },
+        {
+          "source": "cegis_all",
+          "slot": "rtl_5",
+          "digest": "fe0297100c7ccf81b106f3bfca287bc5627801798e33855f107b29a9fc1bcc41",
+          "status": "counterexample"
+        },
+        {
+          "source": "cegis_all",
+          "slot": "rtl_8",
+          "digest": "81be4068c8361db461ccbf5af5f0da833109f4dfe3763cafd523da929ee7a893",
+          "status": "counterexample"
+        },
+        {
+          "source": "cegis_all",
+          "slot": "rtl_9",
+          "digest": "831ebe3645787fb732ed5bc1c09de46f6046d6442ec47b3fbc0fd500c15c7a49",
+          "status": "proved",
+          "replayed": true,
+          "certificate": "5149626ff2af8cd2adcb9b49f42feb5ebf06d0bfe141eb46107a8dff0cccf2a1",
+          "method": "direct",
+          "after": 1.0,
+          "prefix": null,
+          "partner": "spec",
+          "votes": [
+            "spec",
+            "rtl",
+            "spec"
+          ]
+        }
+      ],
+      "partner": "spec",
+      "votes": [
+        "spec",
+        "rtl",
+        "spec"
+      ],
+      "covered": false
+    },
+    "rtllm/accu": {
+      "witness": "trace",
+      "law": "partial",
+      "before": 1.0,
+      "baseline": "03da2a3190c2d03298f1b5aa29a1ffd894bbca525ca7f8315a099139c1a56889",
+      "inherited": "03da2a3190c2d03298f1b5aa29a1ffd894bbca525ca7f8315a099139c1a56889",
+      "candidates": [
+        {
+          "source": "pool",
+          "slot": "0",
+          "digest": "eb1ee9ea09118e800ed02029a12ce2556667d74abd256aa93a4fb3342c5464b7",
+          "status": "counterexample"
+        },
+        {
+          "source": "pool",
+          "slot": "1",
+          "digest": "900ea3fbc61b8a8a97a3c526c1715726199bd5119f098fb16cc425a377435a2d",
+          "status": "counterexample"
+        },
+        {
+          "source": "pool",
+          "slot": "2",
+          "digest": "63047b2f8a0d013b5b2954683f7c0118e2e114021f669cb26fe11b0cd72d96d9",
+          "status": "counterexample"
+        },
+        {
+          "source": "pool",
+          "slot": "3",
+          "digest": "679481e6cc527336202cf37e00df066cb97bf8891cc27e9e2fad7764b57a5a64",
+          "status": "counterexample"
+        },
+        {
+          "source": "cegis",
+          "slot": "rtl_2",
+          "digest": "1a4361b2821a22d6e12dc6e3c93a1a5a0bdafaaf49b3be20621992e283786051",
+          "status": "counterexample"
+        },
+        {
+          "source": "cegis",
+          "slot": "rtl_3",
+          "digest": "56b4b5837796ca3827cdce20aaaa7f9100f75f96741d81cf4432eb939ab5ac57",
+          "status": "counterexample"
+        },
+        {
+          "source": "cegis_all",
+          "slot": "rtl_2",
+          "digest": "007e78fd297e9ca12118fc6fb100a4cc825489aa8b2aad458a7f6459caec3ddd",
+          "status": "counterexample"
+        },
+        {
+          "source": "cegis_all",
+          "slot": "rtl_3",
+          "digest": "9febbcf0bbfe5997997d5d993f604ec82ed14e2bca951170b97da37dc6880956",
+          "status": "counterexample"
+        },
+        {
+          "source": "cegis_all",
+          "slot": "rtl_4",
+          "digest": "504b8ea1be94188d30ca0ee11afb78b36aefc2afd0e0fd351ab1d45e5cbf48d9",
+          "status": "proved",
+          "replayed": true,
+          "certificate": "eeb5c39aee2540c13e69220a68e5a8a7c471caee8c7929926f65fce0bf1f38e6",
+          "method": "induction",
+          "after": 0.5665,
+          "prefix": null,
+          "partner": "rtl",
+          "votes": [
+            "spec",
+            "rtl",
+            "other"
+          ]
+        }
+      ],
+      "partner": "rtl",
+      "votes": [
+        "spec",
+        "rtl",
+        "other"
+      ],
+      "covered": false
+    },
+    "rtllm/div_16bit": {
+      "witness": "comb",
+      "law": "unknown",
+      "before": 0.5035000000000001,
+      "baseline": "69fc8c3302b8fcd15313fb9474e30caaa98d4553c1907d1343cdaacb0e45267e",
+      "inherited": "69fc8c3302b8fcd15313fb9474e30caaa98d4553c1907d1343cdaacb0e45267e",
+      "candidates": [
+        {
+          "source": "pool",
+          "slot": "1",
+          "digest": "ed9a589b23b04c46952e4c27df63b6c3392d8dd9bd46210831ed349311261b5a",
+          "status": "counterexample"
+        },
+        {
+          "source": "pool",
+          "slot": "3",
+          "digest": "cf8de78869b088f7b524cef2524380a1365cd3a38e93547bca509c3393de561a",
+          "status": "counterexample"
+        },
+        {
+          "source": "pool",
+          "slot": "5",
+          "digest": "a05660782768c8f17173f8a54121c1660bff20ab2ea568def67aa95721838f96",
+          "status": "counterexample"
+        },
+        {
+          "source": "pool",
+          "slot": "6",
+          "digest": "bf5135815692ac36c0238d8ace4fbdf602194e629c8ce6344f2e823141502816",
+          "status": "unknown"
+        },
+        {
+          "source": "pool",
+          "slot": "7",
+          "digest": "011849175985da147efa6fed216676ce664b251475a73040fd8c382c7d9c7396",
+          "status": "unknown"
+        }
+      ],
+      "partner": "rtl",
+      "votes": [
+        "other",
+        "spec",
+        "rtl"
+      ],
+      "covered": false
+    },
+    "rtllm/instr_reg": {
+      "witness": "trace",
+      "law": "partial",
+      "before": 1.0,
+      "baseline": "8d02d5c2df599f3b8d74c88a7aa2daef9f3dfb20c01553109638b439654e7eae",
+      "inherited": "8d02d5c2df599f3b8d74c88a7aa2daef9f3dfb20c01553109638b439654e7eae",
+      "candidates": [
+        {
+          "source": "pool",
+          "slot": "1",
+          "digest": "251adf322b50b408a499b3ef5c7c549511df5556ed436a28e164cc98bec3d54e",
+          "status": "counterexample"
+        },
+        {
+          "source": "specfirst",
+          "slot": "new_0",
+          "digest": "0bc45683082f69cc2ba73be824c9d2b42c4139d927ec97941d832347b2db9922",
+          "status": "counterexample"
+        },
+        {
+          "source": "specfirst",
+          "slot": "new_1",
+          "digest": "1deafc793fdad6f29972f4c29bfa3eba61d203e1d58a0e5ff91f100a42109449",
+          "status": "counterexample"
+        },
+        {
+          "source": "specfirst",
+          "slot": "new_2",
+          "digest": "9edaadd07965e81388d191add04ef838e8fec27f485386eafd566b63610ddcfe",
+          "status": "counterexample"
+        }
+      ],
+      "partner": "rtl",
+      "votes": [
+        "rtl",
+        "other",
+        "abstain"
+      ],
+      "covered": false
+    },
+    "vev2/Prob060_m2014_q4k": {
+      "witness": "trace",
+      "law": "partial",
+      "before": 1.0,
+      "baseline": "e31459a86a3663dff4a91f5982c4b0cd1390b3351457a92d70db839e24a18b6d",
+      "inherited": "e31459a86a3663dff4a91f5982c4b0cd1390b3351457a92d70db839e24a18b6d",
+      "candidates": [
+        {
+          "source": "cegis_all",
+          "slot": "rtl_1",
+          "digest": "d2e7431264fa614ce3c2624070e8b24526b939dc7fcc4083b124f75339334279",
+          "status": "unknown"
+        },
+        {
+          "source": "specfirst",
+          "slot": "new_0",
+          "digest": "3cbe3365df8a8b736f8191b64b9df2e4730e8666b6347f0e833b1996b7fc12d8",
+          "status": "counterexample"
+        }
+      ],
+      "partner": "rtl",
+      "votes": [
+        "rtl",
+        "rtl",
+        "rtl"
+      ],
+      "covered": true
+    },
+    "vev2/Prob063_review2015_shiftcount": {
+      "witness": "step",
+      "law": "unknown",
+      "before": 0.996,
+      "baseline": "a657fdcae85df586c095050e7078df8c84aff2ff668a1bde561d44bfe97c442a",
+      "inherited": "a657fdcae85df586c095050e7078df8c84aff2ff668a1bde561d44bfe97c442a",
+      "candidates": [
+        {
+          "source": "pool",
+          "slot": "6",
+          "digest": "cd1c4e4ff094d588394c81e4d920883303a9aa497797ab9651dead14d93ae9e4",
+          "status": "counterexample"
+        },
+        {
+          "source": "cegis_all",
+          "slot": "rtl_1",
+          "digest": "9cb2f9b22d79301889177042e34f053b42ca8bb5a39292ce504bbb79d0e6e72d",
+          "status": "proved",
+          "replayed": true,
+          "certificate": "0a83aefca46b0e9b47321aafa717edb28615f5b7220d40b9c99425377bda7399",
+          "method": "direct",
+          "after": 0.10499999999999998,
+          "prefix": 0,
+          "partner": "abstain",
+          "votes": [
+            "abstain",
+            "abstain",
+            "abstain"
+          ]
+        }
+      ],
+      "partner": "abstain",
+      "votes": [
+        "abstain",
+        "abstain",
+        "abstain"
+      ],
+      "covered": false
+    },
+    "vev2/Prob069_truthtable1": {
+      "witness": "comb",
+      "law": "proved",
+      "before": 0.765,
+      "baseline": "c046fe7863fbe92f49deed47b2b187f6af693f825b9ea2d6897bbf29a5f6723d",
+      "inherited": "af3d5a9370193573577ff3e11d5e0c71233249193a0225802b5b2e87dd89bd0d",
+      "candidates": [
+        {
+          "source": "pool",
+          "slot": "0",
+          "digest": "24cf318a5cbf8530f0d82096f934b1389c317fc6a8df9c33b129f7e070d5cd3c",
+          "status": "proved",
+          "replayed": true,
+          "certificate": "7d9ca183838019af5e6527437c0991d0f9952e521d6d1ec68740c9bc76d2a46b",
+          "method": "direct",
+          "after": 0.871,
+          "prefix": null,
+          "partner": "spec",
+          "votes": [
+            "spec",
+            "spec",
+            "spec"
+          ]
+        },
+        {
+          "source": "pool",
+          "slot": "3",
+          "digest": "383acba4f031c3e80c6cf4c3d9f436cc28f4c9a4a0913ae60e3fa3b45e10ed84",
+          "status": "counterexample"
+        },
+        {
+          "source": "pool",
+          "slot": "4",
+          "digest": "1f6e23dfd8bd9dafc1b20acdafc5962ec745e1319a67140eaabd4aac9616cc18",
+          "status": "counterexample"
+        },
+        {
+          "source": "pool",
+          "slot": "5",
+          "digest": "f079b8d7cbed564544a82787f800cbdad16d808c569f77c446c206dea612531e",
+          "status": "counterexample"
+        },
+        {
+          "source": "cegis_all",
+          "slot": "rtl_1",
+          "digest": "1f8dca37d675de4125d410884710f3991232842a6a4c623cb828cd5e287e8e05",
+          "status": "counterexample"
+        },
+        {
+          "source": "cegis_all",
+          "slot": "rtl_2",
+          "digest": "af3d5a9370193573577ff3e11d5e0c71233249193a0225802b5b2e87dd89bd0d",
+          "status": "proved",
+          "replayed": true,
+          "certificate": "69233e68df3a61a4043d7554722a91ab66f52360202b3948129256ae84c29cde",
+          "method": "direct",
+          "after": 0.871,
+          "prefix": null,
+          "partner": "spec",
+          "votes": [
+            "spec",
+            "spec",
+            "spec"
+          ]
+        }
+      ],
+      "partner": "spec",
+      "votes": [
+        "spec",
+        "spec",
+        "spec"
+      ],
+      "covered": false
+    },
+    "vev2/Prob073_dff16e": {
+      "witness": "trace",
+      "law": "conflict",
+      "before": 1.0,
+      "baseline": "0b09ed1d7597b4cb7b6ff6f08553e6c2a006c73166511b07bf4a04b439d4cfc1",
+      "inherited": "0b09ed1d7597b4cb7b6ff6f08553e6c2a006c73166511b07bf4a04b439d4cfc1",
+      "candidates": [
+        {
+          "source": "cegis_all",
+          "slot": "rtl_1",
+          "digest": "83cc96ec40cd06aebeb27817d5443ccabf5c957444e5b3cf914e659f6b262e27",
+          "status": "proved",
+          "replayed": true,
+          "certificate": "52e32ad43e4e6104c60c00e9c261c04216d9da832bd1c5ed57bf53415e164b2f",
+          "method": "direct",
+          "after": 0.0,
+          "prefix": null,
+          "partner": "rtl",
+          "votes": [
+            "rtl",
+            "rtl",
+            "rtl"
+          ]
+        }
+      ],
+      "partner": "rtl",
+      "votes": [
+        "rtl",
+        "rtl",
+        "rtl"
+      ],
+      "covered": false
+    },
+    "vev2/Prob082_lfsr32": {
+      "witness": "trace",
+      "law": "conflict",
+      "before": 0.0,
+      "baseline": "2535b17de640ea53d3b418f6134e158f8c065bad886a07941ea87e41911c6d87",
+      "inherited": "2535b17de640ea53d3b418f6134e158f8c065bad886a07941ea87e41911c6d87",
+      "candidates": [
+        {
+          "source": "pool",
+          "slot": "0",
+          "digest": "a596c5878961bd0655375159b56ae21f311984c7f9c25ebbe29d4cf998604326",
+          "status": "unsupported"
+        },
+        {
+          "source": "pool",
+          "slot": "1",
+          "digest": "832e54e452f5737058420610ef1f348d95239fd038ea71ea1e03e2cdae2a61c6",
+          "status": "unsupported"
+        },
+        {
+          "source": "pool",
+          "slot": "2",
+          "digest": "16e8122af8e135c2cf15f6ddc2f6f06acb2075b816bd40712dede2ac39f493ee",
+          "status": "unsupported"
+        },
+        {
+          "source": "pool",
+          "slot": "3",
+          "digest": "5381a279333edabfa0d84a18df580c2850cfd6b72d3ec8707eb0911696e7a393",
+          "status": "unsupported"
+        },
+        {
+          "source": "pool",
+          "slot": "4",
+          "digest": "7c89efd226a9b1757c89b97a5b5cdefd51bed0b0939da64bdac3bef571608d4d",
+          "status": "counterexample"
+        },
+        {
+          "source": "pool",
+          "slot": "5",
+          "digest": "055be90d6faf6ae447f7ba8be58d8dea30996b7a813843629e4b7cff1f11400e",
+          "status": "counterexample"
+        },
+        {
+          "source": "pool",
+          "slot": "6",
+          "digest": "ed7ee50e9500cd866aac9cdf6c9ddde3b9e2c909cae247ac986a3fc6e1d8ba8c",
+          "status": "counterexample"
+        },
+        {
+          "source": "pool",
+          "slot": "7",
+          "digest": "a04769855cd3ffabac650c6eb173ba411e9ab04b220d9957e63a05df7279bd07",
+          "status": "counterexample"
+        },
+        {
+          "source": "cegis_all",
+          "slot": "rtl_1",
+          "digest": "7e9aed0e172b48331b9a27909d716fe2a101c0eb2156f6db6827d0b34d03bec4",
+          "status": "counterexample"
+        },
+        {
+          "source": "cegis_all",
+          "slot": "rtl_10",
+          "digest": "e7cb11e0ee722ddf5c531a1705c8a7badb58eaf2d567f2e187c1657704bdf8eb",
+          "status": "counterexample"
+        },
+        {
+          "source": "cegis_all",
+          "slot": "rtl_2",
+          "digest": "e794dd7639167c2179aa47e0ee3a960dcc94326382b988c543b6fa2f979b179f",
+          "status": "counterexample"
+        },
+        {
+          "source": "cegis_all",
+          "slot": "rtl_3",
+          "digest": "baa2c4fe43213435ffa85f579b1236003ef1828b67834a7be5c3dfb648c8b437",
+          "status": "counterexample"
+        },
+        {
+          "source": "cegis_all",
+          "slot": "rtl_4",
+          "digest": "b53e6f8fdf7cb1d645174f6549345d6aa0dbea307aa73f965c94571457dff690",
+          "status": "counterexample"
+        },
+        {
+          "source": "cegis_all",
+          "slot": "rtl_5",
+          "digest": "09c3012b933ccf64d5cee8c2239aec5d46dcd416c816dcb60dceb3927c6d37dc",
+          "status": "counterexample"
+        },
+        {
+          "source": "cegis_all",
+          "slot": "rtl_6",
+          "digest": "a92a080ea29b165ea64731a8a6bc55c4f6ec6541cc5268ebfc9e611e4aac2189",
+          "status": "counterexample"
+        },
+        {
+          "source": "cegis_all",
+          "slot": "rtl_7",
+          "digest": "c82c7e45a5dd4b0c3da9904791cf2dc9e094530fa1a8bf694ee2a0bc8a1a29e0",
+          "status": "counterexample"
+        },
+        {
+          "source": "guarded_final",
+          "slot": "new_0",
+          "digest": "669ecc830766c69b6cd588166990e90701f48669ec124e1a4d6d119798b321a6",
+          "status": "counterexample"
+        },
+        {
+          "source": "guarded_final",
+          "slot": "new_1",
+          "digest": "faff4fbebd9b45bfe772ba17b934fdddede3b8e63295a16207cecbb1f7218e0a",
+          "status": "counterexample"
+        },
+        {
+          "source": "guarded_final",
+          "slot": "new_2",
+          "digest": "c4fecf029e891557ba6963598165158fb9ab28b378f9d7ca6142343edde8e312",
+          "status": "counterexample"
+        },
+        {
+          "source": "specfirst",
+          "slot": "new_1",
+          "digest": "cb0bdd47adfb4d9ae8504bad299ec0317e2c2dc6159e628aaf1a9fe6e032d2a6",
+          "status": "unsupported"
+        },
+        {
+          "source": "specfirst",
+          "slot": "new_2",
+          "digest": "a554034b166ea777b4f5c8c62ee0c6680975c06adbb4351ce8d7131ebc6aeffc",
+          "status": "counterexample"
+        }
+      ],
+      "partner": "spec",
+      "votes": [
+        "spec",
+        "spec",
+        "spec"
+      ],
+      "covered": false
+    },
+    "vev2/Prob086_lfsr5": {
+      "witness": "trace",
+      "law": "partial",
+      "before": 0.03300000000000003,
+      "baseline": "55ec3daa6cb34cad7aba10625cb7b0dac75cde8f11532b71c44f5db5b5b6922c",
+      "inherited": "55ec3daa6cb34cad7aba10625cb7b0dac75cde8f11532b71c44f5db5b5b6922c",
+      "candidates": [
+        {
+          "source": "pool",
+          "slot": "0",
+          "digest": "67d372aed551a960326e84bd9a2bbbd1afd454b18a16c612a495c55c68d2cc83",
+          "status": "counterexample"
+        },
+        {
+          "source": "pool",
+          "slot": "1",
+          "digest": "a3d8ed2e64fb2950f27da786a1573f9aaf10285ecb4aeabed97c45f3e0aa1132",
+          "status": "unsupported"
+        },
+        {
+          "source": "pool",
+          "slot": "2",
+          "digest": "0a2dfc9451a923b0408816793de381fc276754e4c6177859931c166731b513ae",
+          "status": "unsupported"
+        },
+        {
+          "source": "pool",
+          "slot": "3",
+          "digest": "8a956824b788be1be0aff8dfc13035a98d679970bdf91f50d5fb0bdaa9c2a93e",
+          "status": "counterexample"
+        },
+        {
+          "source": "pool",
+          "slot": "4",
+          "digest": "068211712f9c46c22759bb011c3968278678d90e8431f129e727ad1bfce6b948",
+          "status": "counterexample"
+        },
+        {
+          "source": "pool",
+          "slot": "6",
+          "digest": "e715188131bf01cefcdb843f8a587eb3d69c86e57abd9e744127ae0433b3c219",
+          "status": "counterexample"
+        },
+        {
+          "source": "pool",
+          "slot": "7",
+          "digest": "5f1d8bc4a84ec355a5a7e9dcc93aca6c5458de5d10273eb0f739ee833404bd66",
+          "status": "counterexample"
+        },
+        {
+          "source": "cegis_all",
+          "slot": "rtl_1",
+          "digest": "9af27fa4963525af8f441551d35d6d22e6ad85ab39ee32dd07e2206854c66a27",
+          "status": "counterexample"
+        },
+        {
+          "source": "cegis_all",
+          "slot": "rtl_10",
+          "digest": "1684c87f1ac4eebe3e2399241915fd972b812b4a015782a3bbdc245d65727b21",
+          "status": "counterexample"
+        },
+        {
+          "source": "cegis_all",
+          "slot": "rtl_3",
+          "digest": "4460dd2caa72811a7c1b9145d7a8a920f9448f8be378499111de579ec5309272",
+          "status": "counterexample"
+        },
+        {
+          "source": "cegis_all",
+          "slot": "rtl_4",
+          "digest": "aec53e2390be1daa6d4acf0102d386900e93733974deaff859fbd92d34440802",
+          "status": "counterexample"
+        },
+        {
+          "source": "cegis_all",
+          "slot": "rtl_5",
+          "digest": "165ddb2aa997fa473787dde1961c064b8c5e59ef0460d2bd1bd5e46edee73978",
+          "status": "counterexample"
+        },
+        {
+          "source": "cegis_all",
+          "slot": "rtl_6",
+          "digest": "d7ab460885a1cabe8484fea5bd70d325831930286d9dc2476a28e430e74474e1",
+          "status": "counterexample"
+        },
+        {
+          "source": "cegis_all",
+          "slot": "rtl_7",
+          "digest": "984e162c1cc3af8c161e72e2d0b963d5d1d9195f0565bb7ebc17f2e69937e674",
+          "status": "counterexample"
+        },
+        {
+          "source": "cegis_all",
+          "slot": "rtl_9",
+          "digest": "cb3457b0b8a84e73b66c893e4b86b41fb208ab297bf590e5498bfd0579986907",
+          "status": "counterexample"
+        },
+        {
+          "source": "guarded_final",
+          "slot": "new_1",
+          "digest": "2d9a27efd1ce4c50602d7d18297fea6bf97ed86ded6b6417c4fc2ab234222ced",
+          "status": "proved",
+          "replayed": true,
+          "certificate": "3e8b062583d453cc7ec79de8975c2f874b81df878c3b52f362cf89d0d6b13e9b",
+          "method": "direct",
+          "after": 0.0,
+          "prefix": null,
+          "partner": "other",
+          "votes": [
+            "other",
+            "other",
+            "other"
+          ]
+        },
+        {
+          "source": "specfirst",
+          "slot": "new_0",
+          "digest": "5384d3f85527310922d01352787e022f87e05c74ba5614a9bebe88fe16755692",
+          "status": "counterexample"
+        },
+        {
+          "source": "specfirst",
+          "slot": "new_1",
+          "digest": "e81febc52def25c6e3a38cf09df7197c3c293e861add9840c6919664f44ead1b",
+          "status": "counterexample"
+        },
+        {
+          "source": "specfirst",
+          "slot": "new_2",
+          "digest": "6256629bee1e1913f3eb70d402a366c93b6be71d849d581e8376985780462e06",
+          "status": "counterexample"
+        }
+      ],
+      "partner": "other",
+      "votes": [
+        "other",
+        "other",
+        "other"
+      ],
+      "covered": false
+    },
+    "vev2/Prob089_ece241_2014_q5a": {
+      "witness": "trace",
+      "law": "partial",
+      "before": 1.0,
+      "baseline": "f48dd8843d5aad762ed03c1204ee0436794ebcc34f15ea07dd2e543e3b92f01f",
+      "inherited": "f48dd8843d5aad762ed03c1204ee0436794ebcc34f15ea07dd2e543e3b92f01f",
+      "candidates": [
+        {
+          "source": "pool",
+          "slot": "0",
+          "digest": "6fdbc30d862f5badbf49e787681467ae1a3811844d4d51dca25401e9852c9682",
+          "status": "proved",
+          "replayed": true,
+          "certificate": "b3cc8b3d390d76e9474187979327fa3614ac3117c17c1da511831f7d7945ac24",
+          "method": "induction",
+          "after": 0.999,
+          "prefix": null,
+          "partner": "rtl",
+          "votes": [
+            "rtl",
+            "abstain",
+            "rtl"
+          ]
+        },
+        {
+          "source": "pool",
+          "slot": "3",
+          "digest": "36b38b3ef78754e9378b3730e8311d769e4d7642f7aaa527adee42a4baa190f8",
+          "status": "counterexample"
+        },
+        {
+          "source": "pool",
+          "slot": "4",
+          "digest": "267d9331e60f20cb5a511662d3c34cc892c0110116a6127c8a7b7305e6c815eb",
+          "status": "counterexample"
+        },
+        {
+          "source": "cegis_all",
+          "slot": "rtl_4",
+          "digest": "fea02194ae23e0fbc94af86410246a14016ee3b3e7cdd2e2c1642a5ad81e8ec7",
+          "status": "counterexample"
+        },
+        {
+          "source": "cegis_all",
+          "slot": "rtl_5",
+          "digest": "8f632555583c65d498526403bc9e9c3fc09a72db29583d7267b6787abadc19f1",
+          "status": "counterexample"
+        },
+        {
+          "source": "cegis_all",
+          "slot": "rtl_6",
+          "digest": "e42ad55aabafcb7aa1f5b05c5ed014ffbca7bd093d978cb7d0a1450621a02c24",
+          "status": "proved",
+          "replayed": true,
+          "certificate": "140fddb7ac1915cec5af6fbaea03625e80b572eb5d218ad5c8ec9d15bd7d8a3e",
+          "method": "induction",
+          "after": 0.999,
+          "prefix": null,
+          "partner": "rtl",
+          "votes": [
+            "rtl",
+            "abstain",
+            "rtl"
+          ]
+        }
+      ],
+      "partner": "rtl",
+      "votes": [
+        "rtl",
+        "abstain",
+        "rtl"
+      ],
+      "covered": false
+    },
+    "vev2/Prob092_gatesv100": {
+      "witness": "comb",
+      "law": "proved",
+      "before": 0.6666666666666667,
+      "baseline": "5a9821c7385ca390c90af6999c0bcf1a53d725080b0888bea70728e538fe2e4a",
+      "inherited": "5a9821c7385ca390c90af6999c0bcf1a53d725080b0888bea70728e538fe2e4a",
+      "candidates": [
+        {
+          "source": "pool",
+          "slot": "0",
+          "digest": "f6aaaa50b1d0237d310144b8a4c195b50abaaaa974dd17c9a523f1db3bcc6b91",
+          "status": "counterexample"
+        },
+        {
+          "source": "pool",
+          "slot": "2",
+          "digest": "dc52278c8a364b87513f62a671a0c0eeee6bae06130123fac301122254936a0b",
+          "status": "counterexample"
+        },
+        {
+          "source": "pool",
+          "slot": "3",
+          "digest": "ae7b52828bff8165ca4934b6d60a50f8f5cfb04b3b12ce9ba2ef162c6d2cca22",
+          "status": "counterexample"
+        },
+        {
+          "source": "pool",
+          "slot": "5",
+          "digest": "082b66942f36b0ef60787c15ca8f13f00ceac86ca50466a56d1cc826e206b972",
+          "status": "counterexample"
+        },
+        {
+          "source": "pool",
+          "slot": "6",
+          "digest": "84d4dd0a30a15c7015547c2a5486506a4f0c6b10dc71423b9410d53accd919c6",
+          "status": "counterexample"
+        },
+        {
+          "source": "pool",
+          "slot": "7",
+          "digest": "2b8c75f05c5c3a355300792f40238c91f9734a6d24fbc92fe8bd3141171e95ab",
+          "status": "counterexample"
+        },
+        {
+          "source": "pool",
+          "slot": "8",
+          "digest": "8ad634b07bfadc7a0fbefc577f2ea1e1cfc37bb0c4f9f90f2e574889b4fb895f",
+          "status": "counterexample"
+        },
+        {
+          "source": "cegis_all",
+          "slot": "rtl_1",
+          "digest": "a3d992dbc7a4ebb6f01d6c28eeb4a3790cb346dcbdfe33e91aad5dae175904be",
+          "status": "counterexample"
+        },
+        {
+          "source": "guarded_final",
+          "slot": "new_0",
+          "digest": "8dcd05dc59db9aab7fe496ccfd26203d91c4f9e6dbe0e56884fcd33da2412d77",
+          "status": "counterexample"
+        },
+        {
+          "source": "guarded_final",
+          "slot": "new_1",
+          "digest": "a1ae4ec9de1b00dcb8a576041eafe8dc553a6d73e252099b2e89ba474bc38446",
+          "status": "unknown"
+        },
+        {
+          "source": "specfirst",
+          "slot": "new_1",
+          "digest": "3ade44cdbbb7432ec6bf27d5911f8a921cc3bac0aabed838543c25576548e523",
+          "status": "counterexample"
+        },
+        {
+          "source": "specfirst",
+          "slot": "new_2",
+          "digest": "e967dca689d8de1ee62b6e3293ce839f21f709a6b8742ee43f3993478f111e02",
+          "status": "counterexample"
+        }
+      ],
+      "partner": "rtl",
+      "votes": [
+        "other",
+        "rtl",
+        "spec"
+      ],
+      "covered": false
+    },
+    "vev2/Prob099_m2014_q6c": {
+      "witness": "comb",
+      "law": "conflict",
+      "before": 0.849,
+      "baseline": "12948fd5f9064e4dcfc02d4fcf59c912f24916d9db16610afec1b8bd86b15cb6",
+      "inherited": "4eb33dc36087c227ca9d2b2428d836ddb3b84fb37b5d0ee38c279501b19a25c5",
+      "candidates": [
+        {
+          "source": "pool",
+          "slot": "0",
+          "digest": "378b6baab104e158112419412280312665a9c16671dce5f5426935b2517cdd07",
+          "status": "counterexample"
+        },
+        {
+          "source": "pool",
+          "slot": "6",
+          "digest": "2818ef7688dad64a4ebdad9f44806f296ea1f25f9997a9d3b5b02990bc25fdaf",
+          "status": "counterexample"
+        },
+        {
+          "source": "pool",
+          "slot": "7",
+          "digest": "79964938caab455ca7de3ed6dbba5bcb441faa66b91869cd04bb6d60b6e10c9e",
+          "status": "counterexample"
+        },
+        {
+          "source": "pool",
+          "slot": "8",
+          "digest": "71ca485961b5dc0ff96c1b00d95b1d186fc06c89a33390b880a000339fdc4ec8",
+          "status": "counterexample"
+        },
+        {
+          "source": "specfirst",
+          "slot": "new_0",
+          "digest": "4eb33dc36087c227ca9d2b2428d836ddb3b84fb37b5d0ee38c279501b19a25c5",
+          "status": "proved",
+          "replayed": true,
+          "certificate": "2ede42add5dccf0460a8dceb05cf116991970df082b78324d20de1ac3c5af724",
+          "method": "direct",
+          "after": 1.0,
+          "prefix": null,
+          "partner": "spec",
+          "votes": [
+            "spec",
+            "spec",
+            "spec"
+          ]
+        }
+      ],
+      "partner": "spec",
+      "votes": [
+        "spec",
+        "spec",
+        "spec"
+      ],
+      "covered": false
+    },
+    "vev2/Prob104_mt2015_muxdff": {
+      "witness": "step",
+      "law": "partial",
+      "before": 0.999,
+      "baseline": "83691cb81a075b03d915fe2eda9b1fe3536c21cf13a462bd5c7143ef30e126d4",
+      "inherited": "83691cb81a075b03d915fe2eda9b1fe3536c21cf13a462bd5c7143ef30e126d4",
+      "candidates": [
+        {
+          "source": "pool",
+          "slot": "0",
+          "digest": "6f33638f5f4a12617f7cc538d1ef5a81f3b7d8c6f86017cacefe5eb7c84c0cf2",
+          "status": "invalid"
+        },
+        {
+          "source": "pool",
+          "slot": "1",
+          "digest": "bfd4a82ab02a6d33e94cf69680fa442ae3ebcd7024e363e6f179756448c0c65d",
+          "status": "invalid"
+        },
+        {
+          "source": "pool",
+          "slot": "2",
+          "digest": "b87ce37c26fa2854732808d9c96531a1611d6a58cef7201f76de1adada0e623f",
+          "status": "invalid"
+        },
+        {
+          "source": "pool",
+          "slot": "4",
+          "digest": "fd93f6bb6acb6a5e8d00842f49a2306a7692dc5b987090c7d8bad5a777ff8b01",
+          "status": "counterexample"
+        },
+        {
+          "source": "pool",
+          "slot": "6",
+          "digest": "3b573c2a22d831239b33d050a6e5b80495df3d04e4f90905a6c173cfbaa6a9fa",
+          "status": "proved",
+          "replayed": true,
+          "certificate": "9c539ffa1a46d72a4f61cb26bd7aecf22e07984c76d154ea534be0f7a4752c1f",
+          "method": "direct",
+          "after": 0.755,
+          "prefix": 22,
+          "partner": "rtl",
+          "votes": [
+            "rtl",
+            "rtl"
+          ]
+        },
+        {
+          "source": "pool",
+          "slot": "7",
+          "digest": "0ac90821437a83adfe6ef66fd9721fa8284ecd6a2677b8c3f0dca290a7a6c2ec",
+          "status": "invalid"
+        },
+        {
+          "source": "pool",
+          "slot": "8",
+          "digest": "416abfa7f33738b9e31fcb4d9a0788eee5a4ee2559ca1c226448fbc9afe1d7bc",
+          "status": "proved",
+          "replayed": true,
+          "certificate": "9c539ffa1a46d72a4f61cb26bd7aecf22e07984c76d154ea534be0f7a4752c1f",
+          "method": "direct",
+          "after": 0.755,
+          "prefix": 22,
+          "partner": "rtl",
+          "votes": [
+            "rtl",
+            "rtl"
+          ]
+        },
+        {
+          "source": "cegis_all",
+          "slot": "rtl_1",
+          "digest": "6d4e67981393b7e7ac2cc973ed1e6318b5c4de9bb4eb8aa1a9087f4bbc91bf01",
+          "status": "counterexample"
+        },
+        {
+          "source": "cegis_all",
+          "slot": "rtl_2",
+          "digest": "f9286a024c609ad5b3cef071899af514b30501669623e319724aebe638993fb3",
+          "status": "unsupported"
+        }
+      ],
+      "partner": "abstain",
+      "votes": [
+        "abstain",
+        "abstain"
+      ],
+      "covered": false
+    },
+    "vev2/Prob105_rotate100": {
+      "witness": "step",
+      "law": "partial",
+      "before": 1.0,
+      "baseline": "dfc2c2ff697d14427dfff526fb90de43c4ec6b73401a1391f0646a7804d4ffee",
+      "inherited": "dfc2c2ff697d14427dfff526fb90de43c4ec6b73401a1391f0646a7804d4ffee",
+      "candidates": [
+        {
+          "source": "pool",
+          "slot": "0",
+          "digest": "7ab5c2bf1e495027b486231db4ed4e598f6e28e87741a12b99f8955e64247e16",
+          "status": "counterexample"
+        },
+        {
+          "source": "pool",
+          "slot": "3",
+          "digest": "ed96d4e453fb492455333c680584aae8c3d1cfc6a7f3195e9210120f4c31eded",
+          "status": "counterexample"
+        }
+      ],
+      "partner": "abstain",
+      "votes": [
+        "abstain",
+        "abstain",
+        "abstain"
+      ],
+      "covered": false
+    },
+    "vev2/Prob106_always_nolatches": {
+      "witness": "comb",
+      "law": "conflict",
+      "before": 1.0,
+      "baseline": "01b6174295df0629dafbe7122ac2e42769b4862bf8e30665bec200519cae0dc2",
+      "inherited": "01b6174295df0629dafbe7122ac2e42769b4862bf8e30665bec200519cae0dc2",
+      "candidates": [
+        {
+          "source": "cegis_all",
+          "slot": "rtl_1",
+          "digest": "1ad6627860957f814d45a799a7ea5377e33e9cc7069e417382b45fa1dd66ac64",
+          "status": "proved",
+          "replayed": true,
+          "certificate": "bdf19bacdd6ca99da44e6572e3215e867a9ce5a3e076e053720b2fcecc687ac3",
+          "method": "direct",
+          "after": 1.0,
+          "prefix": null,
+          "partner": "rtl",
+          "votes": [
+            "rtl",
+            "rtl",
+            "rtl"
+          ]
+        }
+      ],
+      "partner": "rtl",
+      "votes": [
+        "rtl",
+        "rtl",
+        "rtl"
+      ],
+      "covered": false
+    },
+    "vev2/Prob113_2012_q1g": {
+      "witness": "comb",
+      "law": "proved",
+      "before": 0.7050000000000001,
+      "baseline": "72a77ad89a62200b7192fc405e4fbbdb768796c8e7f18a284ce940d96abef5d6",
+      "inherited": "72a77ad89a62200b7192fc405e4fbbdb768796c8e7f18a284ce940d96abef5d6",
+      "candidates": [
+        {
+          "source": "pool",
+          "slot": "0",
+          "digest": "3626d462cf1d1a2c7ae389b4f8f2d316b37079da1449e0d0408827386aecffa2",
+          "status": "proved",
+          "replayed": true,
+          "certificate": "e8a9b2751f9fd0ff402df93b004fb9a100b329461fa0583f6d1243cf404e999c",
+          "method": "direct",
+          "after": 0.46399999999999997,
+          "prefix": null,
+          "partner": "rtl",
+          "votes": [
+            "spec",
+            "rtl",
+            "rtl"
+          ]
+        },
+        {
+          "source": "pool",
+          "slot": "3",
+          "digest": "816541fd4d1f349c6845e18289afa9bea2b54f5fb4cd93c195b6494ac5927a52",
+          "status": "counterexample"
+        },
+        {
+          "source": "pool",
+          "slot": "4",
+          "digest": "cc36c3f1292b0ad4753a9dc8c65211caeea6d3bcb664978c6fe4995f2fe1a4cd",
+          "status": "counterexample"
+        },
+        {
+          "source": "pool",
+          "slot": "5",
+          "digest": "f9e50d6d5aba32ff8bb6abad49523a75a4887cc37397982896dff3fa3fa7b507",
+          "status": "counterexample"
+        },
+        {
+          "source": "pool",
+          "slot": "6",
+          "digest": "d2cb9f0a47dfd032a10aa8d2e5480fb2493c2c920892a24e31012be06d9df197",
+          "status": "counterexample"
+        },
+        {
+          "source": "pool",
+          "slot": "8",
+          "digest": "087b9f8596b3814a972b434ebb46ddffaaadabc58e7a0c5bcc4ed4f5d19c846a",
+          "status": "counterexample"
+        },
+        {
+          "source": "cegis_all",
+          "slot": "rtl_1",
+          "digest": "64ca0bba7a5e23c5f11738666645389ec95cf2245ccc334075ee74f699c7cd1e",
+          "status": "counterexample"
+        },
+        {
+          "source": "cegis_all",
+          "slot": "rtl_10",
+          "digest": "c12f992a8740880b578b27d6aae603929a249c5b3d306d3f4ab541418ebc55ab",
+          "status": "counterexample"
+        },
+        {
+          "source": "cegis_all",
+          "slot": "rtl_3",
+          "digest": "2fdc34877f688ff2ca9590c194da7d9cde4daa53dc959fb7581dd71910639148",
+          "status": "counterexample"
+        },
+        {
+          "source": "cegis_all",
+          "slot": "rtl_4",
+          "digest": "6724597090fc258db92aa370409bb8d18ec59771666335fdfdfbbdf62a251330",
+          "status": "counterexample"
+        },
+        {
+          "source": "cegis_all",
+          "slot": "rtl_5",
+          "digest": "799c07e6ab6ad0deffff7d0e845be5db42bc88743ad92e7473a1b0d87ffa602e",
+          "status": "counterexample"
+        },
+        {
+          "source": "cegis_all",
+          "slot": "rtl_6",
+          "digest": "a78403b927c37c02c52ed95434e019eafc68f2dc22e7955de0e78bbca5f9829a",
+          "status": "counterexample"
+        },
+        {
+          "source": "cegis_all",
+          "slot": "rtl_7",
+          "digest": "c674efc3e679398ec5a6c00800968fb480a4776a96377a41789ef613386c0ab9",
+          "status": "counterexample"
+        },
+        {
+          "source": "cegis_all",
+          "slot": "rtl_8",
+          "digest": "a8fc5c9de58b2f207129465f9738a80c9aa3e266ea1fa31e5ebf292e48eabdba",
+          "status": "counterexample"
+        },
+        {
+          "source": "cegis_all",
+          "slot": "rtl_9",
+          "digest": "5fd87ed22dfe0812882e3863accc1ab0725d4539b89c4edb38d1477c249227f2",
+          "status": "counterexample"
+        }
+      ],
+      "partner": "rtl",
+      "votes": [
+        "spec",
+        "rtl",
+        "rtl"
+      ],
+      "covered": false
+    },
+    "vev2/Prob135_m2014_q6b": {
+      "witness": "comb",
+      "law": "partial",
+      "before": 0.739,
+      "baseline": "831f7ec66097bbe41ce4fac5a66265686bc29b987df993414306a4b9f0b00f83",
+      "inherited": "831f7ec66097bbe41ce4fac5a66265686bc29b987df993414306a4b9f0b00f83",
+      "candidates": [
+        {
+          "source": "pool",
+          "slot": "0",
+          "digest": "f99d54e87995b81a0fc660df03a7cf139885a9f21b239eddc05c5ea4ce78cd71",
+          "status": "unknown"
+        },
+        {
+          "source": "pool",
+          "slot": "1",
+          "digest": "ad97c22e376f7233a506e82ac1aa0fd9093e915afcc73ec57660116a146490e2",
+          "status": "counterexample"
+        },
+        {
+          "source": "pool",
+          "slot": "2",
+          "digest": "9874b56b5b4ee9be1fec39b120b064b153656e3395aa05b3b092fcda3dc4da2c",
+          "status": "unknown"
+        },
+        {
+          "source": "pool",
+          "slot": "3",
+          "digest": "909b1b833d9615d475b8fac13dbc0906c7d0f338313ec51636f2216cc425dd27",
+          "status": "unknown"
+        },
+        {
+          "source": "pool",
+          "slot": "4",
+          "digest": "8a92fe2378d46aea99a61d635d821f3824f467e456a5b32e67f1da93d491a72b",
+          "status": "counterexample"
+        },
+        {
+          "source": "pool",
+          "slot": "6",
+          "digest": "8dcf91771d96dee697b6b68584467305f84d21363e7157a34e5e31bcaf914a94",
+          "status": "unknown"
+        },
+        {
+          "source": "pool",
+          "slot": "7",
+          "digest": "1e712fe2bae1ffda7d4778852f92a1c1c55532de3daa6e97a47fa94726757574",
+          "status": "unknown"
+        },
+        {
+          "source": "cegis_all",
+          "slot": "rtl_1",
+          "digest": "bcdd332eeafb952e87cc59429e87b0adfda8978e51f5b2a08064918d8ada9ee7",
+          "status": "unknown"
+        },
+        {
+          "source": "guarded_final",
+          "slot": "new_0",
+          "digest": "8377730f9b66d9eeceeec677db316764efbb99e0426b181129b23db95da373c1",
+          "status": "counterexample"
+        },
+        {
+          "source": "guarded_final",
+          "slot": "new_1",
+          "digest": "786c5fb9e8f0c01590155c49362bd0d07479bbab8ac4da2c114c8a6186f4705c",
+          "status": "counterexample"
+        },
+        {
+          "source": "guarded_final",
+          "slot": "new_2",
+          "digest": "2d5e408b3ddb5f8942d19d997d121631f041dc318fa63044f444fcf17850f2c7",
+          "status": "unknown"
+        },
+        {
+          "source": "specfirst",
+          "slot": "new_0",
+          "digest": "d634e246ed920fcfb021279ebc8d4b688dde3aebbb2ee8ad1dcff810d2c06a42",
+          "status": "unknown"
+        },
+        {
+          "source": "specfirst",
+          "slot": "new_1",
+          "digest": "ea4bca6e449643af2236fbb67e3d824f5c620b3995a3164fbb5dc4904b05e017",
+          "status": "invalid"
+        },
+        {
+          "source": "specfirst",
+          "slot": "new_2",
+          "digest": "f0059ffe2a98ba66ac85c6a0ad15753b03ecc4f259cb36b83ecd08e376ee7ec4",
+          "status": "unknown"
+        }
+      ],
+      "partner": "rtl",
+      "votes": [
+        "abstain",
+        "rtl",
+        "rtl"
+      ],
+      "covered": false
+    },
+    "vev2/Prob143_fsm_onehot": {
+      "witness": "comb",
+      "law": "partial",
+      "before": 0.876,
+      "baseline": "a4827831a4f2a3fbffed360653478bab747053b2aa6572666ef789091ccca3d5",
+      "inherited": "a4827831a4f2a3fbffed360653478bab747053b2aa6572666ef789091ccca3d5",
+      "candidates": [
+        {
+          "source": "pool",
+          "slot": "1",
+          "digest": "ae574ad9c32dab87b3ae7e53f397bc3f5c917ce1eeae1034b447497ef38e6466",
+          "status": "unsupported"
+        },
+        {
+          "source": "pool",
+          "slot": "2",
+          "digest": "8830bd972f532569bcbe31a98a2b82ba30dffdec57b83b4f7b75d41b949aeb83",
+          "status": "counterexample"
+        },
+        {
+          "source": "pool",
+          "slot": "3",
+          "digest": "bea581327b98a7abfb9fda7af5acbe48c46a0fa93fe2e9de65549c7639cc479d",
+          "status": "counterexample"
+        },
+        {
+          "source": "cegis",
+          "slot": "rtl_1",
+          "digest": "02045c52ed9d7817da8e68c2db712fa4b0e5ba2bbd2f1df2ffddb1fb865f81bb",
+          "status": "proved",
+          "replayed": true,
+          "certificate": "e9c754eec29b3fde92d0a371ceb7e923f3e06dea8d3ce584ca06200ca2b8df1e",
+          "method": "direct",
+          "after": 0.8773333333333333,
+          "prefix": null,
+          "partner": "spec",
+          "votes": [
+            "spec",
+            "spec",
+            "spec"
+          ]
+        },
+        {
+          "source": "cegis_all",
+          "slot": "rtl_1",
+          "digest": "546fb27a6325f2ff048118982f19e137f54e6bf948f363aafc1249ba3494436b",
+          "status": "counterexample"
+        },
+        {
+          "source": "cegis_all",
+          "slot": "rtl_2",
+          "digest": "107ae2f96d1d551c9b06be5b4fa7c0fcd52d2218e01f704185d4d06c7e4a45bc",
+          "status": "counterexample"
+        },
+        {
+          "source": "cegis_all",
+          "slot": "rtl_4",
+          "digest": "9fbb6d8ce0519835c9fa08c30c8d92abbab6df8a22dd81e30ab8a1433d505dd1",
+          "status": "unsupported"
+        },
+        {
+          "source": "guarded_final",
+          "slot": "new_2",
+          "digest": "4350c2b0f9473f2a2eb730a662ee216e777eb441bbe093516c614a6ae2f15447",
+          "status": "counterexample"
+        },
+        {
+          "source": "specfirst",
+          "slot": "new_0",
+          "digest": "b5f335e69e21801f45880e441611609318e706b64b5a30e218e8052ba2c5c50e",
+          "status": "counterexample"
+        },
+        {
+          "source": "specfirst",
+          "slot": "new_1",
+          "digest": "3a5a89c54bf83534939ba849af786a7b9a02e242f8f20e11fcd2a6a7a05f501d",
+          "status": "counterexample"
+        },
+        {
+          "source": "specfirst",
+          "slot": "new_2",
+          "digest": "4df75e7a3d4c3b2883096697eaf39e301b4455a81268eb756de789c31c42921f",
+          "status": "counterexample"
+        }
+      ],
+      "partner": "spec",
+      "votes": [
+        "spec",
+        "spec",
+        "spec"
+      ],
+      "covered": false
+    }
+  }
+}

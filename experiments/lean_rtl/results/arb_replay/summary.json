@@ -1,0 +1,574 @@
+{
+  "passed": {
+    "vev2": {
+      "baseline": 129,
+      "pool": 132,
+      "published": 132,
+      "extend": 133,
+      "extend_reachable": 134,
+      "extend_plural": 133,
+      "extend_corroborated": 133,
+      "uniform": 133,
+      "reachable": 134,
+      "nondecreasing": 131,
+      "paired": 131,
+      "majority": 131,
+      "unanimous_veto": 133,
+      "plural": 132,
+      "corroborated": 132,
+      "pool_reachable": 132,
+      "wider_search": 133,
+      "reset_or_comb": 134,
+      "guarded_step": 134
+    },
+    "rtllm": {
+      "baseline": 26,
+      "pool": 26,
+      "published": 26,
+      "extend": 26,
+      "extend_reachable": 26,
+      "extend_plural": 26,
+      "extend_corroborated": 26,
+      "uniform": 26,
+      "reachable": 26,
+      "nondecreasing": 26,
+      "paired": 26,
+      "majority": 26,
+      "unanimous_veto": 26,
+      "plural": 26,
+      "corroborated": 26,
+      "pool_reachable": 26,
+      "wider_search": 26,
+      "reset_or_comb": 26,
+      "guarded_step": 26
+    },
+    "chipbench": {
+      "baseline": 12,
+      "pool": 13,
+      "published": 14,
+      "extend": 14,
+      "extend_reachable": 14,
+      "extend_plural": 14,
+      "extend_corroborated": 14,
+      "uniform": 14,
+      "reachable": 14,
+      "nondecreasing": 13,
+      "paired": 12,
+      "majority": 12,
+      "unanimous_veto": 13,
+      "plural": 12,
+      "corroborated": 12,
+      "pool_reachable": 13,
+      "wider_search": 14,
+      "reset_or_comb": 14,
+      "guarded_step": 14
+    },
+    "cvdp": {
+      "baseline": 29,
+      "pool": 29,
+      "published": 30,
+      "extend": 30,
+      "extend_reachable": 30,
+      "extend_plural": 30,
+      "extend_corroborated": 30,
+      "uniform": 30,
+      "reachable": 30,
+      "nondecreasing": 29,
+      "paired": 30,
+      "majority": 30,
+      "unanimous_veto": 30,
+      "plural": 30,
+      "corroborated": 30,
+      "pool_reachable": 29,
+      "wider_search": 30,
+      "reset_or_comb": 30,
+      "guarded_step": 30
+    },
+    "all": {
+      "baseline": 196,
+      "pool": 200,
+      "published": 202,
+      "extend": 203,
+      "extend_reachable": 204,
+      "extend_plural": 203,
+      "extend_corroborated": 203,
+      "uniform": 203,
+      "reachable": 204,
+      "nondecreasing": 199,
+      "paired": 199,
+      "majority": 199,
+      "unanimous_veto": 202,
+      "plural": 200,
+      "corroborated": 200,
+      "pool_reachable": 200,
+      "wider_search": 203,
+      "reset_or_comb": 204,
+      "guarded_step": 204
+    }
+  },
+  "changes": {
+    "baseline": {
+      "swaps": 0,
+      "vs_previous": {
+        "gained": [],
+        "lost": [
+          "chipbench/self_contain_Prob002_extraneous_items_sequence_detect",
+          "chipbench/self_contain_Prob034_gaming_machine_billing_program",
+          "cvdp/cvdp_copilot_convolutional_encoder_0001",
+          "vev2/Prob069_truthtable1",
+          "vev2/Prob089_ece241_2014_q5a",
+          "vev2/Prob113_2012_q1g"
+        ]
+      },
+      "vs_original": {
+        "gained": [],
+        "lost": []
+      },
+      "paired_p_vs_previous": 0.03125
+    },
+    "pool": {
+      "swaps": 5,
+      "vs_previous": {
+        "gained": [],
+        "lost": [
+          "chipbench/self_contain_Prob002_extraneous_items_sequence_detect",
+          "cvdp/cvdp_copilot_convolutional_encoder_0001"
+        ]
+      },
+      "vs_original": {
+        "gained": [
+          "chipbench/self_contain_Prob034_gaming_machine_billing_program",
+          "vev2/Prob069_truthtable1",
+          "vev2/Prob089_ece241_2014_q5a",
+          "vev2/Prob113_2012_q1g"
+        ],
+        "lost": []
+      },
+      "paired_p_vs_previous": 0.5
+    },
+    "published": {
+      "swaps": 9,
+      "vs_previous": {
+        "gained": [],
+        "lost": []
+      },
+      "vs_original": {
+        "gained": [
+          "chipbench/self_contain_Prob002_extraneous_items_sequence_detect",
+          "chipbench/self_contain_Prob034_gaming_machine_billing_program",
+          "cvdp/cvdp_copilot_convolutional_encoder_0001",
+          "vev2/Prob069_truthtable1",
+          "vev2/Prob089_ece241_2014_q5a",
+          "vev2/Prob113_2012_q1g"
+        ],
+        "lost": []
+      },
+      "paired_p_vs_previous": 1.0
+    },
+    "extend": {
+      "swaps": 13,
+      "vs_previous": {
+        "gained": [
+          "vev2/Prob086_lfsr5",
+          "vev2/Prob143_fsm_onehot"
+        ],
+        "lost": [
+          "vev2/Prob063_review2015_shiftcount"
+        ]
+      },
+      "vs_original": {
+        "gained": [
+          "chipbench/self_contain_Prob002_extraneous_items_sequence_detect",
+          "chipbench/self_contain_Prob034_gaming_machine_billing_program",
+          "cvdp/cvdp_copilot_convolutional_encoder_0001",
+          "vev2/Prob069_truthtable1",
+          "vev2/Prob086_lfsr5",
+          "vev2/Prob089_ece241_2014_q5a",
+          "vev2/Prob113_2012_q1g",
+          "vev2/Prob143_fsm_onehot"
+        ],
+        "lost": [
+          "vev2/Prob063_review2015_shiftcount"
+        ]
+      },
+      "paired_p_vs_previous": 1.0
+    },
+    "extend_reachable": {
+      "swaps": 12,
+      "vs_previous": {
+        "gained": [
+          "vev2/Prob086_lfsr5",
+          "vev2/Prob143_fsm_onehot"
+        ],
+        "lost": []
+      },
+      "vs_original": {
+        "gained": [
+          "chipbench/self_contain_Prob002_extraneous_items_sequence_detect",
+          "chipbench/self_contain_Prob034_gaming_machine_billing_program",
+          "cvdp/cvdp_copilot_convolutional_encoder_0001",
+          "vev2/Prob069_truthtable1",
+          "vev2/Prob086_lfsr5",
+          "vev2/Prob089_ece241_2014_q5a",
+          "vev2/Prob113_2012_q1g",
+          "vev2/Prob143_fsm_onehot"
+        ],
+        "lost": []
+      },
+      "paired_p_vs_previous": 0.5
+    },
+    "extend_plural": {
+      "swaps": 11,
+      "vs_previous": {
+        "gained": [
+          "vev2/Prob143_fsm_onehot"
+        ],
+        "lost": []
+      },
+      "vs_original": {
+        "gained": [
+          "chipbench/self_contain_Prob002_extraneous_items_sequence_detect",
+          "chipbench/self_contain_Prob034_gaming_machine_billing_program",
+          "cvdp/cvdp_copilot_convolutional_encoder_0001",
+          "vev2/Prob069_truthtable1",
+          "vev2/Prob089_ece241_2014_q5a",
+          "vev2/Prob113_2012_q1g",
+          "vev2/Prob143_fsm_onehot"
+        ],
+        "lost": []
+      },
+      "paired_p_vs_previous": 1.0
+    },
+    "extend_corroborated": {
+      "swaps": 10,
+      "vs_previous": {
+        "gained": [
+          "vev2/Prob143_fsm_onehot"
+        ],
+        "lost": []
+      },
+      "vs_original": {
+        "gained": [
+          "chipbench/self_contain_Prob002_extraneous_items_sequence_detect",
+          "chipbench/self_contain_Prob034_gaming_machine_billing_program",
+          "cvdp/cvdp_copilot_convolutional_encoder_0001",
+          "vev2/Prob069_truthtable1",
+          "vev2/Prob089_ece241_2014_q5a",
+          "vev2/Prob113_2012_q1g",
+          "vev2/Prob143_fsm_onehot"
+        ],
+        "lost": []
+      },
+      "paired_p_vs_previous": 1.0
+    },
+    "uniform": {
+      "swaps": 11,
+      "vs_previous": {
+        "gained": [
+          "vev2/Prob086_lfsr5",
+          "vev2/Prob143_fsm_onehot"
+        ],
+        "lost": [
+          "vev2/Prob063_review2015_shiftcount"
+        ]
+      },
+      "vs_original": {
+        "gained": [
+          "chipbench/self_contain_Prob002_extraneous_items_sequence_detect",
+          "chipbench/self_contain_Prob034_gaming_machine_billing_program",
+          "cvdp/cvdp_copilot_convolutional_encoder_0001",
+          "vev2/Prob069_truthtable1",
+          "vev2/Prob086_lfsr5",
+          "vev2/Prob089_ece241_2014_q5a",
+          "vev2/Prob113_2012_q1g",
+          "vev2/Prob143_fsm_onehot"
+        ],
+        "lost": [
+          "vev2/Prob063_review2015_shiftcount"
+        ]
+      },
+      "paired_p_vs_previous": 1.0
+    },
+    "reachable": {
+      "swaps": 10,
+      "vs_previous": {
+        "gained": [
+          "vev2/Prob086_lfsr5",
+          "vev2/Prob143_fsm_onehot"
+        ],
+        "lost": []
+      },
+      "vs_original": {
+        "gained": [
+          "chipbench/self_contain_Prob002_extraneous_items_sequence_detect",
+          "chipbench/self_contain_Prob034_gaming_machine_billing_program",
+          "cvdp/cvdp_copilot_convolutional_encoder_0001",
+          "vev2/Prob069_truthtable1",
+          "vev2/Prob086_lfsr5",
+          "vev2/Prob089_ece241_2014_q5a",
+          "vev2/Prob113_2012_q1g",
+          "vev2/Prob143_fsm_onehot"
+        ],
+        "lost": []
+      },
+      "paired_p_vs_previous": 0.5
+    },
+    "nondecreasing": {
+      "swaps": 3,
+      "vs_previous": {
+        "gained": [
+          "vev2/Prob143_fsm_onehot"
+        ],
+        "lost": [
+          "chipbench/self_contain_Prob034_gaming_machine_billing_program",
+          "cvdp/cvdp_copilot_convolutional_encoder_0001",
+          "vev2/Prob089_ece241_2014_q5a",
+          "vev2/Prob113_2012_q1g"
+        ]
+      },
+      "vs_original": {
+        "gained": [
+          "chipbench/self_contain_Prob002_extraneous_items_sequence_detect",
+          "vev2/Prob069_truthtable1",
+          "vev2/Prob143_fsm_onehot"
+        ],
+        "lost": []
+      },
+      "paired_p_vs_previous": 0.375
+    },
+    "paired": {
+      "swaps": 3,
+      "vs_previous": {
+        "gained": [
+          "vev2/Prob143_fsm_onehot"
+        ],
+        "lost": [
+          "chipbench/self_contain_Prob002_extraneous_items_sequence_detect",
+          "chipbench/self_contain_Prob034_gaming_machine_billing_program",
+          "vev2/Prob089_ece241_2014_q5a",
+          "vev2/Prob113_2012_q1g"
+        ]
+      },
+      "vs_original": {
+        "gained": [
+          "cvdp/cvdp_copilot_convolutional_encoder_0001",
+          "vev2/Prob069_truthtable1",
+          "vev2/Prob143_fsm_onehot"
+        ],
+        "lost": []
+      },
+      "paired_p_vs_previous": 0.375
+    },
+    "majority": {
+      "swaps": 3,
+      "vs_previous": {
+        "gained": [
+          "vev2/Prob143_fsm_onehot"
+        ],
+        "lost": [
+          "chipbench/self_contain_Prob002_extraneous_items_sequence_detect",
+          "chipbench/self_contain_Prob034_gaming_machine_billing_program",
+          "vev2/Prob089_ece241_2014_q5a",
+          "vev2/Prob113_2012_q1g"
+        ]
+      },
+      "vs_original": {
+        "gained": [
+          "cvdp/cvdp_copilot_convolutional_encoder_0001",
+          "vev2/Prob069_truthtable1",
+          "vev2/Prob143_fsm_onehot"
+        ],
+        "lost": []
+      },
+      "paired_p_vs_previous": 0.375
+    },
+    "unanimous_veto": {
+      "swaps": 9,
+      "vs_previous": {
+        "gained": [
+          "vev2/Prob086_lfsr5",
+          "vev2/Prob143_fsm_onehot"
+        ],
+        "lost": [
+          "chipbench/self_contain_Prob002_extraneous_items_sequence_detect",
+          "vev2/Prob063_review2015_shiftcount"
+        ]
+      },
+      "vs_original": {
+        "gained": [
+          "chipbench/self_contain_Prob034_gaming_machine_billing_program",
+          "cvdp/cvdp_copilot_convolutional_encoder_0001",
+          "vev2/Prob069_truthtable1",
+          "vev2/Prob086_lfsr5",
+          "vev2/Prob089_ece241_2014_q5a",
+          "vev2/Prob113_2012_q1g",
+          "vev2/Prob143_fsm_onehot"
+        ],
+        "lost": [
+          "vev2/Prob063_review2015_shiftcount"
+        ]
+      },
+      "paired_p_vs_previous": 1.0
+    },
+    "plural": {
+      "swaps": 5,
+      "vs_previous": {
+        "gained": [
+          "vev2/Prob143_fsm_onehot"
+        ],
+        "lost": [
+          "chipbench/self_contain_Prob002_extraneous_items_sequence_detect",
+          "chipbench/self_contain_Prob034_gaming_machine_billing_program",
+          "vev2/Prob089_ece241_2014_q5a"
+        ]
+      },
+      "vs_original": {
+        "gained": [
+          "cvdp/cvdp_copilot_convolutional_encoder_0001",
+          "vev2/Prob069_truthtable1",
+          "vev2/Prob113_2012_q1g",
+          "vev2/Prob143_fsm_onehot"
+        ],
+        "lost": []
+      },
+      "paired_p_vs_previous": 0.625
+    },
+    "corroborated": {
+      "swaps": 4,
+      "vs_previous": {
+        "gained": [
+          "vev2/Prob143_fsm_onehot"
+        ],
+        "lost": [
+          "chipbench/self_contain_Prob002_extraneous_items_sequence_detect",
+          "chipbench/self_contain_Prob034_gaming_machine_billing_program",
+          "vev2/Prob089_ece241_2014_q5a"
+        ]
+      },
+      "vs_original": {
+        "gained": [
+          "cvdp/cvdp_copilot_convolutional_encoder_0001",
+          "vev2/Prob069_truthtable1",
+          "vev2/Prob113_2012_q1g",
+          "vev2/Prob143_fsm_onehot"
+        ],
+        "lost": []
+      },
+      "paired_p_vs_previous": 0.625
+    },
+    "pool_reachable": {
+      "swaps": 5,
+      "vs_previous": {
+        "gained": [],
+        "lost": [
+          "chipbench/self_contain_Prob002_extraneous_items_sequence_detect",
+          "cvdp/cvdp_copilot_convolutional_encoder_0001"
+        ]
+      },
+      "vs_original": {
+        "gained": [
+          "chipbench/self_contain_Prob034_gaming_machine_billing_program",
+          "vev2/Prob069_truthtable1",
+          "vev2/Prob089_ece241_2014_q5a",
+          "vev2/Prob113_2012_q1g"
+        ],
+        "lost": []
+      },
+      "paired_p_vs_previous": 0.5
+    },
+    "wider_search": {
+      "swaps": 11,
+      "vs_previous": {
+        "gained": [
+          "vev2/Prob086_lfsr5",
+          "vev2/Prob143_fsm_onehot"
+        ],
+        "lost": [
+          "vev2/Prob063_review2015_shiftcount"
+        ]
+      },
+      "vs_original": {
+        "gained": [
+          "chipbench/self_contain_Prob002_extraneous_items_sequence_detect",
+          "chipbench/self_contain_Prob034_gaming_machine_billing_program",
+          "cvdp/cvdp_copilot_convolutional_encoder_0001",
+          "vev2/Prob069_truthtable1",
+          "vev2/Prob086_lfsr5",
+          "vev2/Prob089_ece241_2014_q5a",
+          "vev2/Prob113_2012_q1g",
+          "vev2/Prob143_fsm_onehot"
+        ],
+        "lost": [
+          "vev2/Prob063_review2015_shiftcount"
+        ]
+      },
+      "paired_p_vs_previous": 1.0
+    },
+    "reset_or_comb": {
+      "swaps": 9,
+      "vs_previous": {
+        "gained": [
+          "vev2/Prob086_lfsr5",
+          "vev2/Prob143_fsm_onehot"
+        ],
+        "lost": []
+      },
+      "vs_original": {
+        "gained": [
+          "chipbench/self_contain_Prob002_extraneous_items_sequence_detect",
+          "chipbench/self_contain_Prob034_gaming_machine_billing_program",
+          "cvdp/cvdp_copilot_convolutional_encoder_0001",
+          "vev2/Prob069_truthtable1",
+          "vev2/Prob086_lfsr5",
+          "vev2/Prob089_ece241_2014_q5a",
+          "vev2/Prob113_2012_q1g",
+          "vev2/Prob143_fsm_onehot"
+        ],
+        "lost": []
+      },
+      "paired_p_vs_previous": 0.5
+    },
+    "guarded_step": {
+      "swaps": 9,
+      "vs_previous": {
+        "gained": [
+          "vev2/Prob086_lfsr5",
+          "vev2/Prob143_fsm_onehot"
+        ],
+        "lost": []
+      },
+      "vs_original": {
+        "gained": [
+          "chipbench/self_contain_Prob002_extraneous_items_sequence_detect",
+          "chipbench/self_contain_Prob034_gaming_machine_billing_program",
+          "cvdp/cvdp_copilot_convolutional_encoder_0001",
+          "vev2/Prob069_truthtable1",
+          "vev2/Prob086_lfsr5",
+          "vev2/Prob089_ece241_2014_q5a",
+          "vev2/Prob113_2012_q1g",
+          "vev2/Prob143_fsm_onehot"
+        ],
+        "lost": []
+      },
+      "paired_p_vs_previous": 0.5
+    }
+  },
+  "verification": {
+    "pool": {
+      "counterexample": 64,
+      "unsupported": 11,
+      "proved": 7,
+      "unknown": 8,
+      "invalid": 4
+    },
+    "repairs": {
+      "counterexample": 82,
+      "proved": 12,
+      "unsupported": 7,
+      "unknown": 6,
+      "invalid": 1
+    },
+    "refuted": 25,
+    "with_proof": 15
+  }
+}

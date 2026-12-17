@@ -1,0 +1,77 @@
+{
+  "freeze": "434bda8b607be3cd9901c47dd54a057eac09aaaf68e678d1c74691386e46b1f0",
+  "scorer": "37278ecb55a0257eb08d6d424861c36090ffab591a016710c9ab386c39cf3443",
+  "protocol": "231f0d3e3f4d7d08422a04a1a21593b594cbb420a00acd06d15939f79f85992e",
+  "grades": [
+    {
+      "task": "chipbench/self_contain_Prob002_extraneous_items_sequence_detect",
+      "digest": "13f06064e07a4cdbdd553bbb4ccb80538eaa54a1c33ddd94eb3df3ffa3dac17c",
+      "result": "pass"
+    },
+    {
+      "task": "chipbench/self_contain_Prob034_gaming_machine_billing_program",
+      "digest": "c87fe17af015f5c4a3170e9690171eb9ea7551a9c7cbbc87c8df4a7da48451ea",
+      "result": "pass"
+    },
+    {
+      "task": "cvdp/cvdp_copilot_convolutional_encoder_0001",
+      "digest": "106ca7403ab234e043cf48857a1bd2e0fe33177e57e73ce63d1c531ca05b7cfc",
+      "result": "pass"
+    },
+    {
+      "task": "cvdp/cvdp_copilot_palindrome_3b_0002",
+      "digest": "831ebe3645787fb732ed5bc1c09de46f6046d6442ec47b3fbc0fd500c15c7a49",
+      "result": "pass"
+    },
+    {
+      "task": "rtllm/accu",
+      "digest": "504b8ea1be94188d30ca0ee11afb78b36aefc2afd0e0fd351ab1d45e5cbf48d9",
+      "result": "mismatch"
+    },
+    {
+      "task": "vev2/Prob063_review2015_shiftcount",
+      "digest": "9cb2f9b22d79301889177042e34f053b42ca8bb5a39292ce504bbb79d0e6e72d",
+      "result": "mismatch"
+    },
+    {
+      "task": "vev2/Prob069_truthtable1",
+      "digest": "24cf318a5cbf8530f0d82096f934b1389c317fc6a8df9c33b129f7e070d5cd3c",
+      "result": "pass"
+    },
+    {
+      "task": "vev2/Prob069_truthtable1",
+      "digest": "af3d5a9370193573577ff3e11d5e0c71233249193a0225802b5b2e87dd89bd0d",
+      "result": "pass"
+    },
+    {
+      "task": "vev2/Prob086_lfsr5",
+      "digest": "2d9a27efd1ce4c50602d7d18297fea6bf97ed86ded6b6417c4fc2ab234222ced",
+      "result": "pass"
+    },
+    {
+      "task": "vev2/Prob089_ece241_2014_q5a",
+      "digest": "6fdbc30d862f5badbf49e787681467ae1a3811844d4d51dca25401e9852c9682",
+      "result": "pass"
+    },
+    {
+      "task": "vev2/Prob099_m2014_q6c",
+      "digest": "4eb33dc36087c227ca9d2b2428d836ddb3b84fb37b5d0ee38c279501b19a25c5",
+      "result": "compile_fail"
+    },
+    {
+      "task": "vev2/Prob104_mt2015_muxdff",
+      "digest": "3b573c2a22d831239b33d050a6e5b80495df3d04e4f90905a6c173cfbaa6a9fa",
+      "result": "mismatch"
+    },
+    {
+      "task": "vev2/Prob113_2012_q1g",
+      "digest": "3626d462cf1d1a2c7ae389b4f8f2d316b37079da1449e0d0408827386aecffa2",
+      "result": "pass"
+    },
+    {
+      "task": "vev2/Prob143_fsm_onehot",
+      "digest": "02045c52ed9d7817da8e68c2db712fa4b0e5ba2bbd2f1df2ffddb1fb865f81bb",
+      "result": "pass"
+    }
+  ]
+}
