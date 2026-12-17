@@ -3,6 +3,7 @@ import os
 import subprocess
 
 import enhanced_import
+import upgrade_machine
 import sampled_reset
 import tri_proof
 import tri_sequence
@@ -10,7 +11,7 @@ import upgrade_prove as p
 import upgrade_obligations as obligations
 from upgrade_specs import ROOT, OLD, pair, base, require, signature, fingerprint, check
 
-EXTRA=['upgrade_routes.py','enhanced_import.py','sampled_reset.py']
+EXTRA=['upgrade_routes.py','enhanced_import.py','sampled_reset.py','upgrade_machine.py']
 
 
 def settings():
@@ -97,7 +98,7 @@ def additions(folder,item,codes,spec,records):
     return [cache.get(code) for code in codes]
 
 
-def one(dest,key,item,ctrl,earlier,b_spec,long,d_spec):
+def one(dest,key,item,ctrl,earlier,b_spec,long,d_spec,sequential):
     codes=p.codes_for(key,item,ctrl)
     result={}
     for a,sig,rows in [('B',b_spec.get('spec'),earlier),
@@ -107,6 +108,7 @@ def one(dest,key,item,ctrl,earlier,b_spec,long,d_spec):
         topdir=OLD/'B/specs' if a=='B' else ROOT/'long'
         spec=checked_definition(topdir/'all'/key/'Spec.lean',sig)
         result[a]=additions(dest/a,item,codes,spec,rows['records'])
+    result.update(upgrade_machine.extra(dest,key,item,codes,sequential))
     return dict(extra=result,files=fingerprint(dest))
 
 
@@ -117,14 +119,15 @@ def load(data):
 def run():
     data=pair.public()
     controls=base.verify(data)
-    _,b,_=p.historical(data,controls)
+    _,b,c=p.historical(data,controls)
     bspec=p.fixed.spec_records('B',data)
     dspec=obligations.load('long',data)
     d=p.check_stage('long',data)
-    p.check_stage('decomp',data)
+    e=p.check_stage('decomp',data)
     dest=ROOT/'routes'
     def job(k):
-        return one(dest/'all'/k,k,data[k],controls[k],b[k],bspec[k],d[k],dspec[k])
+        return one(dest/'all'/k,k,data[k],controls[k],b[k],bspec[k],d[k],dspec[k],
+                   dict(C=c[k],D_state=d[k]['state'],split=e[k]['state']))
     p.u.execute(dest,settings,sorted(data),job,20)
     require(base.verify(data)==controls,'Control changed during import')
 
