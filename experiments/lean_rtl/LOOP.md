@@ -1,4 +1,40 @@
-# Counterexample-guided three-agent loop
+# Formal verification with fixed Verilog and Python agents
+
+## Revised protocol before evaluation
+
+The only experimental change is the **Lean verifier**. Use the same 297 public requirements from VerilogEval V2 (156), RTLLM V2 (33), ChipBench-SC (30) and CVDP cid003 (78). No edits to the two generators, their calls, the simulation protocol or submitted RTL. Output choices must point into the baseline's own frozen candidate list. No model can access benchmark references, tests or verdicts.
+
+```mermaid
+flowchart TD
+  S[Public specification] --> V[Unchanged ChipMATE-V-9B]
+  S --> P[Unchanged ChipMATE-P-9B reference]
+  V --> A[Original V+P simulation and selection]
+  P --> A
+  A --> B[Freeze all original candidates and choices]
+  B --> C[Baseline submission]
+  S --> L[Lean agent formalizes obligations]
+  B --> D[Import original candidates into Lean]
+  L --> F[Prove or find a counterexample]
+  D --> F
+  F -->|Replayed violation| R[Check next existing candidate]
+  R --> F
+  F -->|Certified alternative| G[Select among original candidates]
+  F -->|Inconclusive| K[Keep original choice]
+  C --> Z[Freeze and score all policies together]
+  G --> Z
+  K --> Z
+```
+
+1. **Original V+P.** Reuse the first study's 156 frozen V+P selections, byte for byte, and apply its same three-by-three comparison to the other suites. No new Verilog responses in this comparison. The Python models generate test predictions.
+2. **Original V+P with Lean.** The verifier can only choose among the same three submissions. The incumbent wins in the absence of evidence. Require a concrete, replayed violation of an independently fixed obligation and a proof for a replacement. A port declaration mismatch is a structural violation. Never replace a design for being hard to import. Preserve startup behavior.
+3. **Existing iterative V+P.** As a separate control, call the repository's unchanged Python trajectory routine. It can stop early or run three rounds of three pairs. Reuse identical first responses. Its built-in feedback is exclusively from the unmodified simulation routine. It never receives anything from Lean.
+4. **Existing iterative V+P with Lean.** Apply the same verifier to the already frozen trajectory. No extra model call to V or P is allowed. This measures how candidate diversity limits the verifier.
+
+For diagnosis, score every distinct native candidate in the same black-box batch after freezing all policies. Report the fraction of tasks with at least one passing candidate as a hindsight upper bound only. Split losses into missing correct candidates and selection errors. Report formal coverage separately. This is an exploratory experiment on previously used tasks. The complete VerilogEval study used the NVlabs evaluator, so we retain that evaluator for continuity. Other suites use the existing ChipMATE functional evaluators.
+
+## Superseded pilot, excluded from every comparison below
+
+The following protocol preceded the decision to leave both original agents untouched. The four additional Verilog retries and the proposed feedback to V are **excluded**. They have no effect on task selection, formal feedback, rankings, scores or upper bounds. The pilot was never graded.
 
 ## Decision rules before grading
 
