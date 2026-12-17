@@ -49,6 +49,22 @@ The API baseline rows in Table 1 (GPT/Claude/DeepSeek/CodeV-R1) are **single-pas
 
 ## Lean results
 
+### Formal verification with frozen Verilog and Python agents
+
+ChipMATE-V-9B generates RTL and ChipMATE-P-9B predicts behavior. Only the Lean verifier can change the selection within each pair. The initial comparison uses the same first three designs. The iterative comparison uses all candidates from the original loop of up to three rounds. All percentages are functional pass rates for one frozen submission per task.
+
+| Suite | Initial V+P | Initial + Lean | Iterative V+P | Iterative + Lean |
+|---|---:|---:|---:|---:|
+| VerilogEval V2 | 87.82% | 87.82% | 82.69% | 83.33% |
+| RTLLM V2 | 78.79% | 78.79% | 78.79% | 78.79% |
+| ChipBench-SC | 40.00% | 40.00% | 40.00% | 40.00% |
+| CVDP | 30.77% | 30.77% | 37.18% | 37.18% |
+| Other three suites | 43.97% | 43.97% | 47.52% | 47.52% |
+| All suites | 67.00% | 67.00% | 65.99% | 66.33% |
+
+Lean recovered one VerilogEval task in the iterative comparison. The strongest overall rate here remained **67.00%**. Across the other three suites, the iterative baseline missed ten tasks with a passing alternative. All ten lacked a usable Lean specification. [Selection rules](experiments/lean_rtl/LOOP.md) · [Proof coverage and failure analysis](experiments/lean_rtl/results/lean_select/README.md) · [Chinese report](report.md)
+
+
 ### ChipMATE-V, ChipMATE-P and Lean on VerilogEval V2
 
 ChipMATE-V-9B writes Verilog. ChipMATE-P-9B supplies executable Python predictions. The Lean agent independently formalizes the public description. Lean checks the imported RTL against that specification for every represented binary input and state. We evaluated one frozen submission per policy on each of the 156 NVlabs tasks. All columns use the full suite as their denominator.

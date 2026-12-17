@@ -1,0 +1,31 @@
+{
+  "archived_lean": [
+    "Goedel-Prover-V3",
+    "a3c768ef80fa584bee63777bc68eecaf6c0858ca"
+  ],
+  "benchmark_waveform_compatibility": [],
+  "collector_sha256": "adb7b5f1482d9ca1bd138a327c605ec005c76b7f0f0a8d07764e45a016227816",
+  "controls_sha256": "4c69005b5cf59786b3153d734cf1d535faa198d9a71e6bb94039362b2ca08b26",
+  "csv_sha256": "f4d905c2651af4e69f0f3a4582875820acd29c05ee30976c60914c8ae91f5ba5",
+  "details_sha256": "27f300bddf1aae79d11269ac3572db014ac13d19d09336a69a0fa176eef86b9f",
+  "frozen_sha256": "b0d171ed9f4e5cb1156acbaea2c7ff827878b2342fe622a175fe23e94572c36c",
+  "models": {
+    "P": [
+      "ChipMATE-P-9B",
+      "dc888404ec7f09239cf790576386841af0b972f1"
+    ],
+    "V": [
+      "ChipMATE-V-9B",
+      "3f3b66e96077801d8420058b407bccb6bf522eb8"
+    ]
+  },
+  "new_lean": [
+    "Inkling-2-Mini",
+    "5703cc202c340ac1bfcaa761345d5fd4cfc1d21c"
+  ],
+  "positions": 1701,
+  "scoring_sha256": "615186ad105c4bc7637a37603a00690696129eb321628300d1dc3f519d734627",
+  "simulations": 1097,
+  "specifications_sha256": "33574b092f30d829f63532ea9a8b4726808b5f8bf1366dc117dc6edd0b2f3a83",
+  "verification_sha256": "4664cc3fe77eccbc26896643fb990515a12ce29a877d3ba873b82aa199d6ce36"
+}

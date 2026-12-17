@@ -1,0 +1,559 @@
+{
+  "csv_sha256": "f4d905c2651af4e69f0f3a4582875820acd29c05ee30976c60914c8ae91f5ba5",
+  "native": {
+    "chipbench": {
+      "baseline": 12,
+      "changed": 0,
+      "changes_by_reason": {
+        "abi": 0,
+        "full": 0,
+        "reset": 0
+      },
+      "full_coverage": {
+        "any": {
+          "official_pass": 2,
+          "proved": 2,
+          "tasks": 30
+        },
+        "baseline": {
+          "official_pass": 2,
+          "proved": 2,
+          "tasks": 30
+        },
+        "overlay": {
+          "official_pass": 2,
+          "proved": 2,
+          "tasks": 30
+        }
+      },
+      "gained": 0,
+      "lost": 0,
+      "miss_full_status": {
+        "counterexample": 0,
+        "missing": 0,
+        "no_spec": 5,
+        "proved": 0,
+        "unknown": 0,
+        "unsupported": 0,
+        "untranslated": 0
+      },
+      "misses_with_proved_alternative": 0,
+      "misses_with_proved_passing_alternative": 0,
+      "missing_correct": 13,
+      "oracle": 17,
+      "oracle_ungraded": 0,
+      "overlay": 12,
+      "overlay_misses": 5,
+      "selection_misses": 5,
+      "tasks": 30
+    },
+    "combined": {
+      "baseline": 196,
+      "changed": 3,
+      "changes_by_reason": {
+        "abi": 2,
+        "full": 1,
+        "reset": 0
+      },
+      "full_coverage": {
+        "any": {
+          "official_pass": 69,
+          "proved": 70,
+          "tasks": 297
+        },
+        "baseline": {
+          "official_pass": 66,
+          "proved": 67,
+          "tasks": 297
+        },
+        "overlay": {
+          "official_pass": 67,
+          "proved": 68,
+          "tasks": 297
+        }
+      },
+      "gained": 1,
+      "lost": 0,
+      "miss_full_status": {
+        "counterexample": 4,
+        "missing": 0,
+        "no_spec": 17,
+        "proved": 1,
+        "unknown": 1,
+        "unsupported": 0,
+        "untranslated": 0
+      },
+      "misses_with_proved_alternative": 2,
+      "misses_with_proved_passing_alternative": 1,
+      "missing_correct": 77,
+      "oracle": 219,
+      "oracle_ungraded": 1,
+      "overlay": 197,
+      "overlay_misses": 22,
+      "selection_misses": 23,
+      "tasks": 297
+    },
+    "cvdp": {
+      "baseline": 29,
+      "changed": 2,
+      "changes_by_reason": {
+        "abi": 2,
+        "full": 0,
+        "reset": 0
+      },
+      "full_coverage": {
+        "any": {
+          "official_pass": 7,
+          "proved": 7,
+          "tasks": 78
+        },
+        "baseline": {
+          "official_pass": 6,
+          "proved": 6,
+          "tasks": 78
+        },
+        "overlay": {
+          "official_pass": 6,
+          "proved": 6,
+          "tasks": 78
+        }
+      },
+      "gained": 0,
+      "lost": 0,
+      "miss_full_status": {
+        "counterexample": 0,
+        "missing": 0,
+        "no_spec": 4,
+        "proved": 0,
+        "unknown": 0,
+        "unsupported": 0,
+        "untranslated": 0
+      },
+      "misses_with_proved_alternative": 0,
+      "misses_with_proved_passing_alternative": 0,
+      "missing_correct": 44,
+      "oracle": 33,
+      "oracle_ungraded": 1,
+      "overlay": 29,
+      "overlay_misses": 4,
+      "selection_misses": 4,
+      "tasks": 78
+    },
+    "other141": {
+      "baseline": 67,
+      "changed": 2,
+      "changes_by_reason": {
+        "abi": 2,
+        "full": 0,
+        "reset": 0
+      },
+      "full_coverage": {
+        "any": {
+          "official_pass": 12,
+          "proved": 12,
+          "tasks": 141
+        },
+        "baseline": {
+          "official_pass": 11,
+          "proved": 11,
+          "tasks": 141
+        },
+        "overlay": {
+          "official_pass": 11,
+          "proved": 11,
+          "tasks": 141
+        }
+      },
+      "gained": 0,
+      "lost": 0,
+      "miss_full_status": {
+        "counterexample": 0,
+        "missing": 0,
+        "no_spec": 10,
+        "proved": 0,
+        "unknown": 0,
+        "unsupported": 0,
+        "untranslated": 0
+      },
+      "misses_with_proved_alternative": 0,
+      "misses_with_proved_passing_alternative": 0,
+      "missing_correct": 63,
+      "oracle": 77,
+      "oracle_ungraded": 1,
+      "overlay": 67,
+      "overlay_misses": 10,
+      "selection_misses": 10,
+      "tasks": 141
+    },
+    "rtllm": {
+      "baseline": 26,
+      "changed": 0,
+      "changes_by_reason": {
+        "abi": 0,
+        "full": 0,
+        "reset": 0
+      },
+      "full_coverage": {
+        "any": {
+          "official_pass": 3,
+          "proved": 3,
+          "tasks": 33
+        },
+        "baseline": {
+          "official_pass": 3,
+          "proved": 3,
+          "tasks": 33
+        },
+        "overlay": {
+          "official_pass": 3,
+          "proved": 3,
+          "tasks": 33
+        }
+      },
+      "gained": 0,
+      "lost": 0,
+      "miss_full_status": {
+        "counterexample": 0,
+        "missing": 0,
+        "no_spec": 1,
+        "proved": 0,
+        "unknown": 0,
+        "unsupported": 0,
+        "untranslated": 0
+      },
+      "misses_with_proved_alternative": 0,
+      "misses_with_proved_passing_alternative": 0,
+      "missing_correct": 6,
+      "oracle": 27,
+      "oracle_ungraded": 0,
+      "overlay": 26,
+      "overlay_misses": 1,
+      "selection_misses": 1,
+      "tasks": 33
+    },
+    "vev2": {
+      "baseline": 129,
+      "changed": 1,
+      "changes_by_reason": {
+        "abi": 0,
+        "full": 1,
+        "reset": 0
+      },
+      "full_coverage": {
+        "any": {
+          "official_pass": 57,
+          "proved": 58,
+          "tasks": 156
+        },
+        "baseline": {
+          "official_pass": 55,
+          "proved": 56,
+          "tasks": 156
+        },
+        "overlay": {
+          "official_pass": 56,
+          "proved": 57,
+          "tasks": 156
+        }
+      },
+      "gained": 1,
+      "lost": 0,
+      "miss_full_status": {
+        "counterexample": 4,
+        "missing": 0,
+        "no_spec": 7,
+        "proved": 1,
+        "unknown": 1,
+        "unsupported": 0,
+        "untranslated": 0
+      },
+      "misses_with_proved_alternative": 2,
+      "misses_with_proved_passing_alternative": 1,
+      "missing_correct": 14,
+      "oracle": 142,
+      "oracle_ungraded": 0,
+      "overlay": 130,
+      "overlay_misses": 12,
+      "selection_misses": 13,
+      "tasks": 156
+    }
+  },
+  "primary": {
+    "chipbench": {
+      "baseline": 12,
+      "changed": 0,
+      "changes_by_reason": {
+        "abi": 0,
+        "full": 0,
+        "reset": 0
+      },
+      "full_coverage": {
+        "any": {
+          "official_pass": 2,
+          "proved": 2,
+          "tasks": 30
+        },
+        "baseline": {
+          "official_pass": 2,
+          "proved": 2,
+          "tasks": 30
+        },
+        "overlay": {
+          "official_pass": 2,
+          "proved": 2,
+          "tasks": 30
+        }
+      },
+      "gained": 0,
+      "lost": 0,
+      "miss_full_status": {
+        "counterexample": 0,
+        "missing": 0,
+        "no_spec": 5,
+        "proved": 0,
+        "unknown": 0,
+        "unsupported": 0,
+        "untranslated": 0
+      },
+      "misses_with_proved_alternative": 0,
+      "misses_with_proved_passing_alternative": 0,
+      "missing_correct": 13,
+      "oracle": 17,
+      "oracle_ungraded": 0,
+      "overlay": 12,
+      "overlay_misses": 5,
+      "selection_misses": 5,
+      "tasks": 30
+    },
+    "combined": {
+      "baseline": 199,
+      "changed": 1,
+      "changes_by_reason": {
+        "abi": 1,
+        "full": 0,
+        "reset": 0
+      },
+      "full_coverage": {
+        "any": {
+          "official_pass": 68,
+          "proved": 69,
+          "tasks": 297
+        },
+        "baseline": {
+          "official_pass": 68,
+          "proved": 69,
+          "tasks": 297
+        },
+        "overlay": {
+          "official_pass": 68,
+          "proved": 69,
+          "tasks": 297
+        }
+      },
+      "gained": 0,
+      "lost": 0,
+      "miss_full_status": {
+        "counterexample": 1,
+        "missing": 0,
+        "no_spec": 10,
+        "proved": 1,
+        "unknown": 1,
+        "unsupported": 0,
+        "untranslated": 0
+      },
+      "misses_with_proved_alternative": 1,
+      "misses_with_proved_passing_alternative": 0,
+      "missing_correct": 84,
+      "oracle": 212,
+      "oracle_ungraded": 1,
+      "overlay": 199,
+      "overlay_misses": 13,
+      "selection_misses": 13,
+      "tasks": 297
+    },
+    "cvdp": {
+      "baseline": 24,
+      "changed": 1,
+      "changes_by_reason": {
+        "abi": 1,
+        "full": 0,
+        "reset": 0
+      },
+      "full_coverage": {
+        "any": {
+          "official_pass": 6,
+          "proved": 6,
+          "tasks": 78
+        },
+        "baseline": {
+          "official_pass": 6,
+          "proved": 6,
+          "tasks": 78
+        },
+        "overlay": {
+          "official_pass": 6,
+          "proved": 6,
+          "tasks": 78
+        }
+      },
+      "gained": 0,
+      "lost": 0,
+      "miss_full_status": {
+        "counterexample": 0,
+        "missing": 0,
+        "no_spec": 3,
+        "proved": 0,
+        "unknown": 0,
+        "unsupported": 0,
+        "untranslated": 0
+      },
+      "misses_with_proved_alternative": 0,
+      "misses_with_proved_passing_alternative": 0,
+      "missing_correct": 50,
+      "oracle": 27,
+      "oracle_ungraded": 1,
+      "overlay": 24,
+      "overlay_misses": 3,
+      "selection_misses": 3,
+      "tasks": 78
+    },
+    "other141": {
+      "baseline": 62,
+      "changed": 1,
+      "changes_by_reason": {
+        "abi": 1,
+        "full": 0,
+        "reset": 0
+      },
+      "full_coverage": {
+        "any": {
+          "official_pass": 11,
+          "proved": 11,
+          "tasks": 141
+        },
+        "baseline": {
+          "official_pass": 11,
+          "proved": 11,
+          "tasks": 141
+        },
+        "overlay": {
+          "official_pass": 11,
+          "proved": 11,
+          "tasks": 141
+        }
+      },
+      "gained": 0,
+      "lost": 0,
+      "miss_full_status": {
+        "counterexample": 0,
+        "missing": 0,
+        "no_spec": 8,
+        "proved": 0,
+        "unknown": 0,
+        "unsupported": 0,
+        "untranslated": 0
+      },
+      "misses_with_proved_alternative": 0,
+      "misses_with_proved_passing_alternative": 0,
+      "missing_correct": 70,
+      "oracle": 70,
+      "oracle_ungraded": 1,
+      "overlay": 62,
+      "overlay_misses": 8,
+      "selection_misses": 8,
+      "tasks": 141
+    },
+    "rtllm": {
+      "baseline": 26,
+      "changed": 0,
+      "changes_by_reason": {
+        "abi": 0,
+        "full": 0,
+        "reset": 0
+      },
+      "full_coverage": {
+        "any": {
+          "official_pass": 3,
+          "proved": 3,
+          "tasks": 33
+        },
+        "baseline": {
+          "official_pass": 3,
+          "proved": 3,
+          "tasks": 33
+        },
+        "overlay": {
+          "official_pass": 3,
+          "proved": 3,
+          "tasks": 33
+        }
+      },
+      "gained": 0,
+      "lost": 0,
+      "miss_full_status": {
+        "counterexample": 0,
+        "missing": 0,
+        "no_spec": 0,
+        "proved": 0,
+        "unknown": 0,
+        "unsupported": 0,
+        "untranslated": 0
+      },
+      "misses_with_proved_alternative": 0,
+      "misses_with_proved_passing_alternative": 0,
+      "missing_correct": 7,
+      "oracle": 26,
+      "oracle_ungraded": 0,
+      "overlay": 26,
+      "overlay_misses": 0,
+      "selection_misses": 0,
+      "tasks": 33
+    },
+    "vev2": {
+      "baseline": 137,
+      "changed": 0,
+      "changes_by_reason": {
+        "abi": 0,
+        "full": 0,
+        "reset": 0
+      },
+      "full_coverage": {
+        "any": {
+          "official_pass": 57,
+          "proved": 58,
+          "tasks": 156
+        },
+        "baseline": {
+          "official_pass": 57,
+          "proved": 58,
+          "tasks": 156
+        },
+        "overlay": {
+          "official_pass": 57,
+          "proved": 58,
+          "tasks": 156
+        }
+      },
+      "gained": 0,
+      "lost": 0,
+      "miss_full_status": {
+        "counterexample": 1,
+        "missing": 0,
+        "no_spec": 2,
+        "proved": 1,
+        "unknown": 1,
+        "unsupported": 0,
+        "untranslated": 0
+      },
+      "misses_with_proved_alternative": 1,
+      "misses_with_proved_passing_alternative": 0,
+      "missing_correct": 14,
+      "oracle": 142,
+      "oracle_ungraded": 0,
+      "overlay": 137,
+      "overlay_misses": 5,
+      "selection_misses": 5,
+      "tasks": 156
+    }
+  }
+}
