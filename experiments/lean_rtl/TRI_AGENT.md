@@ -4,21 +4,25 @@ We separate three questions. What does the text require? Does the submitted desi
 
 ```mermaid
 flowchart TD
-    T[Public text and ports] --> V[ChipMATE-V-9B · Verilog]
-    T --> P[ChipMATE-P-9B · Python model]
-    T --> L[Lean prover · Spec.lean]
-    V --> S[Simulation with Python]
+    T[Public description and ports] --> V[ChipMATE-V-9B · native RTL]
+    T --> P[ChipMATE-P-9B · Python models]
+    T --> L[Goedel or Inkling · Spec.lean]
+    V --> S[1 · Rank RTL by Python simulation]
     P --> S
-    V --> C[RTL importer · Circuit.lean]
+    V --> C[LiveHD or Sparkle · Circuit.lean]
     C --> K[Lean checks Proof.lean]
     L --> K
-    S --> R[Rank native RTL candidates]
-    K -->|Proved or unknown| R
-    K -->|Replayed counterexample| A[Revisit the text and replay in Python]
-    A -->|RTL fault| V
-    A -->|Specification fault| L
-    A -->|Unclear| R
-    R --> F[Freeze all submissions and proof status]
+    S --> R[2 · Select a candidate with proof status]
+    K --> R
+    R -->|Proved| F
+    R -->|Replayed counterexample| A[3 · Attribute and try a targeted repair]
+    R -->|Import failed| B[4 · Request portable RTL]
+    A -->|New proof and Python support| F
+    A -->|Unresolved| F
+    B -->|New proof and Python support| F
+    B -->|No change| H
+    R -->|No specification or inconclusive| H[5 · Test Python-led repair on a second trace]
+    H -->|Recheck proof when possible| F[Freeze RTL and its proof status]
     F --> E[Independent black-box scoring]
 ```
 
@@ -73,6 +77,7 @@ For every certified visible-state transition, [tri_sequence.py](tri_sequence.py)
 ## Implementation and replay
 
 - The [input stage](tri_inputs.py) uses the archived 468 Verilog responses after checking their request bodies and collective digest. Python generates three new models per task. The first Lean request sees the public description and interface only. Each Lean model gets up to three chances to produce a typed specification, independently of the other model. We use temperature 1.0 and top-p 0.95. The output limits are 4,096 tokens for Verilog and Python, 8,192 for specifications and 1,024 for a tactic or diagnosis.
+- The [independent input audit](tri_audit_inputs.py) rebuilds the prompts from the public description and port declarations and replays the type checks with the saved responses. It makes no model calls.
 - The [simulation control](tri_vp.py) ranks all nine V/P pairs. The [RTL importer](tri_import.py) tries the [LiveHD adapter](livehd_import/README.md) and then Sparkle. The LiveHD path uses Yosys for parsing and lowering. We do no technology mapping or PPA optimization. We simulate the submitted RTL in isolation. The [proof stage](tri_proof.py) checks exact fixed-width equality. It only accepts a small allowlist of tactics, with a deterministic solver fallback. Lean checks the resulting file and we inspect its axiom dependencies. The trust base of `bv_decide` includes its native certificate checker.
 - [Selection and repair](tri_agent.py) and the [trace fallback](tri_trace.py) run before [freeze](tri_freeze.py). The audit recomputes every control, checks repair and attribution evidence, reimports each selected proved implementation and rechecks the proof with the exact specification. All submissions are frozen together. Identical RTL for the same task gets the same verdict in all arms.
 - Only the [separate grading process](tri_score.py) invokes the [NVlabs evaluator](DUAL_AGENT.md). Neither developer inspection of reference designs nor model access to benchmark tests is needed. The evaluator passes the reference path directly to the simulator. No verdict is available to any generation or selection step. The [exporter](tri_report.py) publishes task IDs, categorical results, counts and digests. Private logs and generated source files stay local.
@@ -85,6 +90,7 @@ python3 -B tri_inputs.py check
 python3 -B tri_import.py
 for role in P I G; do
     python3 -B tri_inputs.py "$role"
+    python3 -B tri_audit_inputs.py "$role"
 done
 for role in I G; do
     python3 -B tri_proof.py "$role"
