@@ -65,3 +65,34 @@ This is an exploratory policy. The decision used coverage and agreement statisti
 In attempt 3 both the Verilog and Lean agents must independently give the same diagnosis, a derivation and an expected value consistent with the witness. At least two executable Python models must agree with that value. For clocked circuits, use only observed transitions with matching prior outputs. Disagreement, missing evidence or an unobserved state leads to abstention. Try at most two revisions of the responsible artifact. An RTL replacement needs a proof, two complete Python matches and a nondecreasing total simulation score. A spec revision must reproduce the independently supported witness value, prove equality to the unchanged RTL and have two complete Python matches. Record its dependency on feedback.
 
 For all attempts, a proof requires a Lean check of the original quantified goal. Agreement among simulations, diagnosis by a model and sampled replay alone cannot establish that claim.
+
+### Sequential certificates
+
+For every certified visible-state transition, [tri_sequence.py](tri_sequence.py) also checks a Lean theorem for every finite list of inputs. Both machines start with the same arbitrary output state. The universal step theorem makes the two update functions equal by function extensionality, so they produce the same list of post-edge values. This adds no new submissions. It says nothing about unrepresented hidden state or the power-on value of physical registers.
+
+## Implementation and replay
+
+- The [input stage](tri_inputs.py) uses the archived 468 Verilog responses after checking their request bodies and collective digest. Python generates three new models per task. The first Lean request sees the public description and interface only. Each Lean model gets up to three chances to produce a typed specification, independently of the other model. We use temperature 1.0 and top-p 0.95. The output limits are 4,096 tokens for Verilog and Python, 8,192 for specifications and 1,024 for a tactic or diagnosis.
+- The [simulation control](tri_vp.py) ranks all nine V/P pairs. The [RTL importer](tri_import.py) tries the [LiveHD adapter](livehd_import/README.md) and then Sparkle. The LiveHD path uses Yosys for parsing and lowering. We do no technology mapping or PPA optimization. We simulate the submitted RTL in isolation. The [proof stage](tri_proof.py) checks exact fixed-width equality. It only accepts a small allowlist of tactics, with a deterministic solver fallback. Lean checks the resulting file and we inspect its axiom dependencies. The trust base of `bv_decide` includes its native certificate checker.
+- [Selection and repair](tri_agent.py) and the [trace fallback](tri_trace.py) run before [freeze](tri_freeze.py). The audit recomputes every control, checks repair and attribution evidence, reimports each selected proved implementation and rechecks the proof with the exact specification. All submissions are frozen together. Identical RTL for the same task gets the same verdict in all arms.
+- Only the [separate grading process](tri_score.py) invokes the [NVlabs evaluator](DUAL_AGENT.md). Neither developer inspection of reference designs nor model access to benchmark tests is needed. The evaluator passes the reference path directly to the simulator. No verdict is available to any generation or selection step. The [exporter](tri_report.py) publishes task IDs, categorical results, counts and digests. Private logs and generated source files stay local.
+
+The experiment uses the [dual-agent toolchain](DUAL_AGENT.md#comparison-and-replication), Lean 4.36.0 and NVlabs VerilogEval revision `c498220d0a52248f8e3fdffe279075215bde2da6`. Exact generation replay requires the private public-input cache, the original V responses with the recorded digest, model endpoints and matching tools. The public CSV can be checked without them. From this directory, use a fresh private run directory and set `V_PORTS`, `P_PORTS`, `L_PORTS` and `I_PORTS` to the respective local endpoints. Use a private key file via `VLLM_KEY_FILE` and a writable temporary directory for simulation.
+
+```bash
+set -e
+python3 -B tri_inputs.py check
+python3 -B tri_import.py
+for role in P I G; do
+    python3 -B tri_inputs.py "$role"
+done
+for role in I G; do
+    python3 -B tri_proof.py "$role"
+    python3 -B tri_agent.py "$role"
+    python3 -B tri_trace.py "$role"
+done
+python3 -B tri_freeze.py freeze
+python3 -B tri_score.py --out runs/tri_ve --dataset "$VE_DATA" --workers 16
+python3 -B tri_report.py
+python3 -B results/tri_ve/scores.py --check
+```
