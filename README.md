@@ -49,9 +49,13 @@ The API baseline rows in Table 1 (GPT/Claude/DeepSeek/CodeV-R1) are **single-pas
 
 ## Lean results
 
+### Lean selection from existing V+P candidates
+
+[Lean arbitration](experiments/lean_rtl/results/arbitration/README.md) improved the original V+P selection from **65.99% to 66.67%** on 297 tasks, with no new Verilog or Python model calls. Keeping previously accepted repairs and applying selection to the remaining tasks reached **67.34%**, one additional pass over the previous loop. The gain came from a public Karnaugh map where the proved RTL disagreed with Python. [Four-suite results and limitations](experiments/lean_rtl/results/arbitration/README.md) · [Task decisions](experiments/lean_rtl/results/arbitration/tasks.csv)
+
 ### Prove the two Lean specifications agree first
 
-[The new loop](experiments/lean_rtl/results/specfirst/README.md) first proves that A and B agree, then checks each imported circuit against A alone. It reached **67.00%**, matching the previous repair loop on every task and gaining three passes over the original V+P control (**65.99%**). The two specifications were provably equivalent on 187 of 297 tasks. [Decisions](experiments/lean_rtl/results/specfirst/tasks.csv)
+[Specification-first repair](experiments/lean_rtl/results/specfirst/README.md) first proves that A and B agree, then checks each imported circuit against A alone. It reached **67.00%**, matching the previous repair loop on every task and gaining three passes over the original V+P control (**65.99%**). The two specifications were provably equivalent on 187 of 297 tasks. [Decisions](experiments/lean_rtl/results/specfirst/tasks.csv)
 
 ### Lean counterexamples and native Verilog repair
 

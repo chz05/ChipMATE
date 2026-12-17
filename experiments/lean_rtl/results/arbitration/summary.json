@@ -1,0 +1,850 @@
+{
+  "vev2": {
+    "n": 156,
+    "any_pool": 142,
+    "baseline": {
+      "passed": 129,
+      "rate": 0.8269230769230769,
+      "gained": [],
+      "lost": [],
+      "vs_previous": {
+        "gained": [],
+        "lost": [
+          "vev2/Prob069_truthtable1"
+        ]
+      },
+      "missed_pool": [
+        "vev2/Prob062_bugs_mux2",
+        "vev2/Prob069_truthtable1",
+        "vev2/Prob078_dualedge",
+        "vev2/Prob086_lfsr5",
+        "vev2/Prob089_ece241_2014_q5a",
+        "vev2/Prob093_ece241_2014_q3",
+        "vev2/Prob104_mt2015_muxdff",
+        "vev2/Prob113_2012_q1g",
+        "vev2/Prob127_lemmings1",
+        "vev2/Prob129_ece241_2013_q8",
+        "vev2/Prob137_fsm_serial",
+        "vev2/Prob153_gshare",
+        "vev2/Prob154_fsm_ps2data"
+      ]
+    },
+    "previous": {
+      "passed": 130,
+      "rate": 0.8333333333333334,
+      "gained": [
+        "vev2/Prob069_truthtable1"
+      ],
+      "lost": [],
+      "vs_previous": {
+        "gained": [],
+        "lost": []
+      },
+      "missed_pool": [
+        "vev2/Prob062_bugs_mux2",
+        "vev2/Prob078_dualedge",
+        "vev2/Prob086_lfsr5",
+        "vev2/Prob089_ece241_2014_q5a",
+        "vev2/Prob093_ece241_2014_q3",
+        "vev2/Prob104_mt2015_muxdff",
+        "vev2/Prob113_2012_q1g",
+        "vev2/Prob127_lemmings1",
+        "vev2/Prob129_ece241_2013_q8",
+        "vev2/Prob137_fsm_serial",
+        "vev2/Prob153_gshare",
+        "vev2/Prob154_fsm_ps2data"
+      ]
+    },
+    "strict": {
+      "passed": 130,
+      "rate": 0.8333333333333334,
+      "gained": [
+        "vev2/Prob069_truthtable1"
+      ],
+      "lost": [],
+      "vs_previous": {
+        "gained": [],
+        "lost": []
+      },
+      "missed_pool": [
+        "vev2/Prob062_bugs_mux2",
+        "vev2/Prob078_dualedge",
+        "vev2/Prob086_lfsr5",
+        "vev2/Prob089_ece241_2014_q5a",
+        "vev2/Prob093_ece241_2014_q3",
+        "vev2/Prob104_mt2015_muxdff",
+        "vev2/Prob113_2012_q1g",
+        "vev2/Prob127_lemmings1",
+        "vev2/Prob129_ece241_2013_q8",
+        "vev2/Prob137_fsm_serial",
+        "vev2/Prob153_gshare",
+        "vev2/Prob154_fsm_ps2data"
+      ],
+      "replaced": 1
+    },
+    "pool": {
+      "passed": 131,
+      "rate": 0.8397435897435898,
+      "gained": [
+        "vev2/Prob069_truthtable1",
+        "vev2/Prob113_2012_q1g"
+      ],
+      "lost": [],
+      "vs_previous": {
+        "gained": [
+          "vev2/Prob113_2012_q1g"
+        ],
+        "lost": []
+      },
+      "missed_pool": [
+        "vev2/Prob062_bugs_mux2",
+        "vev2/Prob078_dualedge",
+        "vev2/Prob086_lfsr5",
+        "vev2/Prob089_ece241_2014_q5a",
+        "vev2/Prob093_ece241_2014_q3",
+        "vev2/Prob104_mt2015_muxdff",
+        "vev2/Prob127_lemmings1",
+        "vev2/Prob129_ece241_2013_q8",
+        "vev2/Prob137_fsm_serial",
+        "vev2/Prob153_gshare",
+        "vev2/Prob154_fsm_ps2data"
+      ],
+      "replaced": 2
+    },
+    "combined": {
+      "passed": 131,
+      "rate": 0.8397435897435898,
+      "gained": [
+        "vev2/Prob069_truthtable1",
+        "vev2/Prob113_2012_q1g"
+      ],
+      "lost": [],
+      "vs_previous": {
+        "gained": [
+          "vev2/Prob113_2012_q1g"
+        ],
+        "lost": []
+      },
+      "missed_pool": [
+        "vev2/Prob062_bugs_mux2",
+        "vev2/Prob078_dualedge",
+        "vev2/Prob086_lfsr5",
+        "vev2/Prob089_ece241_2014_q5a",
+        "vev2/Prob093_ece241_2014_q3",
+        "vev2/Prob104_mt2015_muxdff",
+        "vev2/Prob127_lemmings1",
+        "vev2/Prob129_ece241_2013_q8",
+        "vev2/Prob137_fsm_serial",
+        "vev2/Prob153_gshare",
+        "vev2/Prob154_fsm_ps2data"
+      ],
+      "replaced": 3
+    },
+    "vs_strict": {
+      "gained": [
+        "vev2/Prob113_2012_q1g"
+      ],
+      "lost": []
+    },
+    "recovered_pairs": 5,
+    "initial": {
+      "proved": 128,
+      "missing": 13,
+      "conflict": 14,
+      "unknown": 1
+    },
+    "gate": {
+      "proved": 133,
+      "conflict": 10,
+      "missing": 10,
+      "unknown": 3
+    },
+    "law": {
+      "unknown": 41,
+      "partial": 70,
+      "conflict": 16,
+      "absent": 23,
+      "proved": 6
+    },
+    "law_kind": {
+      "invalid": 31,
+      "semantic_comb": 44,
+      "none": 23,
+      "semantic_step": 14,
+      "semantic_reset": 35,
+      "table": 5,
+      "onehot": 2,
+      "neighbors": 1,
+      "mapping": 1
+    },
+    "reason": {
+      "incumbent_proved": 83,
+      "no_proof": 37,
+      "no_agreement": 23,
+      "property_conflict": 8,
+      "strict": 1,
+      "retained": 3,
+      "complete_law": 1
+    },
+    "slots": 780,
+    "unique": 378,
+    "checked": 282,
+    "proved": 115,
+    "spec_calls": 114,
+    "property_calls": 184,
+    "override": 1
+  },
+  "rtllm": {
+    "n": 33,
+    "any_pool": 27,
+    "baseline": {
+      "passed": 26,
+      "rate": 0.7878787878787878,
+      "gained": [],
+      "lost": [],
+      "vs_previous": {
+        "gained": [],
+        "lost": []
+      },
+      "missed_pool": [
+        "rtllm/alu"
+      ]
+    },
+    "previous": {
+      "passed": 26,
+      "rate": 0.7878787878787878,
+      "gained": [],
+      "lost": [],
+      "vs_previous": {
+        "gained": [],
+        "lost": []
+      },
+      "missed_pool": [
+        "rtllm/alu"
+      ]
+    },
+    "strict": {
+      "passed": 26,
+      "rate": 0.7878787878787878,
+      "gained": [],
+      "lost": [],
+      "vs_previous": {
+        "gained": [],
+        "lost": []
+      },
+      "missed_pool": [
+        "rtllm/alu"
+      ],
+      "replaced": 0
+    },
+    "pool": {
+      "passed": 26,
+      "rate": 0.7878787878787878,
+      "gained": [],
+      "lost": [],
+      "vs_previous": {
+        "gained": [],
+        "lost": []
+      },
+      "missed_pool": [
+        "rtllm/alu"
+      ],
+      "replaced": 0
+    },
+    "combined": {
+      "passed": 26,
+      "rate": 0.7878787878787878,
+      "gained": [],
+      "lost": [],
+      "vs_previous": {
+        "gained": [],
+        "lost": []
+      },
+      "missed_pool": [
+        "rtllm/alu"
+      ],
+      "replaced": 0
+    },
+    "vs_strict": {
+      "gained": [],
+      "lost": []
+    },
+    "recovered_pairs": 3,
+    "initial": {
+      "proved": 16,
+      "missing": 12,
+      "conflict": 4,
+      "unknown": 1
+    },
+    "gate": {
+      "proved": 19,
+      "missing": 9,
+      "conflict": 5
+    },
+    "law": {
+      "partial": 9,
+      "absent": 14,
+      "unknown": 9,
+      "conflict": 1
+    },
+    "law_kind": {
+      "semantic_reset": 9,
+      "none": 14,
+      "semantic_comb": 5,
+      "invalid": 5
+    },
+    "reason": {
+      "incumbent_proved": 10,
+      "no_agreement": 14,
+      "no_proof": 9
+    },
+    "slots": 180,
+    "unique": 122,
+    "checked": 51,
+    "proved": 20,
+    "spec_calls": 74,
+    "property_calls": 29,
+    "override": 0
+  },
+  "chipbench": {
+    "n": 30,
+    "any_pool": 17,
+    "baseline": {
+      "passed": 12,
+      "rate": 0.4,
+      "gained": [],
+      "lost": [],
+      "vs_previous": {
+        "gained": [],
+        "lost": [
+          "chipbench/self_contain_Prob002_extraneous_items_sequence_detect"
+        ]
+      },
+      "missed_pool": [
+        "chipbench/self_contain_Prob016_odd-number_division_with_a_duty_cycle_of_half",
+        "chipbench/self_contain_Prob017_arbitrary_fractional_frequency_division",
+        "chipbench/self_contain_Prob025_pulse_synchronization_circuit",
+        "chipbench/self_contain_Prob030_simple_implementation_RAM",
+        "chipbench/self_contain_Prob034_gaming_machine_billing_program"
+      ]
+    },
+    "previous": {
+      "passed": 13,
+      "rate": 0.43333333333333335,
+      "gained": [
+        "chipbench/self_contain_Prob002_extraneous_items_sequence_detect"
+      ],
+      "lost": [],
+      "vs_previous": {
+        "gained": [],
+        "lost": []
+      },
+      "missed_pool": [
+        "chipbench/self_contain_Prob016_odd-number_division_with_a_duty_cycle_of_half",
+        "chipbench/self_contain_Prob017_arbitrary_fractional_frequency_division",
+        "chipbench/self_contain_Prob025_pulse_synchronization_circuit",
+        "chipbench/self_contain_Prob030_simple_implementation_RAM",
+        "chipbench/self_contain_Prob034_gaming_machine_billing_program"
+      ]
+    },
+    "strict": {
+      "passed": 12,
+      "rate": 0.4,
+      "gained": [],
+      "lost": [],
+      "vs_previous": {
+        "gained": [],
+        "lost": [
+          "chipbench/self_contain_Prob002_extraneous_items_sequence_detect"
+        ]
+      },
+      "missed_pool": [
+        "chipbench/self_contain_Prob016_odd-number_division_with_a_duty_cycle_of_half",
+        "chipbench/self_contain_Prob017_arbitrary_fractional_frequency_division",
+        "chipbench/self_contain_Prob025_pulse_synchronization_circuit",
+        "chipbench/self_contain_Prob030_simple_implementation_RAM",
+        "chipbench/self_contain_Prob034_gaming_machine_billing_program"
+      ],
+      "replaced": 0
+    },
+    "pool": {
+      "passed": 12,
+      "rate": 0.4,
+      "gained": [],
+      "lost": [],
+      "vs_previous": {
+        "gained": [],
+        "lost": [
+          "chipbench/self_contain_Prob002_extraneous_items_sequence_detect"
+        ]
+      },
+      "missed_pool": [
+        "chipbench/self_contain_Prob016_odd-number_division_with_a_duty_cycle_of_half",
+        "chipbench/self_contain_Prob017_arbitrary_fractional_frequency_division",
+        "chipbench/self_contain_Prob025_pulse_synchronization_circuit",
+        "chipbench/self_contain_Prob030_simple_implementation_RAM",
+        "chipbench/self_contain_Prob034_gaming_machine_billing_program"
+      ],
+      "replaced": 0
+    },
+    "combined": {
+      "passed": 13,
+      "rate": 0.43333333333333335,
+      "gained": [
+        "chipbench/self_contain_Prob002_extraneous_items_sequence_detect"
+      ],
+      "lost": [],
+      "vs_previous": {
+        "gained": [],
+        "lost": []
+      },
+      "missed_pool": [
+        "chipbench/self_contain_Prob016_odd-number_division_with_a_duty_cycle_of_half",
+        "chipbench/self_contain_Prob017_arbitrary_fractional_frequency_division",
+        "chipbench/self_contain_Prob025_pulse_synchronization_circuit",
+        "chipbench/self_contain_Prob030_simple_implementation_RAM",
+        "chipbench/self_contain_Prob034_gaming_machine_billing_program"
+      ],
+      "replaced": 1
+    },
+    "vs_strict": {
+      "gained": [],
+      "lost": []
+    },
+    "recovered_pairs": 0,
+    "initial": {
+      "proved": 16,
+      "missing": 7,
+      "conflict": 6,
+      "unknown": 1
+    },
+    "gate": {
+      "proved": 16,
+      "conflict": 9,
+      "missing": 4,
+      "unknown": 1
+    },
+    "law": {
+      "partial": 14,
+      "absent": 14,
+      "conflict": 1,
+      "unknown": 1
+    },
+    "law_kind": {
+      "semantic_comb": 3,
+      "semantic_reset": 13,
+      "none": 14
+    },
+    "reason": {
+      "incumbent_proved": 6,
+      "no_proof": 9,
+      "no_agreement": 14,
+      "retained": 1
+    },
+    "slots": 198,
+    "unique": 142,
+    "checked": 64,
+    "proved": 18,
+    "spec_calls": 65,
+    "property_calls": 18,
+    "override": 0
+  },
+  "cvdp": {
+    "n": 78,
+    "any_pool": 33,
+    "baseline": {
+      "passed": 29,
+      "rate": 0.3717948717948718,
+      "gained": [],
+      "lost": [],
+      "vs_previous": {
+        "gained": [],
+        "lost": [
+          "cvdp/cvdp_copilot_convolutional_encoder_0001"
+        ]
+      },
+      "missed_pool": [
+        "cvdp/cvdp_copilot_cascaded_adder_0001",
+        "cvdp/cvdp_copilot_ethernet_packet_parser_0001",
+        "cvdp/cvdp_copilot_filo_0005",
+        "cvdp/cvdp_copilot_perceptron_0001"
+      ]
+    },
+    "previous": {
+      "passed": 30,
+      "rate": 0.38461538461538464,
+      "gained": [
+        "cvdp/cvdp_copilot_convolutional_encoder_0001"
+      ],
+      "lost": [],
+      "vs_previous": {
+        "gained": [],
+        "lost": []
+      },
+      "missed_pool": [
+        "cvdp/cvdp_copilot_cascaded_adder_0001",
+        "cvdp/cvdp_copilot_ethernet_packet_parser_0001",
+        "cvdp/cvdp_copilot_filo_0005",
+        "cvdp/cvdp_copilot_perceptron_0001"
+      ]
+    },
+    "strict": {
+      "passed": 29,
+      "rate": 0.3717948717948718,
+      "gained": [],
+      "lost": [],
+      "vs_previous": {
+        "gained": [],
+        "lost": [
+          "cvdp/cvdp_copilot_convolutional_encoder_0001"
+        ]
+      },
+      "missed_pool": [
+        "cvdp/cvdp_copilot_cascaded_adder_0001",
+        "cvdp/cvdp_copilot_ethernet_packet_parser_0001",
+        "cvdp/cvdp_copilot_filo_0005",
+        "cvdp/cvdp_copilot_perceptron_0001"
+      ],
+      "replaced": 0
+    },
+    "pool": {
+      "passed": 29,
+      "rate": 0.3717948717948718,
+      "gained": [],
+      "lost": [],
+      "vs_previous": {
+        "gained": [],
+        "lost": [
+          "cvdp/cvdp_copilot_convolutional_encoder_0001"
+        ]
+      },
+      "missed_pool": [
+        "cvdp/cvdp_copilot_cascaded_adder_0001",
+        "cvdp/cvdp_copilot_ethernet_packet_parser_0001",
+        "cvdp/cvdp_copilot_filo_0005",
+        "cvdp/cvdp_copilot_perceptron_0001"
+      ],
+      "replaced": 0
+    },
+    "combined": {
+      "passed": 30,
+      "rate": 0.38461538461538464,
+      "gained": [
+        "cvdp/cvdp_copilot_convolutional_encoder_0001"
+      ],
+      "lost": [],
+      "vs_previous": {
+        "gained": [],
+        "lost": []
+      },
+      "missed_pool": [
+        "cvdp/cvdp_copilot_cascaded_adder_0001",
+        "cvdp/cvdp_copilot_ethernet_packet_parser_0001",
+        "cvdp/cvdp_copilot_filo_0005",
+        "cvdp/cvdp_copilot_perceptron_0001"
+      ],
+      "replaced": 2
+    },
+    "vs_strict": {
+      "gained": [],
+      "lost": []
+    },
+    "recovered_pairs": 0,
+    "initial": {
+      "missing": 40,
+      "proved": 27,
+      "conflict": 6,
+      "unknown": 5
+    },
+    "gate": {
+      "missing": 30,
+      "conflict": 19,
+      "proved": 27,
+      "unknown": 2
+    },
+    "law": {
+      "absent": 51,
+      "partial": 15,
+      "unknown": 9,
+      "conflict": 3
+    },
+    "law_kind": {
+      "none": 51,
+      "semantic_reset": 12,
+      "invalid": 9,
+      "semantic_comb": 5,
+      "semantic_step": 1
+    },
+    "reason": {
+      "no_agreement": 51,
+      "incumbent_proved": 13,
+      "no_proof": 11,
+      "property_conflict": 2,
+      "retained": 1
+    },
+    "slots": 543,
+    "unique": 455,
+    "checked": 109,
+    "proved": 30,
+    "spec_calls": 268,
+    "property_calls": 39,
+    "override": 0
+  },
+  "all": {
+    "n": 297,
+    "any_pool": 219,
+    "baseline": {
+      "passed": 196,
+      "rate": 0.6599326599326599,
+      "gained": [],
+      "lost": [],
+      "vs_previous": {
+        "gained": [],
+        "lost": [
+          "chipbench/self_contain_Prob002_extraneous_items_sequence_detect",
+          "cvdp/cvdp_copilot_convolutional_encoder_0001",
+          "vev2/Prob069_truthtable1"
+        ]
+      },
+      "missed_pool": [
+        "chipbench/self_contain_Prob016_odd-number_division_with_a_duty_cycle_of_half",
+        "chipbench/self_contain_Prob017_arbitrary_fractional_frequency_division",
+        "chipbench/self_contain_Prob025_pulse_synchronization_circuit",
+        "chipbench/self_contain_Prob030_simple_implementation_RAM",
+        "chipbench/self_contain_Prob034_gaming_machine_billing_program",
+        "cvdp/cvdp_copilot_cascaded_adder_0001",
+        "cvdp/cvdp_copilot_ethernet_packet_parser_0001",
+        "cvdp/cvdp_copilot_filo_0005",
+        "cvdp/cvdp_copilot_perceptron_0001",
+        "rtllm/alu",
+        "vev2/Prob062_bugs_mux2",
+        "vev2/Prob069_truthtable1",
+        "vev2/Prob078_dualedge",
+        "vev2/Prob086_lfsr5",
+        "vev2/Prob089_ece241_2014_q5a",
+        "vev2/Prob093_ece241_2014_q3",
+        "vev2/Prob104_mt2015_muxdff",
+        "vev2/Prob113_2012_q1g",
+        "vev2/Prob127_lemmings1",
+        "vev2/Prob129_ece241_2013_q8",
+        "vev2/Prob137_fsm_serial",
+        "vev2/Prob153_gshare",
+        "vev2/Prob154_fsm_ps2data"
+      ]
+    },
+    "previous": {
+      "passed": 199,
+      "rate": 0.67003367003367,
+      "gained": [
+        "chipbench/self_contain_Prob002_extraneous_items_sequence_detect",
+        "cvdp/cvdp_copilot_convolutional_encoder_0001",
+        "vev2/Prob069_truthtable1"
+      ],
+      "lost": [],
+      "vs_previous": {
+        "gained": [],
+        "lost": []
+      },
+      "missed_pool": [
+        "chipbench/self_contain_Prob016_odd-number_division_with_a_duty_cycle_of_half",
+        "chipbench/self_contain_Prob017_arbitrary_fractional_frequency_division",
+        "chipbench/self_contain_Prob025_pulse_synchronization_circuit",
+        "chipbench/self_contain_Prob030_simple_implementation_RAM",
+        "chipbench/self_contain_Prob034_gaming_machine_billing_program",
+        "cvdp/cvdp_copilot_cascaded_adder_0001",
+        "cvdp/cvdp_copilot_ethernet_packet_parser_0001",
+        "cvdp/cvdp_copilot_filo_0005",
+        "cvdp/cvdp_copilot_perceptron_0001",
+        "rtllm/alu",
+        "vev2/Prob062_bugs_mux2",
+        "vev2/Prob078_dualedge",
+        "vev2/Prob086_lfsr5",
+        "vev2/Prob089_ece241_2014_q5a",
+        "vev2/Prob093_ece241_2014_q3",
+        "vev2/Prob104_mt2015_muxdff",
+        "vev2/Prob113_2012_q1g",
+        "vev2/Prob127_lemmings1",
+        "vev2/Prob129_ece241_2013_q8",
+        "vev2/Prob137_fsm_serial",
+        "vev2/Prob153_gshare",
+        "vev2/Prob154_fsm_ps2data"
+      ]
+    },
+    "strict": {
+      "passed": 197,
+      "rate": 0.6632996632996633,
+      "gained": [
+        "vev2/Prob069_truthtable1"
+      ],
+      "lost": [],
+      "vs_previous": {
+        "gained": [],
+        "lost": [
+          "chipbench/self_contain_Prob002_extraneous_items_sequence_detect",
+          "cvdp/cvdp_copilot_convolutional_encoder_0001"
+        ]
+      },
+      "missed_pool": [
+        "chipbench/self_contain_Prob016_odd-number_division_with_a_duty_cycle_of_half",
+        "chipbench/self_contain_Prob017_arbitrary_fractional_frequency_division",
+        "chipbench/self_contain_Prob025_pulse_synchronization_circuit",
+        "chipbench/self_contain_Prob030_simple_implementation_RAM",
+        "chipbench/self_contain_Prob034_gaming_machine_billing_program",
+        "cvdp/cvdp_copilot_cascaded_adder_0001",
+        "cvdp/cvdp_copilot_ethernet_packet_parser_0001",
+        "cvdp/cvdp_copilot_filo_0005",
+        "cvdp/cvdp_copilot_perceptron_0001",
+        "rtllm/alu",
+        "vev2/Prob062_bugs_mux2",
+        "vev2/Prob078_dualedge",
+        "vev2/Prob086_lfsr5",
+        "vev2/Prob089_ece241_2014_q5a",
+        "vev2/Prob093_ece241_2014_q3",
+        "vev2/Prob104_mt2015_muxdff",
+        "vev2/Prob113_2012_q1g",
+        "vev2/Prob127_lemmings1",
+        "vev2/Prob129_ece241_2013_q8",
+        "vev2/Prob137_fsm_serial",
+        "vev2/Prob153_gshare",
+        "vev2/Prob154_fsm_ps2data"
+      ],
+      "replaced": 1
+    },
+    "pool": {
+      "passed": 198,
+      "rate": 0.6666666666666666,
+      "gained": [
+        "vev2/Prob069_truthtable1",
+        "vev2/Prob113_2012_q1g"
+      ],
+      "lost": [],
+      "vs_previous": {
+        "gained": [
+          "vev2/Prob113_2012_q1g"
+        ],
+        "lost": [
+          "chipbench/self_contain_Prob002_extraneous_items_sequence_detect",
+          "cvdp/cvdp_copilot_convolutional_encoder_0001"
+        ]
+      },
+      "missed_pool": [
+        "chipbench/self_contain_Prob016_odd-number_division_with_a_duty_cycle_of_half",
+        "chipbench/self_contain_Prob017_arbitrary_fractional_frequency_division",
+        "chipbench/self_contain_Prob025_pulse_synchronization_circuit",
+        "chipbench/self_contain_Prob030_simple_implementation_RAM",
+        "chipbench/self_contain_Prob034_gaming_machine_billing_program",
+        "cvdp/cvdp_copilot_cascaded_adder_0001",
+        "cvdp/cvdp_copilot_ethernet_packet_parser_0001",
+        "cvdp/cvdp_copilot_filo_0005",
+        "cvdp/cvdp_copilot_perceptron_0001",
+        "rtllm/alu",
+        "vev2/Prob062_bugs_mux2",
+        "vev2/Prob078_dualedge",
+        "vev2/Prob086_lfsr5",
+        "vev2/Prob089_ece241_2014_q5a",
+        "vev2/Prob093_ece241_2014_q3",
+        "vev2/Prob104_mt2015_muxdff",
+        "vev2/Prob127_lemmings1",
+        "vev2/Prob129_ece241_2013_q8",
+        "vev2/Prob137_fsm_serial",
+        "vev2/Prob153_gshare",
+        "vev2/Prob154_fsm_ps2data"
+      ],
+      "replaced": 2
+    },
+    "combined": {
+      "passed": 200,
+      "rate": 0.6734006734006734,
+      "gained": [
+        "chipbench/self_contain_Prob002_extraneous_items_sequence_detect",
+        "cvdp/cvdp_copilot_convolutional_encoder_0001",
+        "vev2/Prob069_truthtable1",
+        "vev2/Prob113_2012_q1g"
+      ],
+      "lost": [],
+      "vs_previous": {
+        "gained": [
+          "vev2/Prob113_2012_q1g"
+        ],
+        "lost": []
+      },
+      "missed_pool": [
+        "chipbench/self_contain_Prob016_odd-number_division_with_a_duty_cycle_of_half",
+        "chipbench/self_contain_Prob017_arbitrary_fractional_frequency_division",
+        "chipbench/self_contain_Prob025_pulse_synchronization_circuit",
+        "chipbench/self_contain_Prob030_simple_implementation_RAM",
+        "chipbench/self_contain_Prob034_gaming_machine_billing_program",
+        "cvdp/cvdp_copilot_cascaded_adder_0001",
+        "cvdp/cvdp_copilot_ethernet_packet_parser_0001",
+        "cvdp/cvdp_copilot_filo_0005",
+        "cvdp/cvdp_copilot_perceptron_0001",
+        "rtllm/alu",
+        "vev2/Prob062_bugs_mux2",
+        "vev2/Prob078_dualedge",
+        "vev2/Prob086_lfsr5",
+        "vev2/Prob089_ece241_2014_q5a",
+        "vev2/Prob093_ece241_2014_q3",
+        "vev2/Prob104_mt2015_muxdff",
+        "vev2/Prob127_lemmings1",
+        "vev2/Prob129_ece241_2013_q8",
+        "vev2/Prob137_fsm_serial",
+        "vev2/Prob153_gshare",
+        "vev2/Prob154_fsm_ps2data"
+      ],
+      "replaced": 6
+    },
+    "vs_strict": {
+      "gained": [
+        "vev2/Prob113_2012_q1g"
+      ],
+      "lost": []
+    },
+    "recovered_pairs": 8,
+    "initial": {
+      "proved": 187,
+      "missing": 72,
+      "conflict": 30,
+      "unknown": 8
+    },
+    "gate": {
+      "proved": 195,
+      "conflict": 43,
+      "missing": 53,
+      "unknown": 6
+    },
+    "law": {
+      "partial": 108,
+      "absent": 102,
+      "conflict": 21,
+      "unknown": 60,
+      "proved": 6
+    },
+    "law_kind": {
+      "semantic_comb": 57,
+      "semantic_reset": 69,
+      "none": 102,
+      "invalid": 45,
+      "semantic_step": 15,
+      "table": 5,
+      "onehot": 2,
+      "neighbors": 1,
+      "mapping": 1
+    },
+    "reason": {
+      "incumbent_proved": 112,
+      "no_proof": 66,
+      "no_agreement": 102,
+      "retained": 5,
+      "property_conflict": 10,
+      "strict": 1,
+      "complete_law": 1
+    },
+    "slots": 1701,
+    "unique": 1097,
+    "checked": 506,
+    "proved": 183,
+    "spec_calls": 521,
+    "property_calls": 270,
+    "override": 1
+  }
+}

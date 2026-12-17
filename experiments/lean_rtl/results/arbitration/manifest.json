@@ -1,0 +1,24 @@
+{
+  "audit": "f400602f8b89cae3ea4c99f6831cadc1edce527073b0ff1e3ac9e83ac1160219",
+  "csv": "3eaa8fd769510a06b8cf6ec211d060fa4e3852b30abd7b6b906e57be2120574b",
+  "exporter": "e81f570a69d0248045b6b7d29900e70a86323b630c2f55a46c43c4a06ad779f0",
+  "frozen": "97aaa38a447bc830a7969ecc07af341f621350409a334f0f99ef2e787a5dc415",
+  "pool_csv": "f4d905c2651af4e69f0f3a4582875820acd29c05ee30976c60914c8ae91f5ba5",
+  "pool_frozen": "b0d171ed9f4e5cb1156acbaea2c7ff827878b2342fe622a175fe23e94572c36c",
+  "previous_csv": "6293ed76a5ced65c5295ee4663a2c2a4d44496c3568352fff3ec4c13f0e89a0f",
+  "previous_manifest": "f264413f695b77dcf50e16fd1fe8a10c5ecdf1663c1a32c8ae6ac3f3a3eaa332",
+  "protocol": "f8882c06cb3b2db9097f38d98dc28c8d1970e97b1d3dc945718b7aa53a0fa50a",
+  "scores": "c2bc93336f571b741b3d3a2f9cc210f93e3ef5daffdf401604610ca271e032d0",
+  "scripts": {
+    "arbitration_evidence.py": "e99c96947989158dea9fbc0e01ac8659481774bc4da4b6a1917a6fd0e8aa8f8c",
+    "arbitration_laws.py": "257d0bf94dd67e2be16e8535bb42b0bb7f9b7f93623f47ac8a8b925c46a7f6c9",
+    "arbitration_properties.py": "c52c3507de6de701d83461ab075e8422be49d69e0c056fc2ad67c58e672b703e",
+    "arbitration_run.py": "ecfa7ed2fb5191272379e6c8638eef65b7b2a2e1701c1a7ed81d802a507e91b6",
+    "arbitration_score.py": "255f56fc1366d669de411b7304e45423632b73c63a26464f7c45c8246b6260ed",
+    "arbitration_select.py": "08162927b885655462c40878d84c4cc6f694e86dba09e9ed2cd36a9e77ffb095",
+    "arbitration_specs.py": "c1440a270a9d0a38e5dd4c864398955b8c13dc9355e81c10728da52910791b53",
+    "examples_export.py": "2c9cea26e75aa3ed955d708682f29f335bb97fc1026bf2a12e30101ecda108c2",
+    "results/arbitration/scores.py": "5900cf4dcbfaaacba2df2f96b2fcc4300e16c1e0acd8ada2d088386bee069532"
+  },
+  "simulations": 0
+}
