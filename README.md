@@ -51,6 +51,8 @@ The API baseline rows in Table 1 (GPT/Claude/DeepSeek/CodeV-R1) are **single-pas
 
 ### Lean counterexamples and native Verilog repair
 
+The [latest repair loop](experiments/lean_rtl/results/guarded_cegis/README.md) reached **66.67%** with the original Python agreement check and **67.00%** with an exception for counterexamples where Python and both Lean specifications agree. That is two and three additional passes over V+P, respectively, with no losses on these 297 development tasks. All gains came from rechecking earlier candidates. [Task decisions](experiments/lean_rtl/results/guarded_cegis/tasks.csv)
+
 With ChipMATE-V-9B, ChipMATE-P-9B and Inkling-2-Mini, allowing 3, 5 or 10 repairs yielded **65.99%** on 297 tasks, tied with the original iterative V+P control. A separate post-hoc state relation proof raised the rate to **66.33%**, a one-task difference. [Loop](experiments/lean_rtl/CEGIS.md) · [Four-suite comparison](experiments/lean_rtl/results/cegis/README.md) · [Diagnosis of all 297 tasks (中文)](experiments/lean_rtl/CEGIS_DIAGNOSIS.md) · [Conversion and proof failures](experiments/lean_rtl/RTL_TO_LEAN_FAILURES.md) · [Lean example](experiments/lean_rtl/CounterexampleDemo.lean)
 
 ### Extending Lean verification on fixed RTL

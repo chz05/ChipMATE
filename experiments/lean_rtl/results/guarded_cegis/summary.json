@@ -1,0 +1,177 @@
+{
+  "vev2": {
+    "baseline": {
+      "n": 156,
+      "passed": 129,
+      "rate": 0.8269230769230769,
+      "gained": [],
+      "lost": []
+    },
+    "previous": {
+      "n": 156,
+      "passed": 129,
+      "rate": 0.8269230769230769,
+      "gained": [
+        "vev2/Prob069_truthtable1"
+      ],
+      "lost": [
+        "vev2/Prob106_always_nolatches"
+      ]
+    },
+    "strict": {
+      "n": 156,
+      "passed": 130,
+      "rate": 0.8333333333333334,
+      "gained": [
+        "vev2/Prob069_truthtable1"
+      ],
+      "lost": []
+    },
+    "witness": {
+      "n": 156,
+      "passed": 130,
+      "rate": 0.8333333333333334,
+      "gained": [
+        "vev2/Prob069_truthtable1"
+      ],
+      "lost": []
+    }
+  },
+  "rtllm": {
+    "baseline": {
+      "n": 33,
+      "passed": 26,
+      "rate": 0.7878787878787878,
+      "gained": [],
+      "lost": []
+    },
+    "previous": {
+      "n": 33,
+      "passed": 26,
+      "rate": 0.7878787878787878,
+      "gained": [],
+      "lost": []
+    },
+    "strict": {
+      "n": 33,
+      "passed": 26,
+      "rate": 0.7878787878787878,
+      "gained": [],
+      "lost": []
+    },
+    "witness": {
+      "n": 33,
+      "passed": 26,
+      "rate": 0.7878787878787878,
+      "gained": [],
+      "lost": []
+    }
+  },
+  "chipbench": {
+    "baseline": {
+      "n": 30,
+      "passed": 12,
+      "rate": 0.4,
+      "gained": [],
+      "lost": []
+    },
+    "previous": {
+      "n": 30,
+      "passed": 12,
+      "rate": 0.4,
+      "gained": [],
+      "lost": []
+    },
+    "strict": {
+      "n": 30,
+      "passed": 13,
+      "rate": 0.43333333333333335,
+      "gained": [
+        "chipbench/self_contain_Prob002_extraneous_items_sequence_detect"
+      ],
+      "lost": []
+    },
+    "witness": {
+      "n": 30,
+      "passed": 13,
+      "rate": 0.43333333333333335,
+      "gained": [
+        "chipbench/self_contain_Prob002_extraneous_items_sequence_detect"
+      ],
+      "lost": []
+    }
+  },
+  "cvdp": {
+    "baseline": {
+      "n": 78,
+      "passed": 29,
+      "rate": 0.3717948717948718,
+      "gained": [],
+      "lost": []
+    },
+    "previous": {
+      "n": 78,
+      "passed": 29,
+      "rate": 0.3717948717948718,
+      "gained": [],
+      "lost": []
+    },
+    "strict": {
+      "n": 78,
+      "passed": 29,
+      "rate": 0.3717948717948718,
+      "gained": [],
+      "lost": []
+    },
+    "witness": {
+      "n": 78,
+      "passed": 30,
+      "rate": 0.38461538461538464,
+      "gained": [
+        "cvdp/cvdp_copilot_convolutional_encoder_0001"
+      ],
+      "lost": []
+    }
+  },
+  "all": {
+    "baseline": {
+      "n": 297,
+      "passed": 196,
+      "rate": 0.6599326599326599,
+      "gained": [],
+      "lost": []
+    },
+    "previous": {
+      "n": 297,
+      "passed": 196,
+      "rate": 0.6599326599326599,
+      "gained": [
+        "vev2/Prob069_truthtable1"
+      ],
+      "lost": [
+        "vev2/Prob106_always_nolatches"
+      ]
+    },
+    "strict": {
+      "n": 297,
+      "passed": 198,
+      "rate": 0.6666666666666666,
+      "gained": [
+        "chipbench/self_contain_Prob002_extraneous_items_sequence_detect",
+        "vev2/Prob069_truthtable1"
+      ],
+      "lost": []
+    },
+    "witness": {
+      "n": 297,
+      "passed": 199,
+      "rate": 0.67003367003367,
+      "gained": [
+        "chipbench/self_contain_Prob002_extraneous_items_sequence_detect",
+        "cvdp/cvdp_copilot_convolutional_encoder_0001",
+        "vev2/Prob069_truthtable1"
+      ],
+      "lost": []
+    }
+  }
+}

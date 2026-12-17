@@ -1,0 +1,44 @@
+{
+  "audit": "aaca144bd2e17845199a605ad75bdb598403ccba442a86d3ffba5b2ac4421fce",
+  "csv": "c335d63a63ba31d2911a6bd69fbacd813b79155a328a1c2e70ae9f522cd8863b",
+  "frozen": "e0d706adf721dd44599760f96e8578e581cf829ba544b143be070185c4dba06c",
+  "generation": {
+    "chat": {
+      "status": {
+        "context": 2,
+        "invalid": 1,
+        "limit": 77,
+        "typed": 14,
+        "unsupported": 16
+      },
+      "tokens": 733084
+    },
+    "direct": {
+      "status": {
+        "context": 2,
+        "invalid": 86,
+        "limit": 1,
+        "typed": 9,
+        "unsupported": 12
+      },
+      "tokens": 51626
+    },
+    "verilog": {
+      "requests": 41,
+      "tokens": 29758
+    }
+  },
+  "previous": "6404436ca6a20c7d38c7faf0da34e7b7d4fb0b4436afa3c38b4067059052f83c",
+  "protocol": "d66d11a9a924b1d83ef62135602b8ab15b78ddd92636bb437d69cc1878d85d9d",
+  "scores": "348b8be14845580c17821c622b21a1282783ee67571296524c4667177eb92f8b",
+  "settings": "f85c8648f542e8f9a7882edc2588d6a21b05e341e5bbaa89518a1998e6279509",
+  "sources": {
+    "guarded_direct.py": "a36cef5fae525b2db96d0c20430f9f12fbd03675e3dd9bad0994be8f80f5cea6",
+    "guarded_loop.py": "e3cc2b52689c057e83521f53bc2b15b6897abc5512f543ad8b0dd7dc52120f4a",
+    "guarded_run.py": "668272a1057b74266a870b79b3e88e012497cf5292137acd86fdf06635f8acba",
+    "guarded_score.py": "d4613b016b23f37f054da6c8d2dcec867ad6650596255c408fa0f17e14fb6f19",
+    "guarded_specs.py": "30928776f46b5765c5705411655aa115f599b7249c100f30f12e9deb51767d46",
+    "results/guarded_cegis/export.py": "fa932799060b473434c53d9ace1e5102c6772fe9ddbe0bb243e3f62158a77192",
+    "results/guarded_cegis/scores.py": "d598c752476c21d8f48565322373b32460502110cf6af86fad6ef994f8b694e1"
+  }
+}
