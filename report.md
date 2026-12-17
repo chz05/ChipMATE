@@ -129,3 +129,9 @@ Goedel-Prover-V3 继续写 Lean 行为模型。每轮 3 对候选，用 1,000 �
 **建议先保留首版候选。** 只有可复现反例且双方同意归因时才修复。未完成证明单独标记，继续送评。若仅将本次未证明题回退到首版，按已冻结的黑盒结果计算，综合仍为 85.26%，没有新增通过题。下一步应让数学性质和测试向量能区分不同实现，并支持隐藏状态。
 
 [流程、限制与复跑方式](experiments/lean_rtl/DUAL_AGENT.md) · [逐题结果](experiments/lean_rtl/results/dual_ve/tasks.csv) · [汇总](experiments/lean_rtl/results/dual_ve/summary.json)
+
+## 10. 用 Inkling-2-Mini 替换 Goedel
+
+固定 ChipMATE-V-9B 的首轮 Verilog 候选，让 Inkling 写 Lean 行为模型，按第 8 节的流程重新交叉检查和修复。四套综合为 **66.67%**，Goedel 为 **67.34%**。Inkling 在 RTLLM 和 VerilogEval 上更高，在 ChipBench-SC 和 CVDP 上更低。合计仅差两题，一轮实验很难分出优劣。
+
+**输出预算值得优先测试。** 在相同的首轮请求中，Inkling 有 40.85% 的回答触及 4,096 token 上限，Goedel 为 23.01%。单独在 CVDP 上把 Inkling 上限提到 8,192 后，首次生成的 Lean 程序能执行的比例从 29.49% 升到 52.56%。这组对照只测了 Lean 能否运行，尚未验证最终 Verilog 通过率是否提高。[分套结果和复核方法](experiments/lean_rtl/results/inkling_pair/README.md)

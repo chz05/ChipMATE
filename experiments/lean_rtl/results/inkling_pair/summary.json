@@ -1,0 +1,124 @@
+{
+  "first_round_sha256": "f474e967c12161c90d479eaac2a421e687d25db2bc2bb56de3ec474bdcaa39db",
+  "counts": {
+    "goedel_length": 205,
+    "goedel_empty": 0,
+    "goedel_fallback": 20,
+    "inkling_length": 364,
+    "inkling_empty": 348,
+    "inkling_fallback": 91
+  },
+  "baseline_sha256": "08e9aec095341ea81eefa41a3eb8aea4490eff4d90319a9aa6177905b4fdce1a",
+  "tasks_sha256": "e107d079b7f6ba22b2429859cf6d411099f208623da0820baa4f9fdf034a879e",
+  "results": {
+    "vev2": {
+      "tasks": 156,
+      "rates": {
+        "first": "87.18%",
+        "goedel": "85.90%",
+        "inkling": "86.54%"
+      },
+      "gained_vs_goedel": 3,
+      "lost_vs_goedel": 2,
+      "paired_p": 1.0,
+      "outcomes": {
+        "pass": 135,
+        "mismatch": 18,
+        "compile_fail": 3
+      },
+      "pairs": 738,
+      "agreements": 118,
+      "passed_with_agreement": 116
+    },
+    "rtllm": {
+      "tasks": 33,
+      "rates": {
+        "first": "66.67%",
+        "goedel": "66.67%",
+        "inkling": "72.73%"
+      },
+      "gained_vs_goedel": 2,
+      "lost_vs_goedel": 0,
+      "paired_p": 0.5,
+      "outcomes": {
+        "pass": 24,
+        "mismatch": 7,
+        "compile_fail": 2
+      },
+      "pairs": 213,
+      "agreements": 14,
+      "passed_with_agreement": 12
+    },
+    "chipbench": {
+      "tasks": 30,
+      "rates": {
+        "first": "46.67%",
+        "goedel": "53.33%",
+        "inkling": "43.33%"
+      },
+      "gained_vs_goedel": 1,
+      "lost_vs_goedel": 4,
+      "paired_p": 0.375,
+      "outcomes": {
+        "pass": 13,
+        "mismatch": 16,
+        "compile_fail": 1
+      },
+      "pairs": 213,
+      "agreements": 11,
+      "passed_with_agreement": 10
+    },
+    "cvdp": {
+      "tasks": 78,
+      "rates": {
+        "first": "25.64%",
+        "goedel": "35.90%",
+        "inkling": "33.33%"
+      },
+      "gained_vs_goedel": 3,
+      "lost_vs_goedel": 5,
+      "paired_p": 0.7265625,
+      "outcomes": {
+        "timeout": 3,
+        "compile_fail": 15,
+        "pass": 26,
+        "mismatch": 32,
+        "tb_incompat": 2
+      },
+      "pairs": 570,
+      "agreements": 25,
+      "passed_with_agreement": 22
+    },
+    "combined": {
+      "tasks": 297,
+      "rates": {
+        "first": "64.65%",
+        "goedel": "67.34%",
+        "inkling": "66.67%"
+      },
+      "gained_vs_goedel": 9,
+      "lost_vs_goedel": 11,
+      "paired_p": 0.8238029479980469,
+      "outcomes": {
+        "pass": 198,
+        "mismatch": 73,
+        "compile_fail": 21,
+        "timeout": 3,
+        "tb_incompat": 2
+      },
+      "pairs": 1734,
+      "agreements": 168,
+      "passed_with_agreement": 160
+    }
+  },
+  "cvdp_limit": {
+    "sha256": "bbae3a09e489b0574a1287b8913b2c947d655ce309c104f1a46d08c717e37edf",
+    "tasks": 78,
+    "length_4096": 53,
+    "empty_4096": 52,
+    "runnable_4096": 23,
+    "length_8192": 37,
+    "empty_8192": 35,
+    "runnable_8192": 41
+  }
+}
