@@ -1,0 +1,204 @@
+{
+  "vev2": {
+    "tasks": 156,
+    "passed": {
+      "baseline": 129,
+      "pool": 131,
+      "witness": 132,
+      "relaxed": 132,
+      "combined": 131,
+      "new": 132,
+      "wide": 132,
+      "first": 132
+    },
+    "pool_delta": {
+      "gained": [
+        "vev2/Prob089_ece241_2014_q5a"
+      ],
+      "lost": []
+    },
+    "combined_delta": {
+      "gained": [
+        "vev2/Prob089_ece241_2014_q5a"
+      ],
+      "lost": []
+    },
+    "new_vs_vp": {
+      "gained": [
+        "vev2/Prob069_truthtable1",
+        "vev2/Prob089_ece241_2014_q5a",
+        "vev2/Prob113_2012_q1g"
+      ],
+      "lost": []
+    },
+    "relaxed_delta": {
+      "gained": [],
+      "lost": []
+    },
+    "first_delta": {
+      "gained": [],
+      "lost": []
+    }
+  },
+  "rtllm": {
+    "tasks": 33,
+    "passed": {
+      "baseline": 26,
+      "pool": 26,
+      "witness": 26,
+      "relaxed": 26,
+      "combined": 26,
+      "new": 26,
+      "wide": 26,
+      "first": 26
+    },
+    "pool_delta": {
+      "gained": [],
+      "lost": []
+    },
+    "combined_delta": {
+      "gained": [],
+      "lost": []
+    },
+    "new_vs_vp": {
+      "gained": [],
+      "lost": []
+    },
+    "relaxed_delta": {
+      "gained": [],
+      "lost": []
+    },
+    "first_delta": {
+      "gained": [],
+      "lost": []
+    }
+  },
+  "chipbench": {
+    "tasks": 30,
+    "passed": {
+      "baseline": 12,
+      "pool": 12,
+      "witness": 13,
+      "relaxed": 13,
+      "combined": 13,
+      "new": 14,
+      "wide": 14,
+      "first": 13
+    },
+    "pool_delta": {
+      "gained": [
+        "chipbench/self_contain_Prob034_gaming_machine_billing_program"
+      ],
+      "lost": []
+    },
+    "combined_delta": {
+      "gained": [
+        "chipbench/self_contain_Prob034_gaming_machine_billing_program"
+      ],
+      "lost": []
+    },
+    "new_vs_vp": {
+      "gained": [
+        "chipbench/self_contain_Prob002_extraneous_items_sequence_detect",
+        "chipbench/self_contain_Prob034_gaming_machine_billing_program"
+      ],
+      "lost": []
+    },
+    "relaxed_delta": {
+      "gained": [],
+      "lost": []
+    },
+    "first_delta": {
+      "gained": [],
+      "lost": []
+    }
+  },
+  "cvdp": {
+    "tasks": 78,
+    "passed": {
+      "baseline": 29,
+      "pool": 29,
+      "witness": 29,
+      "relaxed": 29,
+      "combined": 30,
+      "new": 30,
+      "wide": 30,
+      "first": 29
+    },
+    "pool_delta": {
+      "gained": [],
+      "lost": []
+    },
+    "combined_delta": {
+      "gained": [],
+      "lost": []
+    },
+    "new_vs_vp": {
+      "gained": [
+        "cvdp/cvdp_copilot_convolutional_encoder_0001"
+      ],
+      "lost": []
+    },
+    "relaxed_delta": {
+      "gained": [],
+      "lost": []
+    },
+    "first_delta": {
+      "gained": [],
+      "lost": []
+    }
+  },
+  "all": {
+    "tasks": 297,
+    "passed": {
+      "baseline": 196,
+      "pool": 198,
+      "witness": 200,
+      "relaxed": 200,
+      "combined": 200,
+      "new": 202,
+      "wide": 202,
+      "first": 200
+    },
+    "pool_delta": {
+      "gained": [
+        "chipbench/self_contain_Prob034_gaming_machine_billing_program",
+        "vev2/Prob089_ece241_2014_q5a"
+      ],
+      "lost": []
+    },
+    "combined_delta": {
+      "gained": [
+        "chipbench/self_contain_Prob034_gaming_machine_billing_program",
+        "vev2/Prob089_ece241_2014_q5a"
+      ],
+      "lost": []
+    },
+    "new_vs_vp": {
+      "gained": [
+        "chipbench/self_contain_Prob002_extraneous_items_sequence_detect",
+        "chipbench/self_contain_Prob034_gaming_machine_billing_program",
+        "cvdp/cvdp_copilot_convolutional_encoder_0001",
+        "vev2/Prob069_truthtable1",
+        "vev2/Prob089_ece241_2014_q5a",
+        "vev2/Prob113_2012_q1g"
+      ],
+      "lost": []
+    },
+    "relaxed_delta": {
+      "gained": [],
+      "lost": []
+    },
+    "first_delta": {
+      "gained": [],
+      "lost": []
+    },
+    "changes": {
+      "trace": 2,
+      "none": 2,
+      "comb": 2,
+      "step": 1
+    },
+    "ranking_changes": 0
+  }
+}

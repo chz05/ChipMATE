@@ -49,6 +49,10 @@ The API baseline rows in Table 1 (GPT/Claude/DeepSeek/CodeV-R1) are **single-pas
 
 ## Lean results
 
+### Lean counterexamples can override Python disagreement
+
+[Counterexample and proof selection](experiments/lean_rtl/results/proof_priority/README.md) reached **67.34%** on the original V+P pool and **68.01%** with earlier repairs retained. On the same 297 development tasks, both comparisons gained two passes over the previous arbitration rule and lost none. Python ranks proved alternatives. A lower Python match rate no longer blocks a candidate that corrects a reproduced counterexample and passes full Lean verification. [Frozen choices](experiments/lean_rtl/results/proof_priority/choices.csv)
+
 ### Lean selection from existing V+P candidates
 
 [Lean arbitration](experiments/lean_rtl/results/arbitration/README.md) improved the original V+P selection from **65.99% to 66.67%** on 297 tasks, with no new Verilog or Python model calls. Keeping previously accepted repairs and applying selection to the remaining tasks reached **67.34%**, one additional pass over the previous loop. The gain came from a public Karnaugh map where the proved RTL disagreed with Python. [Four-suite results and limitations](experiments/lean_rtl/results/arbitration/README.md) · [Task decisions](experiments/lean_rtl/results/arbitration/tasks.csv)
