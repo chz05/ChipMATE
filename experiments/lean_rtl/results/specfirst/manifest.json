@@ -1,0 +1,19 @@
+{
+  "audit": "d2f07a628b68ce3ffeb1090733378b0e6485f67f327b370c0b8505207b65c3d6",
+  "csv": "6293ed76a5ced65c5295ee4663a2c2a4d44496c3568352fff3ec4c13f0e89a0f",
+  "frozen": "b0253651998f4b6e971b0039dadd08e791af9dcc604acf8b7b2752280b8d0872",
+  "previous": "c335d63a63ba31d2911a6bd69fbacd813b79155a328a1c2e70ae9f522cd8863b",
+  "protocol": "a4456a27ba803f0df6630070350c71d63e6342cd51926195f79ca32d3881b5aa",
+  "scores": "fb509e918f4199f42664a2799fe42050e68b270d3b9eacf47c0f1ac4afa7fe56",
+  "settings": "9c32131825347d7d6bfee12c470f96eff0d7e10e1c2d642a4ebaecf4dd996b69",
+  "sources": {
+    "results/specfirst/export.py": "9ba5c6102475e90bafbb695fd5bc8f0c8a2f208d6c2623de6b51f34a26d5baa9",
+    "results/specfirst/scores.py": "a13c693342d4f76e2ccdc940d01ed8a71b29c39ea0a7db44fb216d71ce0fba02",
+    "specfirst_equiv.py": "ed51d4240abd883183ec85ff3367c83bf49e00d2769cfa9332ddb64f65d86278",
+    "specfirst_inventory.py": "b7a148ff1af3044ad5b00a7482819e8b157a087a36c56ec24029e1d5998aecc5",
+    "specfirst_loop.py": "8a55c1c919782b25407a4e11bddc0f7b346457b757ce4f5570989e3a48d8e257",
+    "specfirst_run.py": "130277f35970ac7390df2444d3b0099b780c266c2411366db8e81c1b2fd30943",
+    "specfirst_score.py": "c1fcbce75658f84db29bd0471e08c8b39f0383708f480ec83d765c83f188b2c8",
+    "specfirst_specs.py": "d038077bed13dca6e887a184916a4bcb52e586d89ae1bc659aa58a6edc254afd"
+  }
+}

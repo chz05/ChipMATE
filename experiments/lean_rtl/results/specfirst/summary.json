@@ -1,0 +1,240 @@
+{
+  "vev2": {
+    "n": 156,
+    "baseline": {
+      "passed": 129,
+      "rate": 0.8269230769230769,
+      "gained": [],
+      "lost": []
+    },
+    "previous": {
+      "passed": 130,
+      "rate": 0.8333333333333334,
+      "gained": [
+        "vev2/Prob069_truthtable1"
+      ],
+      "lost": []
+    },
+    "final": {
+      "passed": 130,
+      "rate": 0.8333333333333334,
+      "gained": [
+        "vev2/Prob069_truthtable1"
+      ],
+      "lost": []
+    },
+    "vs_previous": {
+      "gained": [],
+      "lost": []
+    },
+    "initial": {
+      "proved": 124,
+      "missing": 21,
+      "conflict": 10,
+      "unknown": 1
+    },
+    "gate": {
+      "proved": 128,
+      "missing": 13,
+      "conflict": 14,
+      "unknown": 1
+    },
+    "conflicts_resolved": [
+      "vev2/Prob117_circuit9"
+    ],
+    "spec_calls": 71,
+    "attempts": 19,
+    "replaced": 2
+  },
+  "rtllm": {
+    "n": 33,
+    "baseline": {
+      "passed": 26,
+      "rate": 0.7878787878787878,
+      "gained": [],
+      "lost": []
+    },
+    "previous": {
+      "passed": 26,
+      "rate": 0.7878787878787878,
+      "gained": [],
+      "lost": []
+    },
+    "final": {
+      "passed": 26,
+      "rate": 0.7878787878787878,
+      "gained": [],
+      "lost": []
+    },
+    "vs_previous": {
+      "gained": [],
+      "lost": []
+    },
+    "initial": {
+      "proved": 15,
+      "missing": 13,
+      "conflict": 4,
+      "unknown": 1
+    },
+    "gate": {
+      "proved": 16,
+      "missing": 12,
+      "conflict": 4,
+      "unknown": 1
+    },
+    "conflicts_resolved": [
+      "rtllm/instr_reg"
+    ],
+    "spec_calls": 35,
+    "attempts": 3,
+    "replaced": 0
+  },
+  "chipbench": {
+    "n": 30,
+    "baseline": {
+      "passed": 12,
+      "rate": 0.4,
+      "gained": [],
+      "lost": []
+    },
+    "previous": {
+      "passed": 13,
+      "rate": 0.43333333333333335,
+      "gained": [
+        "chipbench/self_contain_Prob002_extraneous_items_sequence_detect"
+      ],
+      "lost": []
+    },
+    "final": {
+      "passed": 13,
+      "rate": 0.43333333333333335,
+      "gained": [
+        "chipbench/self_contain_Prob002_extraneous_items_sequence_detect"
+      ],
+      "lost": []
+    },
+    "vs_previous": {
+      "gained": [],
+      "lost": []
+    },
+    "initial": {
+      "proved": 14,
+      "missing": 11,
+      "unknown": 1,
+      "conflict": 4
+    },
+    "gate": {
+      "proved": 16,
+      "missing": 7,
+      "conflict": 6,
+      "unknown": 1
+    },
+    "conflicts_resolved": [
+      "chipbench/self_contain_Prob028_up_and_down_counter"
+    ],
+    "spec_calls": 34,
+    "attempts": 9,
+    "replaced": 1
+  },
+  "cvdp": {
+    "n": 78,
+    "baseline": {
+      "passed": 29,
+      "rate": 0.3717948717948718,
+      "gained": [],
+      "lost": []
+    },
+    "previous": {
+      "passed": 30,
+      "rate": 0.38461538461538464,
+      "gained": [
+        "cvdp/cvdp_copilot_convolutional_encoder_0001"
+      ],
+      "lost": []
+    },
+    "final": {
+      "passed": 30,
+      "rate": 0.38461538461538464,
+      "gained": [
+        "cvdp/cvdp_copilot_convolutional_encoder_0001"
+      ],
+      "lost": []
+    },
+    "vs_previous": {
+      "gained": [],
+      "lost": []
+    },
+    "initial": {
+      "missing": 45,
+      "proved": 24,
+      "unknown": 5,
+      "conflict": 4
+    },
+    "gate": {
+      "missing": 40,
+      "proved": 27,
+      "conflict": 6,
+      "unknown": 5
+    },
+    "conflicts_resolved": [
+      "cvdp/cvdp_copilot_digital_dice_roller_0001"
+    ],
+    "spec_calls": 102,
+    "attempts": 0,
+    "replaced": 2
+  },
+  "all": {
+    "n": 297,
+    "baseline": {
+      "passed": 196,
+      "rate": 0.6599326599326599,
+      "gained": [],
+      "lost": []
+    },
+    "previous": {
+      "passed": 199,
+      "rate": 0.67003367003367,
+      "gained": [
+        "chipbench/self_contain_Prob002_extraneous_items_sequence_detect",
+        "cvdp/cvdp_copilot_convolutional_encoder_0001",
+        "vev2/Prob069_truthtable1"
+      ],
+      "lost": []
+    },
+    "final": {
+      "passed": 199,
+      "rate": 0.67003367003367,
+      "gained": [
+        "chipbench/self_contain_Prob002_extraneous_items_sequence_detect",
+        "cvdp/cvdp_copilot_convolutional_encoder_0001",
+        "vev2/Prob069_truthtable1"
+      ],
+      "lost": []
+    },
+    "vs_previous": {
+      "gained": [],
+      "lost": []
+    },
+    "initial": {
+      "proved": 177,
+      "missing": 90,
+      "unknown": 8,
+      "conflict": 22
+    },
+    "gate": {
+      "proved": 187,
+      "missing": 72,
+      "conflict": 30,
+      "unknown": 8
+    },
+    "conflicts_resolved": [
+      "chipbench/self_contain_Prob028_up_and_down_counter",
+      "cvdp/cvdp_copilot_digital_dice_roller_0001",
+      "rtllm/instr_reg",
+      "vev2/Prob117_circuit9"
+    ],
+    "spec_calls": 242,
+    "attempts": 31,
+    "replaced": 5
+  }
+}

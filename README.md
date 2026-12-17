@@ -49,9 +49,13 @@ The API baseline rows in Table 1 (GPT/Claude/DeepSeek/CodeV-R1) are **single-pas
 
 ## Lean results
 
+### Prove the two Lean specifications agree first
+
+[The new loop](experiments/lean_rtl/results/specfirst/README.md) first proves that A and B agree, then checks each imported circuit against A alone. It reached **67.00%**, matching the previous repair loop on every task and gaining three passes over the original V+P control (**65.99%**). The two specifications were provably equivalent on 187 of 297 tasks. [Decisions](experiments/lean_rtl/results/specfirst/tasks.csv)
+
 ### Lean counterexamples and native Verilog repair
 
-The [latest repair loop](experiments/lean_rtl/results/guarded_cegis/README.md) reached **66.67%** with the original Python agreement check and **67.00%** with an exception for counterexamples where Python and both Lean specifications agree. That is two and three additional passes over V+P, respectively, with no losses on these 297 development tasks. All gains came from rechecking earlier candidates. [Task decisions](experiments/lean_rtl/results/guarded_cegis/tasks.csv)
+The [previous repair loop](experiments/lean_rtl/results/guarded_cegis/README.md) reached **66.67%** with the original Python agreement check and **67.00%** with an exception for counterexamples where Python and both Lean specifications agree. That is two and three additional passes over V+P, respectively, with no losses on these 297 development tasks. All gains came from rechecking earlier candidates. [Task decisions](experiments/lean_rtl/results/guarded_cegis/tasks.csv)
 
 With ChipMATE-V-9B, ChipMATE-P-9B and Inkling-2-Mini, allowing 3, 5 or 10 repairs yielded **65.99%** on 297 tasks, tied with the original iterative V+P control. A separate post-hoc state relation proof raised the rate to **66.33%**, a one-task difference. [Loop](experiments/lean_rtl/CEGIS.md) · [Four-suite comparison](experiments/lean_rtl/results/cegis/README.md) · [Diagnosis of all 297 tasks (中文)](experiments/lean_rtl/CEGIS_DIAGNOSIS.md) · [Conversion and proof failures](experiments/lean_rtl/RTL_TO_LEAN_FAILURES.md) · [Lean example](experiments/lean_rtl/CounterexampleDemo.lean)
 
