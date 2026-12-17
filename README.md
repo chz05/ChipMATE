@@ -49,6 +49,10 @@ The API baseline rows in Table 1 (GPT/Claude/DeepSeek/CodeV-R1) are **single-pas
 
 ## Lean results
 
+### Proof priority and fresh Verilog repairs
+
+[Two follow-up tests](experiments/lean_rtl/results/arb_fresh/README.md) both matched guarded arbitration at **68.69%**. Two fully proved alternatives replaced already passing originals. Across 11 tasks, 100 new ChipMATE-V-9B requests yielded four complete proofs. All four withheld designs failed independent grading. Six of the 11 original designs already passed, including a divider whose two generated specifications both returned zero for every input.
+
 ### Arbitration with archived repairs
 
 [Rechecking earlier RTL repairs](experiments/lean_rtl/results/arb_replay/README.md) recovered two VerilogEval tasks. The previous combined system passed **68.01%**. Accepting any replayed counterexample with a complete proof passed **68.35%**. An exploratory rule that requires stronger evidence for a supplied register state reached **68.69%**. Both gains came from archived repairs. Reranking the original V+P pool alone stayed at **67.34%**. The other three suites did not improve over the previous combined system.

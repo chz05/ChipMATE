@@ -1,0 +1,38 @@
+{
+  "choices": "046d2c77589ffb18b88272d0a71c94ab3a21574768351fe8ae07706065bac4a9",
+  "continuation": "5f93267f77222e5b8edf1952970e87630c2b70047c5d52b2fb9b4c6d7ea4b38f",
+  "grader": "d161e2ef834ea49237788816b447312aa3051cd942bf44749841eb590b929d76",
+  "protocol": "adb464bbc97b0e15eb7c882705467ad850f5b76094a9be5713a5358bfedaabed",
+  "grades": [
+    {
+      "task": "cvdp/cvdp_copilot_serial_in_parallel_out_0004",
+      "digest": "e8c28cabec46c53cf937b90cc42038f6e37f68f0695a3548895fceae6d1d4460",
+      "result": "pass"
+    },
+    {
+      "task": "vev2/Prob063_review2015_shiftcount",
+      "digest": "91371d36d3aa71422b399ebc12587d5b1fa2d90f9eb74b990b4a2ec441796efe",
+      "result": "mismatch"
+    },
+    {
+      "task": "vev2/Prob104_mt2015_muxdff",
+      "digest": "0b33dbe06b7de59e912f0d53de494b9f7643d1e3852603bdce2165d3926b9109",
+      "result": "mismatch"
+    },
+    {
+      "task": "vev2/Prob104_mt2015_muxdff",
+      "digest": "adf38969f5deb2c59721e620f5d4c3d58ea6dcc4e1a0f70811ab27046d878038",
+      "result": "mismatch"
+    },
+    {
+      "task": "vev2/Prob104_mt2015_muxdff",
+      "digest": "b4bf201779ee69c097660bfe75e5a50e5f5b9a90d3fd73c7848e72b4a6b718e1",
+      "result": "mismatch"
+    },
+    {
+      "task": "vev2/Prob117_circuit9",
+      "digest": "40bdb9efb149c6f92b3072de401ff4a206e045e82795bda2e0d6debce407fd78",
+      "result": "pass"
+    }
+  ]
+}

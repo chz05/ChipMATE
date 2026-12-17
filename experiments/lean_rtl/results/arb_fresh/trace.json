@@ -1,0 +1,382 @@
+{
+  "config": {
+    "parent": "046d2c77589ffb18b88272d0a71c94ab3a21574768351fe8ae07706065bac4a9",
+    "script": "e72dbda4223eaad03fcc065a4652132507d496a5b554d4ec8554797690fc36bc",
+    "seed": 2455,
+    "attempts": 5
+  },
+  "tasks": {
+    "chipbench/self_contain_Prob007_data_accumulation_output": [
+      {
+        "digest": "9ca7f82e3c2966f1159b21ce7cf4b88687b6e8f61afd0132abb681e3fb7ac311",
+        "tokens": 750,
+        "finish": "stop",
+        "accepted": false,
+        "status": "counterexample",
+        "method": null
+      },
+      {
+        "digest": "5c1378fa9386c14330666f546a5dccab1bb52512c7a22dadffa9c94abec99163",
+        "tokens": 1076,
+        "finish": "stop",
+        "accepted": false,
+        "status": "counterexample",
+        "method": null
+      },
+      {
+        "digest": "30a545d750c0ba4c8f040aa2877e31c74fb32ca1e6b71bea3b87f3ab9c7ca38f",
+        "tokens": 368,
+        "finish": "stop",
+        "accepted": false,
+        "status": "counterexample",
+        "method": null
+      },
+      {
+        "digest": "30a545d750c0ba4c8f040aa2877e31c74fb32ca1e6b71bea3b87f3ab9c7ca38f",
+        "tokens": 363,
+        "finish": "stop",
+        "accepted": false,
+        "status": "repeat"
+      },
+      {
+        "digest": "1eaf69a6a08431db1c3b7dcb509abd8710fe8364dd9d99135570ccc5c5593d59",
+        "tokens": 698,
+        "finish": "stop",
+        "accepted": false,
+        "status": "counterexample",
+        "method": null
+      }
+    ],
+    "chipbench/self_contain_Prob009_non-integer_data_width_conversion_8to12": [
+      {
+        "digest": "8f13c01452646f0b3a4065a3781225cb30edf3e101d99acfe999774dc5ed40ad",
+        "tokens": 1859,
+        "finish": "stop",
+        "accepted": false,
+        "status": "counterexample",
+        "method": null
+      },
+      {
+        "digest": "cecf83267a579742628d8a9aceaaec0558403316f1ccb5c52ecece85f6dd2946",
+        "tokens": 836,
+        "finish": "stop",
+        "accepted": false,
+        "status": "counterexample",
+        "method": null
+      },
+      {
+        "digest": "aa340baa448667a44380b83fd4f152364180c1d869c6cf48b197379526d6fa59",
+        "tokens": 445,
+        "finish": "stop",
+        "accepted": false,
+        "status": "counterexample",
+        "method": null
+      },
+      {
+        "digest": "7b44b5434e5a317e554e51fbd1ec27a0da533eff06ce8b2a4f695301c7b8078d",
+        "tokens": 464,
+        "finish": "stop",
+        "accepted": false,
+        "status": "counterexample",
+        "method": null
+      },
+      {
+        "digest": "2702eb0d60fff4ccc6f23bcb51102e8962f3c8ee7a66249aefa3146083c3887c",
+        "tokens": 864,
+        "finish": "stop",
+        "accepted": false,
+        "status": "counterexample",
+        "method": null
+      }
+    ],
+    "chipbench/self_contain_Prob028_up_and_down_counter": [
+      {
+        "digest": "9477f1af40254365475cbd3ce853bceb10cbb8965071962e805e644f6d4c7986",
+        "tokens": 804,
+        "finish": "stop",
+        "accepted": false,
+        "status": "repeat"
+      },
+      {
+        "digest": "508e938af65a427880925a92b9721588a03668013140967f3f8a64d9da2ca4f0",
+        "tokens": 194,
+        "finish": "stop",
+        "accepted": false,
+        "status": "counterexample",
+        "method": null
+      },
+      {
+        "digest": "ccbfe480357ea9ea2d2160919632e64b81f97c94c55e403ceabd20dbfeb7168f",
+        "tokens": 192,
+        "finish": "stop",
+        "accepted": false,
+        "status": "counterexample",
+        "method": null
+      },
+      {
+        "digest": "76463147e9f08c6baa8315974466e8af077cbb8187eae5ba2eb03b632a206c67",
+        "tokens": 222,
+        "finish": "stop",
+        "accepted": false,
+        "status": "unsupported",
+        "method": null
+      },
+      {
+        "digest": "1710a6d1495089dd7dad0cc63e8e710751e13ba4948f5e762182e529e14e80d9",
+        "tokens": 454,
+        "finish": "stop",
+        "accepted": false,
+        "status": "counterexample",
+        "method": null
+      }
+    ],
+    "rtllm/div_16bit": [
+      {
+        "digest": "1d8ea825cdd2adc779d38f3f08e97f071b975563d750f0ee0dd4b28107464562",
+        "tokens": 425,
+        "finish": "stop",
+        "accepted": false,
+        "status": "counterexample",
+        "method": null
+      },
+      {
+        "digest": "efa0f45af83f0d58fbf10a6b6389bd462ad86b81ea18b92b6845556c0a0cfdcb",
+        "tokens": 294,
+        "finish": "stop",
+        "accepted": false,
+        "status": "counterexample",
+        "method": null
+      },
+      {
+        "digest": "d4c846ac65810e8cd3b29c8eb5aa0aa1bcabfeaf5e7c0c53c2ad548fca3bce9f",
+        "tokens": 226,
+        "finish": "stop",
+        "accepted": false,
+        "status": "counterexample",
+        "method": null
+      },
+      {
+        "digest": "0dc1f12505bfaa994fcaf8cc13f972960329749a8687e3b11cf98a06a89b1a96",
+        "tokens": 275,
+        "finish": "stop",
+        "accepted": false,
+        "status": "counterexample",
+        "method": null
+      },
+      {
+        "digest": "d9982de5373957c95cd2cd12fc42785996395ddffdc7ea8027f176a440baf3c0",
+        "tokens": 1081,
+        "finish": "stop",
+        "accepted": false,
+        "status": "unknown",
+        "method": null
+      }
+    ],
+    "rtllm/instr_reg": [
+      {
+        "digest": "5e4ef4bab1337b1932f18534a60e7b960e1758ba7ab668d6bdd26ff5415235be",
+        "tokens": 1300,
+        "finish": "stop",
+        "accepted": false,
+        "status": "counterexample",
+        "method": null
+      },
+      {
+        "digest": "a1326d937a8f2a6c5ad88469fd37a66cf63b172d6e40237dbd640ca676233f5d",
+        "tokens": 287,
+        "finish": "stop",
+        "accepted": false,
+        "status": "counterexample",
+        "method": null
+      },
+      {
+        "digest": "122c28378786516edbf9d72b3798b3a37f5ee422f2f013d7fcbff830178487e8",
+        "tokens": 291,
+        "finish": "stop",
+        "accepted": false,
+        "status": "counterexample",
+        "method": null
+      },
+      {
+        "digest": "47cfe4f21063fd839506012e52cbdb4ce73cf78380cabc5d5113d5e18bcfad76",
+        "tokens": 792,
+        "finish": "stop",
+        "accepted": false,
+        "status": "counterexample",
+        "method": null
+      },
+      {
+        "digest": "a1326d937a8f2a6c5ad88469fd37a66cf63b172d6e40237dbd640ca676233f5d",
+        "tokens": 619,
+        "finish": "stop",
+        "accepted": false,
+        "status": "repeat"
+      }
+    ],
+    "vev2/Prob060_m2014_q4k": [
+      {
+        "digest": "e31459a86a3663dff4a91f5982c4b0cd1390b3351457a92d70db839e24a18b6d",
+        "tokens": 141,
+        "finish": "stop",
+        "accepted": false,
+        "status": "repeat"
+      },
+      {
+        "digest": "239c102655d500e8b39c7c7fe590d302c156d53c53d6c9c9688deeca8773ef39",
+        "tokens": 107,
+        "finish": "stop",
+        "accepted": false,
+        "status": "unknown",
+        "method": null
+      },
+      {
+        "digest": "85d574b6d6f64eaa9846f9d4cb2407c08f2f109345891ffb3846bdaaa9c1fd30",
+        "tokens": 679,
+        "finish": "stop",
+        "accepted": false,
+        "status": "counterexample",
+        "method": null
+      },
+      {
+        "digest": "c009d02c5dda097b473a90548293feb2ca8f287328c0ca3961635ff1622cb69e",
+        "tokens": 111,
+        "finish": "stop",
+        "accepted": false,
+        "status": "counterexample",
+        "method": null
+      },
+      {
+        "digest": "450ddb9742f2fe35c900df5d72869ea4be5fcc6c0d14757e4da43b389c6a2539",
+        "tokens": 538,
+        "finish": "stop",
+        "accepted": false,
+        "status": "unknown",
+        "method": null
+      }
+    ],
+    "vev2/Prob092_gatesv100": [
+      {
+        "digest": "48c22220bde79dba98190f9e57c06fa0c84bf62a64ddf102c89b5044f11b3e0f",
+        "tokens": 662,
+        "finish": "stop",
+        "accepted": false,
+        "status": "counterexample",
+        "method": null
+      },
+      {
+        "digest": "587ed1a7c47d18506f2c01f8ee7a5c6a5b0a48667baac57224dfc528690f1a4e",
+        "tokens": 766,
+        "finish": "stop",
+        "accepted": false,
+        "status": "counterexample",
+        "method": null
+      },
+      {
+        "digest": "4eaaccd0213a2bdbb806a609343b1fa536846e89752d586e75ad5f3708a38933",
+        "tokens": 1369,
+        "finish": "stop",
+        "accepted": false,
+        "status": "counterexample",
+        "method": null
+      },
+      {
+        "digest": "1c029068c352a64c18fd18f0a1cf0bbe9ef9f3984f1e8a3e43d6932c99508a0f",
+        "tokens": 136,
+        "finish": "stop",
+        "accepted": false,
+        "status": "counterexample",
+        "method": null
+      },
+      {
+        "digest": "570c069d49e0f215d361281001a9d5ed68be63ed8d21ec476eed920954e3ed10",
+        "tokens": 985,
+        "finish": "stop",
+        "accepted": false,
+        "status": "counterexample",
+        "method": null
+      }
+    ],
+    "vev2/Prob105_rotate100": [
+      {
+        "digest": "dfc2c2ff697d14427dfff526fb90de43c4ec6b73401a1391f0646a7804d4ffee",
+        "tokens": 867,
+        "finish": "stop",
+        "accepted": false,
+        "status": "repeat"
+      },
+      {
+        "digest": "9af4b0e6448534b7096c9218f52ee607a592c5637974d9f2869c84b17032deeb",
+        "tokens": 303,
+        "finish": "stop",
+        "accepted": false,
+        "status": "counterexample",
+        "method": null
+      },
+      {
+        "digest": "ee05de165aeb72007e6f241a02ed9fcd669335990c17d3de1b4bafa3e2673910",
+        "tokens": 864,
+        "finish": "stop",
+        "accepted": false,
+        "status": "counterexample",
+        "method": null
+      },
+      {
+        "digest": "ee05de165aeb72007e6f241a02ed9fcd669335990c17d3de1b4bafa3e2673910",
+        "tokens": 1105,
+        "finish": "stop",
+        "accepted": false,
+        "status": "repeat"
+      },
+      {
+        "digest": "6455fd57457b5672eaa63c04a3e5b2ee24849fc86a7f7ef8d8a291bf1a7b893d",
+        "tokens": 360,
+        "finish": "stop",
+        "accepted": false,
+        "status": "counterexample",
+        "method": null
+      }
+    ],
+    "vev2/Prob135_m2014_q6b": [
+      {
+        "digest": "72bf123ac1e24daa30aa3d3094ce33bceae9f0e4b362efd0c7c2785d9bf0408f",
+        "tokens": 565,
+        "finish": "stop",
+        "accepted": false,
+        "status": "unknown",
+        "method": null
+      },
+      {
+        "digest": "9d6104e42fd2a47e6739f0964f749f006e829a2a9fdd8552b3f03300c27235f2",
+        "tokens": 127,
+        "finish": "stop",
+        "accepted": false,
+        "status": "unsupported",
+        "method": null
+      },
+      {
+        "digest": "ff5c6e3bdb8c62ae867feb48120eb1e04b6d948d41bbe62ceca1069d946ae147",
+        "tokens": 156,
+        "finish": "stop",
+        "accepted": false,
+        "status": "counterexample",
+        "method": null
+      },
+      {
+        "digest": "ff5c6e3bdb8c62ae867feb48120eb1e04b6d948d41bbe62ceca1069d946ae147",
+        "tokens": 156,
+        "finish": "stop",
+        "accepted": false,
+        "status": "repeat"
+      },
+      {
+        "digest": "63a6292be542b43b5bfc06e0e851121c8a8bd73f40e305d6863e477067049c8a",
+        "tokens": 1171,
+        "finish": "stop",
+        "accepted": false,
+        "status": "counterexample",
+        "method": null
+      }
+    ]
+  },
+  "frozen": "2265f1f02bbf77f2319129f45448ff6958f70339016de6e1397fed03b02419ae"
+}

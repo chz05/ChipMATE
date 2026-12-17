@@ -1,0 +1,250 @@
+{
+  "passed": {
+    "vev2": {
+      "baseline": 129,
+      "control": 134,
+      "promotion": 134,
+      "fresh1": 134,
+      "fresh3": 134,
+      "fresh5": 134,
+      "combined5": 134,
+      "fresh10": 134,
+      "combined10": 134
+    },
+    "rtllm": {
+      "baseline": 26,
+      "control": 26,
+      "promotion": 26,
+      "fresh1": 26,
+      "fresh3": 26,
+      "fresh5": 26,
+      "combined5": 26,
+      "fresh10": 26,
+      "combined10": 26
+    },
+    "chipbench": {
+      "baseline": 12,
+      "control": 14,
+      "promotion": 14,
+      "fresh1": 14,
+      "fresh3": 14,
+      "fresh5": 14,
+      "combined5": 14,
+      "fresh10": 14,
+      "combined10": 14
+    },
+    "cvdp": {
+      "baseline": 29,
+      "control": 30,
+      "promotion": 30,
+      "fresh1": 30,
+      "fresh3": 30,
+      "fresh5": 30,
+      "combined5": 30,
+      "fresh10": 30,
+      "combined10": 30
+    },
+    "all": {
+      "baseline": 196,
+      "control": 204,
+      "promotion": 204,
+      "fresh1": 204,
+      "fresh3": 204,
+      "fresh5": 204,
+      "combined5": 204,
+      "fresh10": 204,
+      "combined10": 204
+    }
+  },
+  "vs_control": {
+    "baseline": {
+      "gained": [],
+      "lost": [
+        "chipbench/self_contain_Prob002_extraneous_items_sequence_detect",
+        "chipbench/self_contain_Prob034_gaming_machine_billing_program",
+        "cvdp/cvdp_copilot_convolutional_encoder_0001",
+        "vev2/Prob069_truthtable1",
+        "vev2/Prob086_lfsr5",
+        "vev2/Prob089_ece241_2014_q5a",
+        "vev2/Prob113_2012_q1g",
+        "vev2/Prob143_fsm_onehot"
+      ]
+    },
+    "control": {
+      "gained": [],
+      "lost": []
+    },
+    "promotion": {
+      "gained": [],
+      "lost": []
+    },
+    "fresh1": {
+      "gained": [],
+      "lost": []
+    },
+    "fresh3": {
+      "gained": [],
+      "lost": []
+    },
+    "fresh5": {
+      "gained": [],
+      "lost": []
+    },
+    "combined5": {
+      "gained": [],
+      "lost": []
+    },
+    "fresh10": {
+      "gained": [],
+      "lost": []
+    },
+    "combined10": {
+      "gained": [],
+      "lost": []
+    }
+  },
+  "repair_tasks": {
+    "chipbench/self_contain_Prob007_data_accumulation_output": {
+      "control": "mismatch",
+      "calls": 10,
+      "proved": 0
+    },
+    "chipbench/self_contain_Prob009_non-integer_data_width_conversion_8to12": {
+      "control": "mismatch",
+      "calls": 10,
+      "proved": 0
+    },
+    "chipbench/self_contain_Prob028_up_and_down_counter": {
+      "control": "pass",
+      "calls": 10,
+      "proved": 0
+    },
+    "rtllm/div_16bit": {
+      "control": "pass",
+      "calls": 10,
+      "proved": 0
+    },
+    "rtllm/instr_reg": {
+      "control": "pass",
+      "calls": 10,
+      "proved": 0
+    },
+    "vev2/Prob060_m2014_q4k": {
+      "control": "pass",
+      "calls": 10,
+      "proved": 0
+    },
+    "vev2/Prob063_review2015_shiftcount": {
+      "control": "pass",
+      "calls": 5,
+      "proved": 1
+    },
+    "vev2/Prob092_gatesv100": {
+      "control": "mismatch",
+      "calls": 10,
+      "proved": 0
+    },
+    "vev2/Prob104_mt2015_muxdff": {
+      "control": "mismatch",
+      "calls": 5,
+      "proved": 3
+    },
+    "vev2/Prob105_rotate100": {
+      "control": "pass",
+      "calls": 10,
+      "proved": 0
+    },
+    "vev2/Prob135_m2014_q6b": {
+      "control": "mismatch",
+      "calls": 10,
+      "proved": 0
+    }
+  },
+  "original_passes_on_repairs": 6,
+  "actions": {
+    "keep": 233,
+    "promote": 53,
+    "generate": 11
+  },
+  "promoted": 2,
+  "offers": 4,
+  "continued": 9,
+  "diagnostic": [
+    {
+      "task": "vev2/Prob063_review2015_shiftcount",
+      "round": 1,
+      "control": "pass",
+      "alternative": "mismatch"
+    },
+    {
+      "task": "vev2/Prob104_mt2015_muxdff",
+      "round": 2,
+      "control": "mismatch",
+      "alternative": "mismatch"
+    },
+    {
+      "task": "vev2/Prob104_mt2015_muxdff",
+      "round": 3,
+      "control": "mismatch",
+      "alternative": "mismatch"
+    },
+    {
+      "task": "vev2/Prob104_mt2015_muxdff",
+      "round": 5,
+      "control": "mismatch",
+      "alternative": "mismatch"
+    }
+  ],
+  "checkpoints": {
+    "1": {
+      "calls": 11,
+      "tokens": 7068,
+      "stages": {
+        "repeat": 2,
+        "counterexample": 7,
+        "proved": 1,
+        "unknown": 1
+      },
+      "accepted": 0
+    },
+    "3": {
+      "calls": 33,
+      "tokens": 22935,
+      "stages": {
+        "repeat": 7,
+        "counterexample": 17,
+        "invalid": 1,
+        "unsupported": 2,
+        "unknown": 3,
+        "proved": 3
+      },
+      "accepted": 0
+    },
+    "5": {
+      "calls": 55,
+      "tokens": 40080,
+      "stages": {
+        "repeat": 12,
+        "counterexample": 28,
+        "invalid": 2,
+        "unsupported": 4,
+        "unknown": 5,
+        "proved": 4
+      },
+      "accepted": 0
+    },
+    "10": {
+      "calls": 100,
+      "tokens": 66427,
+      "stages": {
+        "repeat": 19,
+        "counterexample": 60,
+        "invalid": 2,
+        "unsupported": 6,
+        "unknown": 9,
+        "proved": 4
+      },
+      "accepted": 0
+    }
+  }
+}
